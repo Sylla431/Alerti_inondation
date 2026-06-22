@@ -1,0 +1,527 @@
+import { useState, useCallback, useEffect } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+  Alert,
+  Platform,
+  Switch,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors } from '@/constants/Colors';
+import { Fonts } from '@/constants/Typography';
+import { QUARTIERS } from '@/constants/Quartiers';
+import { supabase } from '@/lib/supabase';
+import { useAppStore } from '@/store/useAppStore';
+
+export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
+  const session = useAppStore((s) => s.session);
+  const profile = useAppStore((s) => s.profile);
+  const setSession = useAppStore((s) => s.setSession);
+  const setProfile = useAppStore((s) => s.setProfile);
+
+  if (!session) {
+    return <AuthScreen />;
+  }
+
+  return (
+    <ProfileView
+      session={session}
+      profile={profile}
+      setSession={setSession}
+      setProfile={setProfile}
+      insets={insets}
+    />
+  );
+}
+
+// === AUTH SCREEN ===
+function AuthScreen() {
+  const insets = useSafeAreaInsets();
+  const [isLogin, setIsLogin] = useState(true);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleAuth = useCallback(async () => {
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Champs requis', 'Veuillez remplir tous les champs.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      if (isLogin) {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.auth.signUp({ email: email.trim(), password });
+        if (error) throw error;
+        Alert.alert('Compte cree', 'Votre compte a ete cree avec succes.');
+      }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Erreur d\'authentification';
+      Alert.alert('Erreur', message);
+    } finally {
+      setLoading(false);
+    }
+  }, [email, password, isLogin]);
+
+  return (
+    <ScrollView
+      contentContainerStyle={[styles.authContainer, { paddingTop: insets.top + 40 }]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.authHeader}>
+        <View style={styles.authIcon}>
+          <Ionicons name="water" size={36} color={Colors.primary} />
+        </View>
+        <Text style={styles.authTitle}>Alert{"'"}i Communaute</Text>
+        <Text style={styles.authSubtitle}>
+          {isLogin ? 'Connectez-vous pour contribuer' : 'Creez votre compte'}
+        </Text>
+      </View>
+
+      <View style={styles.authForm}>
+        <Text style={styles.authLabel}>Email</Text>
+        <TextInput
+          style={styles.authInput}
+          placeholder="votre@email.com"
+          placeholderTextColor={Colors.textTertiary}
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoComplete="email"
+        />
+
+        <Text style={styles.authLabel}>Mot de passe</Text>
+        <TextInput
+          style={styles.authInput}
+          placeholder="Votre mot de passe"
+          placeholderTextColor={Colors.textTertiary}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete="password"
+        />
+
+        <TouchableOpacity
+          style={[styles.authButton, loading && { opacity: 0.6 }]}
+          onPress={handleAuth}
+          disabled={loading}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.authButtonText}>
+            {loading ? 'Chargement...' : isLogin ? 'Se connecter' : 'Creer un compte'}
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.authToggle}
+          onPress={() => setIsLogin(!isLogin)}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.authToggleText}>
+            {isLogin ? 'Pas de compte ? Inscrivez-vous' : 'Deja un compte ? Connectez-vous'}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+}
+
+// === PROFILE VIEW ===
+function ProfileView({
+  session,
+  profile,
+  setSession,
+  setProfile,
+  insets,
+}: {
+  session: { user: { id: string; email: string } };
+  profile: { id: string; nom: string | null; quartier: string | null; telephone: string | null; role: string } | null;
+  setSession: (s: null) => void;
+  setProfile: (p: null) => void;
+  insets: { top: number; bottom: number };
+}) {
+  const [nom, setNom] = useState(profile?.nom ?? '');
+  const [quartier, setQuartier] = useState(profile?.quartier ?? '');
+  const [telephone, setTelephone] = useState(profile?.telephone ?? '');
+  const [isEnqueteur, setIsEnqueteur] = useState(profile?.role === 'enqueteur');
+  const [saving, setSaving] = useState(false);
+  const [stats, setStats] = useState({ signalements: 0, savoirs: 0 });
+
+  const fetchStats = useCallback(async () => {
+    try {
+      const [sosCount, knowledgeCount] = await Promise.all([
+        supabase.from('sos_signals').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id),
+        supabase.from('community_knowledge').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id),
+      ]);
+      setStats({
+        signalements: sosCount.count ?? 0,
+        savoirs: knowledgeCount.count ?? 0,
+      });
+    } catch {
+      // Silent fail
+    }
+  }, [session.user.id]);
+
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
+
+  const handleSave = useCallback(async () => {
+    try {
+      setSaving(true);
+      const role = isEnqueteur ? 'enqueteur' : 'resident';
+      const { error } = await supabase.from('profiles').upsert({
+        id: session.user.id,
+        nom: nom.trim() || null,
+        quartier: quartier || null,
+        telephone: telephone.trim() || null,
+        role,
+      });
+
+      if (error) throw error;
+
+      // Update local state
+      const updatedProfile = {
+        id: session.user.id,
+        nom: nom.trim() || null,
+        quartier: quartier || null,
+        telephone: telephone.trim() || null,
+        role,
+        created_at: profile?.id ? '' : new Date().toISOString(),
+      };
+      useAppStore.getState().setProfile(updatedProfile as any);
+      Alert.alert('Profil mis a jour', 'Vos informations ont ete sauvegardees.');
+    } catch {
+      Alert.alert('Erreur', 'Impossible de sauvegarder le profil.');
+    } finally {
+      setSaving(false);
+    }
+  }, [session.user.id, nom, quartier, telephone, isEnqueteur, profile]);
+
+  const handleLogout = useCallback(async () => {
+    await supabase.auth.signOut();
+    setSession(null);
+    setProfile(null);
+  }, [setSession, setProfile]);
+
+  return (
+    <ScrollView
+      contentContainerStyle={[styles.profileContainer, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20 }]}
+      showsVerticalScrollIndicator={false}
+    >
+      <Text style={styles.profileTitle}>Mon Profil</Text>
+
+      {/* Stats cards */}
+      <View style={styles.statsRow}>
+        <View style={styles.statCard}>
+          <Ionicons name="warning" size={22} color={Colors.alert} />
+          <Text style={styles.statValue}>{stats.signalements}</Text>
+          <Text style={styles.statLabel}>Signalements</Text>
+        </View>
+        <View style={styles.statCard}>
+          <Ionicons name="book" size={22} color={Colors.primary} />
+          <Text style={styles.statValue}>{stats.savoirs}</Text>
+          <Text style={styles.statLabel}>Savoirs partages</Text>
+        </View>
+      </View>
+
+      {/* Profile form */}
+      <View style={styles.profileFormSection}>
+        <Text style={styles.profileFormLabel}>Nom</Text>
+        <TextInput
+          style={styles.profileInput}
+          placeholder="Votre nom"
+          placeholderTextColor={Colors.textTertiary}
+          value={nom}
+          onChangeText={setNom}
+        />
+
+        <Text style={styles.profileFormLabel}>Email</Text>
+        <View style={styles.profileInputDisabled}>
+          <Text style={styles.profileInputDisabledText}>{session.user.email}</Text>
+        </View>
+
+        <Text style={styles.profileFormLabel}>Telephone</Text>
+        <TextInput
+          style={styles.profileInput}
+          placeholder="+223 XX XX XX XX"
+          placeholderTextColor={Colors.textTertiary}
+          value={telephone}
+          onChangeText={setTelephone}
+          keyboardType="phone-pad"
+        />
+
+        <Text style={styles.profileFormLabel}>Quartier</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
+          <View style={styles.quartierRow}>
+            {QUARTIERS.map((q) => (
+              <TouchableOpacity
+                key={q}
+                style={[styles.quartierProfileChip, quartier === q && styles.quartierProfileChipActive]}
+                onPress={() => setQuartier(quartier === q ? '' : q)}
+                activeOpacity={0.7}
+              >
+                <Text style={[styles.quartierProfileChipText, quartier === q && styles.quartierProfileChipTextActive]}>
+                  {q}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+
+        {/* Enqueteur toggle */}
+        <View style={styles.enqueteurRow}>
+          <View style={styles.enqueteurInfo}>
+            <Text style={styles.enqueteurTitle}>Mode enqueteur</Text>
+            <Text style={styles.enqueteurDesc}>Acces au formulaire d{"'"}entretien terrain</Text>
+          </View>
+          <Switch
+            value={isEnqueteur}
+            onValueChange={setIsEnqueteur}
+            trackColor={{ false: Colors.border, true: Colors.primaryLight }}
+            thumbColor={isEnqueteur ? Colors.primary : Colors.white}
+          />
+        </View>
+
+        <TouchableOpacity
+          style={[styles.saveButton, saving && { opacity: 0.6 }]}
+          onPress={handleSave}
+          disabled={saving}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="checkmark-circle" size={18} color={Colors.white} />
+          <Text style={styles.saveButtonText}>{saving ? 'Sauvegarde...' : 'Sauvegarder'}</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Logout */}
+      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout} activeOpacity={0.7}>
+        <Ionicons name="log-out-outline" size={18} color={Colors.critical} />
+        <Text style={styles.logoutButtonText}>Se deconnecter</Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Auth styles
+  authContainer: {
+    flexGrow: 1,
+    backgroundColor: Colors.background,
+    padding: 24,
+    justifyContent: 'center',
+  },
+  authHeader: {
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 32,
+  },
+  authIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: `${Colors.primary}12`,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  authTitle: {
+    fontFamily: Fonts.bold,
+    fontSize: 22,
+    color: Colors.text,
+  },
+  authSubtitle: {
+    fontFamily: Fonts.regular,
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  authForm: {
+    gap: 12,
+  },
+  authLabel: {
+    fontFamily: Fonts.medium,
+    fontSize: 13,
+    color: Colors.text,
+  },
+  authInput: {
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 14,
+    fontFamily: Fonts.regular,
+    fontSize: 15,
+    color: Colors.text,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  authButton: {
+    backgroundColor: Colors.primary,
+    padding: 16,
+    borderRadius: 14,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  authButtonText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 16,
+    color: Colors.white,
+  },
+  authToggle: {
+    alignItems: 'center',
+    padding: 12,
+  },
+  authToggleText: {
+    fontFamily: Fonts.medium,
+    fontSize: 14,
+    color: Colors.primary,
+  },
+  // Profile styles
+  profileContainer: {
+    padding: 20,
+    gap: 16,
+  },
+  profileTitle: {
+    fontFamily: Fonts.bold,
+    fontSize: 24,
+    color: Colors.text,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    padding: 16,
+    alignItems: 'center',
+    gap: 6,
+    boxShadow: '0 2px 8px rgba(15, 25, 51, 0.05)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
+  },
+  statValue: {
+    fontFamily: Fonts.bold,
+    fontSize: 24,
+    color: Colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  statLabel: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.textSecondary,
+  },
+  profileFormSection: {
+    backgroundColor: Colors.white,
+    borderRadius: 16,
+    padding: 16,
+    gap: 12,
+    boxShadow: '0 2px 8px rgba(15, 25, 51, 0.05)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
+  },
+  profileFormLabel: {
+    fontFamily: Fonts.medium,
+    fontSize: 13,
+    color: Colors.text,
+  },
+  profileInput: {
+    backgroundColor: Colors.background,
+    borderRadius: 10,
+    padding: 12,
+    fontFamily: Fonts.regular,
+    fontSize: 14,
+    color: Colors.text,
+  },
+  profileInputDisabled: {
+    backgroundColor: Colors.borderLight,
+    borderRadius: 10,
+    padding: 12,
+  },
+  profileInputDisabledText: {
+    fontFamily: Fonts.regular,
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  quartierRow: {
+    flexDirection: 'row',
+    gap: 6,
+    paddingVertical: 4,
+  },
+  quartierProfileChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 16,
+    backgroundColor: Colors.background,
+  },
+  quartierProfileChipActive: {
+    backgroundColor: Colors.primary,
+  },
+  quartierProfileChipText: {
+    fontFamily: Fonts.medium,
+    fontSize: 12,
+    color: Colors.textSecondary,
+  },
+  quartierProfileChipTextActive: {
+    color: Colors.white,
+  },
+  enqueteurRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: Colors.borderLight,
+    marginTop: 4,
+  },
+  enqueteurInfo: {
+    flex: 1,
+    gap: 2,
+  },
+  enqueteurTitle: {
+    fontFamily: Fonts.medium,
+    fontSize: 14,
+    color: Colors.text,
+  },
+  enqueteurDesc: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.textSecondary,
+  },
+  saveButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: Colors.primary,
+    padding: 14,
+    borderRadius: 12,
+    marginTop: 4,
+  },
+  saveButtonText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 15,
+    color: Colors.white,
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.critical,
+  },
+  logoutButtonText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 15,
+    color: Colors.critical,
+  },
+});

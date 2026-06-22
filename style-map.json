@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1782152015909,
+  "generatedAt": 1782153481328,
   "entries": {
     "Index@app/index.tsx:61": {
       "element": {
@@ -743,6 +743,6840 @@
               "raw": "10"
             }
           }
+        }
+      ]
+    },
+    "RootLayout@app/_layout.tsx:66": {
+      "element": {
+        "file": "app/_layout.tsx",
+        "line": 66
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/_layout.tsx",
+          "properties": {
+            "flex": {
+              "line": 66,
+              "col": 43,
+              "endCol": 44,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:152": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 152
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalCard",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 420,
+          "properties": {
+            "borderRadius": {
+              "line": 422,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "padding": {
+              "line": 423,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "gap": {
+              "line": 424,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "boxShadow": {
+              "line": 425,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:153": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 153
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalHeader",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 428,
+          "properties": {
+            "flexDirection": {
+              "line": 429,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 430,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 431,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:154": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 154
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalTypeRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 433,
+          "properties": {
+            "flexDirection": {
+              "line": 434,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 435,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 436,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:155": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 155
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalIcon",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 438,
+          "properties": {
+            "width": {
+              "line": 439,
+              "col": 11,
+              "endCol": 13,
+              "raw": "36"
+            },
+            "height": {
+              "line": 440,
+              "col": 12,
+              "endCol": 14,
+              "raw": "36"
+            },
+            "borderRadius": {
+              "line": 441,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "justifyContent": {
+              "line": 442,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 443,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:165": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 165
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalMeta",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 445,
+          "properties": {
+            "gap": {
+              "line": 446,
+              "col": 9,
+              "endCol": 10,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:166": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 166
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalType",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 448,
+          "properties": {
+            "fontSize": {
+              "line": 450,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:171": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 171
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalTime",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 453,
+          "properties": {
+            "fontSize": {
+              "line": 455,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:177": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 177
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalDescription",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 458,
+          "properties": {
+            "fontSize": {
+              "line": 460,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 462,
+              "col": 16,
+              "endCol": 18,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:179": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 179
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalFooter",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 464,
+          "properties": {
+            "flexDirection": {
+              "line": 465,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 466,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:181": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 181
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocation",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 468,
+          "properties": {
+            "flexDirection": {
+              "line": 469,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 470,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 471,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:183": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 183
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocationText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 473,
+          "properties": {
+            "fontSize": {
+              "line": 475,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:187": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 187
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocation",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 468,
+          "properties": {
+            "flexDirection": {
+              "line": 469,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 470,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 471,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:189": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 189
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocationText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 473,
+          "properties": {
+            "fontSize": {
+              "line": 475,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:200": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 200
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 361,
+          "properties": {
+            "flex": {
+              "line": 362,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:201": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 201
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 365,
+          "properties": {
+            "flexDirection": {
+              "line": 366,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 367,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "alignItems": {
+              "line": 368,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 369,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 370,
+              "col": 16,
+              "endCol": 18,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 371,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:203": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 203
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 373,
+          "properties": {
+            "fontSize": {
+              "line": 375,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:204": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 204
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerSubtitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 378,
+          "properties": {
+            "fontSize": {
+              "line": 380,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "marginTop": {
+              "line": 382,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:206": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 206
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.addButton",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 384,
+          "properties": {
+            "flexDirection": {
+              "line": 385,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 386,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 387,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 389,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 390,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 391,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:212": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 212
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.addButtonText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 393,
+          "properties": {
+            "fontSize": {
+              "line": 395,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:217": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 217
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveIndicator",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 398,
+          "properties": {
+            "flexDirection": {
+              "line": 399,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 400,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 401,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 402,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingBottom": {
+              "line": 403,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:218": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 218
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveDot",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 405,
+          "properties": {
+            "width": {
+              "line": 406,
+              "col": 11,
+              "endCol": 12,
+              "raw": "8"
+            },
+            "height": {
+              "line": 407,
+              "col": 12,
+              "endCol": 13,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 408,
+              "col": 18,
+              "endCol": 19,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:219": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 219
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 411,
+          "properties": {
+            "fontSize": {
+              "line": 413,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:239": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 239
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formContainer",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 479,
+          "properties": {
+            "flex": {
+              "line": 480,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:240": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 240
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formHeader",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 483,
+          "properties": {
+            "flexDirection": {
+              "line": 484,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 485,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 486,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "paddingHorizontal": {
+              "line": 487,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingBottom": {
+              "line": 488,
+              "col": 19,
+              "endCol": 21,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:244": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 244
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formTitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 490,
+          "properties": {
+            "fontSize": {
+              "line": 492,
+              "col": 14,
+              "endCol": 16,
+              "raw": "17"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:245": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 245
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/sos/index.tsx",
+          "properties": {
+            "width": {
+              "line": 245,
+              "col": 34,
+              "endCol": 36,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:250": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 250
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:251": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 251
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeGrid",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 505,
+          "properties": {
+            "flexDirection": {
+              "line": 506,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "flexWrap": {
+              "line": 507,
+              "col": 14,
+              "endCol": 20,
+              "raw": "'wrap'"
+            },
+            "gap": {
+              "line": 508,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:253": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 253
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeCard",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 510,
+          "properties": {
+            "flex": {
+              "line": 511,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "minWidth": {
+              "line": 512,
+              "col": 14,
+              "endCol": 19,
+              "raw": "'45%'"
+            },
+            "alignItems": {
+              "line": 513,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 514,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "padding": {
+              "line": 515,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "borderRadius": {
+              "line": 516,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 518,
+              "col": 17,
+              "endCol": 20,
+              "raw": "1.5"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:264": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 264
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeCardText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 525,
+          "properties": {
+            "fontSize": {
+              "line": 527,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:272": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 272
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:273": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 273
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 533,
+          "properties": {
+            "flexDirection": {
+              "line": 534,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 535,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:275": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 275
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityChip",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "flex": {
+              "line": 538,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 539,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingVertical": {
+              "line": 540,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 541,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "borderWidth": {
+              "line": 543,
+              "col": 17,
+              "endCol": 20,
+              "raw": "1.5"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:281": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 281
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityChipText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 550,
+          "properties": {
+            "fontSize": {
+              "line": 552,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:289": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 289
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:290": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 290
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 559,
+          "properties": {
+            "borderRadius": {
+              "line": 561,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 562,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 563,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 565,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 567,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:302": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 302
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:303": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 303
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/sos/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 303,
+              "col": 93,
+              "endCol": 94,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:304": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 304
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 580,
+          "properties": {
+            "flexDirection": {
+              "line": 581,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 582,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 583,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:306": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 306
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormChip",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 585,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 586,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 587,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 588,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 590,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:312": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 312
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormChipText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 597,
+          "properties": {
+            "fontSize": {
+              "line": 599,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:321": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 321
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:322": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 322
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 570,
+          "properties": {
+            "borderRadius": {
+              "line": 572,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 573,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 575,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 577,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:331": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 331
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 500,
+          "properties": {
+            "fontSize": {
+              "line": 502,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:332": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 332
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 570,
+          "properties": {
+            "borderRadius": {
+              "line": 572,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 573,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 575,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 577,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:342": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 342
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitButton",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 605,
+          "properties": {
+            "flexDirection": {
+              "line": 606,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 607,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 608,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 609,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "padding": {
+              "line": 611,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "borderRadius": {
+              "line": 612,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "marginTop": {
+              "line": 613,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:349": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 349
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitButtonText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 618,
+          "properties": {
+            "fontSize": {
+              "line": 620,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:125": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 125
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageBubbleContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 265,
+          "properties": {
+            "flexDirection": {
+              "line": 266,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 267,
+              "col": 16,
+              "endCol": 26,
+              "raw": "'flex-end'"
+            },
+            "gap": {
+              "line": 268,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "maxWidth": {
+              "line": 269,
+              "col": 14,
+              "endCol": 19,
+              "raw": "'85%'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:127": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 127
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.avatarAssistant",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 275,
+          "properties": {
+            "width": {
+              "line": 276,
+              "col": 11,
+              "endCol": 13,
+              "raw": "30"
+            },
+            "height": {
+              "line": 277,
+              "col": 12,
+              "endCol": 14,
+              "raw": "30"
+            },
+            "borderRadius": {
+              "line": 278,
+              "col": 18,
+              "endCol": 20,
+              "raw": "15"
+            },
+            "justifyContent": {
+              "line": 280,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 281,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:131": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 131
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageBubble",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 283,
+          "properties": {
+            "borderRadius": {
+              "line": 284,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "padding": {
+              "line": 285,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            },
+            "maxWidth": {
+              "line": 286,
+              "col": 14,
+              "endCol": 20,
+              "raw": "'100%'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:132": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 132
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 298,
+          "properties": {
+            "fontSize": {
+              "line": 300,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "lineHeight": {
+              "line": 302,
+              "col": 16,
+              "endCol": 18,
+              "raw": "20"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:136": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 136
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourcesContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 307,
+          "properties": {
+            "marginTop": {
+              "line": 308,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            },
+            "paddingTop": {
+              "line": 309,
+              "col": 16,
+              "endCol": 17,
+              "raw": "8"
+            },
+            "borderTopWidth": {
+              "line": 310,
+              "col": 20,
+              "endCol": 21,
+              "raw": "1"
+            },
+            "gap": {
+              "line": 312,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:137": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 137
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourcesTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 314,
+          "properties": {
+            "fontSize": {
+              "line": 316,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:139": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 139
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourceChip",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 319,
+          "properties": {
+            "flexDirection": {
+              "line": 320,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 321,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 322,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 323,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 324,
+              "col": 21,
+              "endCol": 22,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 326,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            },
+            "alignSelf": {
+              "line": 327,
+              "col": 15,
+              "endCol": 27,
+              "raw": "'flex-start'"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:145": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 145
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourceText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 329,
+          "properties": {
+            "fontSize": {
+              "line": 331,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            },
+            "maxWidth": {
+              "line": 333,
+              "col": 14,
+              "endCol": 17,
+              "raw": "200"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:156": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 156
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 252,
+          "properties": {
+            "flex": {
+              "line": 252,
+              "col": 21,
+              "endCol": 22,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:162": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 162
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 253,
+          "properties": {
+            "flexDirection": {
+              "line": 254,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 255,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "alignItems": {
+              "line": 256,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 257,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 258,
+              "col": 16,
+              "endCol": 18,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 259,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:164": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 164
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 261,
+          "properties": {
+            "fontSize": {
+              "line": 261,
+              "col": 51,
+              "endCol": 53,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:165": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 165
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerSubtitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 262,
+          "properties": {
+            "fontSize": {
+              "line": 262,
+              "col": 57,
+              "endCol": 59,
+              "raw": "13"
+            },
+            "marginTop": {
+              "line": 262,
+              "col": 101,
+              "endCol": 102,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:168": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 168
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.clearBtn",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 263,
+          "properties": {
+            "padding": {
+              "line": 263,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:184": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 184
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 380,
+          "properties": {
+            "flex": {
+              "line": 381,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 382,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 383,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 384,
+              "col": 13,
+              "endCol": 15,
+              "raw": "24"
+            },
+            "gap": {
+              "line": 385,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:185": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 185
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeIcon",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 387,
+          "properties": {
+            "width": {
+              "line": 388,
+              "col": 11,
+              "endCol": 13,
+              "raw": "72"
+            },
+            "height": {
+              "line": 389,
+              "col": 12,
+              "endCol": 14,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 390,
+              "col": 18,
+              "endCol": 20,
+              "raw": "36"
+            },
+            "justifyContent": {
+              "line": 392,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 393,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:188": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 188
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 395,
+          "properties": {
+            "fontSize": {
+              "line": 397,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            },
+            "textAlign": {
+              "line": 399,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:189": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 189
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 401,
+          "properties": {
+            "fontSize": {
+              "line": 403,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 405,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "lineHeight": {
+              "line": 406,
+              "col": 16,
+              "endCol": 18,
+              "raw": "20"
+            },
+            "maxWidth": {
+              "line": 407,
+              "col": 14,
+              "endCol": 17,
+              "raw": "300"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:192": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 192
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionsContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 409,
+          "properties": {
+            "marginTop": {
+              "line": 410,
+              "col": 15,
+              "endCol": 17,
+              "raw": "16"
+            },
+            "gap": {
+              "line": 411,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "width": {
+              "line": 412,
+              "col": 11,
+              "endCol": 17,
+              "raw": "'100%'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:193": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 193
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionsLabel",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 414,
+          "properties": {
+            "fontSize": {
+              "line": 416,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:200": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 200
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionChip",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 419,
+          "properties": {
+            "flexDirection": {
+              "line": 420,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 421,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 422,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingHorizontal": {
+              "line": 424,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 425,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 426,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 427,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:209": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 209
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 430,
+          "properties": {
+            "fontSize": {
+              "line": 432,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:219": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 219
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.searchingIndicator",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 335,
+          "properties": {
+            "flexDirection": {
+              "line": 336,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 337,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 338,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 339,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 340,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:221": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 221
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.searchingText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 342,
+          "properties": {
+            "fontSize": {
+              "line": 344,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:226": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 226
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.inputContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 347,
+          "properties": {
+            "flexDirection": {
+              "line": 348,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 349,
+              "col": 16,
+              "endCol": 26,
+              "raw": "'flex-end'"
+            },
+            "paddingHorizontal": {
+              "line": 350,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingTop": {
+              "line": 351,
+              "col": 16,
+              "endCol": 18,
+              "raw": "10"
+            },
+            "gap": {
+              "line": 352,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "borderTopWidth": {
+              "line": 354,
+              "col": 20,
+              "endCol": 21,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:227": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 227
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textInput",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 357,
+          "properties": {
+            "flex": {
+              "line": 358,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "borderRadius": {
+              "line": 360,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "paddingHorizontal": {
+              "line": 361,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingVertical": {
+              "line": 362,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "fontSize": {
+              "line": 364,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "maxHeight": {
+              "line": 366,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:238": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 238
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sendButton",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 368,
+          "properties": {
+            "width": {
+              "line": 369,
+              "col": 11,
+              "endCol": 13,
+              "raw": "40"
+            },
+            "height": {
+              "line": 370,
+              "col": 12,
+              "endCol": 14,
+              "raw": "40"
+            },
+            "borderRadius": {
+              "line": 371,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "justifyContent": {
+              "line": 373,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 374,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:80": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 80
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authHeader",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 324,
+          "properties": {
+            "alignItems": {
+              "line": 325,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 326,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            },
+            "marginBottom": {
+              "line": 327,
+              "col": 18,
+              "endCol": 20,
+              "raw": "32"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:81": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 81
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authIcon",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 329,
+          "properties": {
+            "width": {
+              "line": 330,
+              "col": 11,
+              "endCol": 13,
+              "raw": "72"
+            },
+            "height": {
+              "line": 331,
+              "col": 12,
+              "endCol": 14,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 332,
+              "col": 18,
+              "endCol": 20,
+              "raw": "36"
+            },
+            "justifyContent": {
+              "line": 334,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 335,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:84": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 84
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authTitle",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 337,
+          "properties": {
+            "fontSize": {
+              "line": 339,
+              "col": 14,
+              "endCol": 16,
+              "raw": "22"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:85": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 85
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authSubtitle",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 342,
+          "properties": {
+            "fontSize": {
+              "line": 344,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:90": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 90
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authForm",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 347,
+          "properties": {
+            "gap": {
+              "line": 348,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:91": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 91
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 350,
+          "properties": {
+            "fontSize": {
+              "line": 352,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:92": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 92
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authInput",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 355,
+          "properties": {
+            "borderRadius": {
+              "line": 357,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 358,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 360,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            },
+            "borderWidth": {
+              "line": 362,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:103": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 103
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 350,
+          "properties": {
+            "fontSize": {
+              "line": 352,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:104": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 104
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authInput",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 355,
+          "properties": {
+            "borderRadius": {
+              "line": 357,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 358,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 360,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            },
+            "borderWidth": {
+              "line": 362,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:114": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 114
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authButton",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 365,
+          "properties": {
+            "padding": {
+              "line": 367,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "borderRadius": {
+              "line": 368,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "alignItems": {
+              "line": 369,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginTop": {
+              "line": 370,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:120": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 120
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authButtonText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 372,
+          "properties": {
+            "fontSize": {
+              "line": 374,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:125": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 125
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authToggle",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 377,
+          "properties": {
+            "alignItems": {
+              "line": 378,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 379,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AuthScreen@app/(tabs)/profile/index.tsx:130": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 130
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.authToggleText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 381,
+          "properties": {
+            "fontSize": {
+              "line": 383,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:222": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 222
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileTitle",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 391,
+          "properties": {
+            "fontSize": {
+              "line": 393,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:225": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statsRow",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 396,
+          "properties": {
+            "flexDirection": {
+              "line": 397,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 398,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:226": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 226
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statCard",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 400,
+          "properties": {
+            "flex": {
+              "line": 401,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "borderRadius": {
+              "line": 403,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "padding": {
+              "line": 404,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "alignItems": {
+              "line": 405,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 406,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "boxShadow": {
+              "line": 407,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:228": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 228
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statValue",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 410,
+          "properties": {
+            "fontSize": {
+              "line": 412,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:229": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 229
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 416,
+          "properties": {
+            "fontSize": {
+              "line": 418,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:231": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 231
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statCard",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 400,
+          "properties": {
+            "flex": {
+              "line": 401,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "borderRadius": {
+              "line": 403,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "padding": {
+              "line": 404,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "alignItems": {
+              "line": 405,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 406,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "boxShadow": {
+              "line": 407,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:233": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 233
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statValue",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 410,
+          "properties": {
+            "fontSize": {
+              "line": 412,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:234": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 234
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.statLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 416,
+          "properties": {
+            "fontSize": {
+              "line": 418,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:239": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 239
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileFormSection",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 421,
+          "properties": {
+            "borderRadius": {
+              "line": 423,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "padding": {
+              "line": 424,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "gap": {
+              "line": 425,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            },
+            "boxShadow": {
+              "line": 426,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:240": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 240
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileFormLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 429,
+          "properties": {
+            "fontSize": {
+              "line": 431,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:241": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 241
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileInput",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 434,
+          "properties": {
+            "borderRadius": {
+              "line": 436,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "padding": {
+              "line": 437,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            },
+            "fontSize": {
+              "line": 439,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:249": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 249
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileFormLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 429,
+          "properties": {
+            "fontSize": {
+              "line": 431,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:250": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 250
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileInputDisabled",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 442,
+          "properties": {
+            "borderRadius": {
+              "line": 444,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "padding": {
+              "line": 445,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:251": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 251
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileInputDisabledText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 447,
+          "properties": {
+            "fontSize": {
+              "line": 449,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:254": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 254
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileFormLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 429,
+          "properties": {
+            "fontSize": {
+              "line": 431,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:255": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 255
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileInput",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 434,
+          "properties": {
+            "borderRadius": {
+              "line": 436,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "padding": {
+              "line": 437,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            },
+            "fontSize": {
+              "line": 439,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:264": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 264
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.profileFormLabel",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 429,
+          "properties": {
+            "fontSize": {
+              "line": 431,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:265": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 265
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/profile/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 265,
+              "col": 89,
+              "endCol": 90,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:266": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 266
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierRow",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 452,
+          "properties": {
+            "flexDirection": {
+              "line": 453,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 454,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingVertical": {
+              "line": 455,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:268": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 268
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierProfileChip",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 457,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 458,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 459,
+              "col": 21,
+              "endCol": 22,
+              "raw": "7"
+            },
+            "borderRadius": {
+              "line": 460,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:274": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 274
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierProfileChipText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 466,
+          "properties": {
+            "fontSize": {
+              "line": 468,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:283": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 283
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.enqueteurRow",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 474,
+          "properties": {
+            "flexDirection": {
+              "line": 475,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 476,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 477,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "paddingVertical": {
+              "line": 478,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            },
+            "borderTopWidth": {
+              "line": 479,
+              "col": 20,
+              "endCol": 21,
+              "raw": "1"
+            },
+            "marginTop": {
+              "line": 481,
+              "col": 15,
+              "endCol": 16,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:284": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 284
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.enqueteurInfo",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 483,
+          "properties": {
+            "flex": {
+              "line": 484,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "gap": {
+              "line": 485,
+              "col": 9,
+              "endCol": 10,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:285": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 285
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.enqueteurTitle",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 487,
+          "properties": {
+            "fontSize": {
+              "line": 489,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:286": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 286
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.enqueteurDesc",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 492,
+          "properties": {
+            "fontSize": {
+              "line": 494,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:296": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 296
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.saveButton",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 497,
+          "properties": {
+            "flexDirection": {
+              "line": 498,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 499,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 500,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 501,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "padding": {
+              "line": 503,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "borderRadius": {
+              "line": 504,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 505,
+              "col": 15,
+              "endCol": 16,
+              "raw": "4"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:303": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 303
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.saveButtonText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 507,
+          "properties": {
+            "fontSize": {
+              "line": 509,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:308": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 308
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.logoutButton",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 512,
+          "properties": {
+            "flexDirection": {
+              "line": 513,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 514,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 515,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 516,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "padding": {
+              "line": 517,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "borderRadius": {
+              "line": 518,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 519,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ProfileView@app/(tabs)/profile/index.tsx:310": {
+      "element": {
+        "file": "app/(tabs)/profile/index.tsx",
+        "line": 310
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.logoutButtonText",
+          "file": "app/(tabs)/profile/index.tsx",
+          "defLine": 522,
+          "properties": {
+            "fontSize": {
+              "line": 524,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:50": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 50
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 538,
+          "properties": {
+            "flex": {
+              "line": 538,
+              "col": 21,
+              "endCol": 22,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:51": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 51
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 539,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 539,
+              "col": 31,
+              "endCol": 33,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 539,
+              "col": 47,
+              "endCol": 49,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 539,
+              "col": 66,
+              "endCol": 67,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:52": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 52
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 540,
+          "properties": {
+            "fontSize": {
+              "line": 540,
+              "col": 51,
+              "endCol": 53,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:56": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 56
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tabBar",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 541,
+          "properties": {
+            "flexDirection": {
+              "line": 542,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "marginHorizontal": {
+              "line": 543,
+              "col": 22,
+              "endCol": 24,
+              "raw": "16"
+            },
+            "borderRadius": {
+              "line": 545,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 546,
+              "col": 13,
+              "endCol": 14,
+              "raw": "4"
+            },
+            "gap": {
+              "line": 547,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "boxShadow": {
+              "line": 548,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.04)'"
+            }
+          }
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:57": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 57
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tab",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 551,
+          "properties": {
+            "flex": {
+              "line": 552,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "flexDirection": {
+              "line": 553,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 554,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 555,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 556,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingVertical": {
+              "line": 557,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 558,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:63": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 63
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tabText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 561,
+          "properties": {
+            "fontSize": {
+              "line": 561,
+              "col": 49,
+              "endCol": 51,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:66": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 66
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tab",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 551,
+          "properties": {
+            "flex": {
+              "line": 552,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "flexDirection": {
+              "line": 553,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 554,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 555,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 556,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingVertical": {
+              "line": 557,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 558,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:72": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 72
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tabText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 561,
+          "properties": {
+            "fontSize": {
+              "line": 561,
+              "col": 49,
+              "endCol": 51,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:75": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 75
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tab",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 551,
+          "properties": {
+            "flex": {
+              "line": 552,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "flexDirection": {
+              "line": 553,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 554,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 555,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 556,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingVertical": {
+              "line": 557,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 558,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "KnowledgeScreen@app/(tabs)/knowledge/index.tsx:81": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 81
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.tabText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 561,
+          "properties": {
+            "fontSize": {
+              "line": 561,
+              "col": 49,
+              "endCol": 51,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:157": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 157
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formSection",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 565,
+          "properties": {
+            "gap": {
+              "line": 565,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:158": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 158
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sectionTitle",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 566,
+          "properties": {
+            "fontSize": {
+              "line": 566,
+              "col": 56,
+              "endCol": 58,
+              "raw": "16"
+            },
+            "marginTop": {
+              "line": 566,
+              "col": 91,
+              "endCol": 92,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:160": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 160
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:161": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 161
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 568,
+          "properties": {
+            "borderRadius": {
+              "line": 570,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 571,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 573,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 575,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:169": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 169
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:170": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 170
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:181": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 181
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:182": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 182
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeRow",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 589,
+          "properties": {
+            "flexDirection": {
+              "line": 589,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "flexWrap": {
+              "line": 589,
+              "col": 45,
+              "endCol": 51,
+              "raw": "'wrap'"
+            },
+            "gap": {
+              "line": 589,
+              "col": 58,
+              "endCol": 59,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:184": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 184
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeChip",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 590,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 591,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 592,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 593,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 595,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:190": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 190
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeChipText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 599,
+          "properties": {
+            "fontSize": {
+              "line": 599,
+              "col": 54,
+              "endCol": 56,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:197": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 197
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:198": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 198
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 198,
+              "col": 89,
+              "endCol": 90,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:199": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 199
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormRow",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 601,
+          "properties": {
+            "flexDirection": {
+              "line": 601,
+              "col": 36,
+              "endCol": 41,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 601,
+              "col": 48,
+              "endCol": 49,
+              "raw": "6"
+            },
+            "paddingVertical": {
+              "line": 601,
+              "col": 68,
+              "endCol": 69,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:201": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 201
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChip",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 602,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 603,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 604,
+              "col": 21,
+              "endCol": 22,
+              "raw": "7"
+            },
+            "borderRadius": {
+              "line": 605,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 607,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:207": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 207
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChipText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 611,
+          "properties": {
+            "fontSize": {
+              "line": 611,
+              "col": 58,
+              "endCol": 60,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:215": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 215
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitBtn",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 613,
+          "properties": {
+            "flexDirection": {
+              "line": 614,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 615,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 616,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 617,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "padding": {
+              "line": 619,
+              "col": 13,
+              "endCol": 15,
+              "raw": "15"
+            },
+            "borderRadius": {
+              "line": 620,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 621,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:222": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 222
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitBtnText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 623,
+          "properties": {
+            "fontSize": {
+              "line": 623,
+              "col": 57,
+              "endCol": 59,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:229": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 229
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sectionTitle",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 566,
+          "properties": {
+            "fontSize": {
+              "line": 566,
+              "col": 56,
+              "endCol": 58,
+              "raw": "16"
+            },
+            "marginTop": {
+              "line": 566,
+              "col": 91,
+              "endCol": 92,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:236": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 236
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeCard",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 625,
+          "properties": {
+            "borderRadius": {
+              "line": 627,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 628,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "gap": {
+              "line": 629,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "boxShadow": {
+              "line": 630,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 6px rgba(15, 25, 51, 0.04)'"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:237": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 237
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeHeader",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 633,
+          "properties": {
+            "flexDirection": {
+              "line": 633,
+              "col": 36,
+              "endCol": 41,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 633,
+              "col": 55,
+              "endCol": 63,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 633,
+              "col": 70,
+              "endCol": 71,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:238": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 238
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeBadge",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 634,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 634,
+              "col": 39,
+              "endCol": 40,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 634,
+              "col": 59,
+              "endCol": 60,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 634,
+              "col": 76,
+              "endCol": 77,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:239": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 239
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeBadgeText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 635,
+          "properties": {
+            "fontSize": {
+              "line": 635,
+              "col": 60,
+              "endCol": 62,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:243": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 243
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeQuartier",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 636,
+          "properties": {
+            "fontSize": {
+              "line": 636,
+              "col": 60,
+              "endCol": 62,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:245": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 245
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeTitle",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 637,
+          "properties": {
+            "fontSize": {
+              "line": 637,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ShareTab@app/(tabs)/knowledge/index.tsx:246": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 246
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.knowledgeDesc",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 638,
+          "properties": {
+            "fontSize": {
+              "line": 638,
+              "col": 56,
+              "endCol": 58,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 638,
+              "col": 101,
+              "endCol": 103,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:333": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 333
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:334": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 334
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:335": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 335
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 568,
+          "properties": {
+            "borderRadius": {
+              "line": 570,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 571,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 573,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 575,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:336": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 336
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:337": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 337
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 337,
+              "col": 93,
+              "endCol": 94,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:338": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 338
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormRow",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 601,
+          "properties": {
+            "flexDirection": {
+              "line": 601,
+              "col": 36,
+              "endCol": 41,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 601,
+              "col": 48,
+              "endCol": 49,
+              "raw": "6"
+            },
+            "paddingVertical": {
+              "line": 601,
+              "col": 68,
+              "endCol": 69,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:340": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 340
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChip",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 602,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 603,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 604,
+              "col": 21,
+              "endCol": 22,
+              "raw": "7"
+            },
+            "borderRadius": {
+              "line": 605,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 607,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:341": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 341
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChipText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 611,
+          "properties": {
+            "fontSize": {
+              "line": 611,
+              "col": 58,
+              "endCol": 60,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:346": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 346
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:347": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 347
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 568,
+          "properties": {
+            "borderRadius": {
+              "line": 570,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 571,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 573,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 575,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:348": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 348
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 567,
+          "properties": {
+            "fontSize": {
+              "line": 567,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:349": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 349
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 568,
+          "properties": {
+            "borderRadius": {
+              "line": 570,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 571,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 573,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 575,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:354": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 354
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:355": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 355
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:356": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 356
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:361": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 361
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:362": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 362
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:363": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 363
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:368": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 368
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:369": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 369
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:370": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 370
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:375": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 375
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:376": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 376
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:377": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 377
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:382": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 382
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:383": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 383
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:384": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 384
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:389": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 389
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 644,
+          "properties": {
+            "gap": {
+              "line": 644,
+              "col": 22,
+              "endCol": 24,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:390": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 390
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.stepDescription",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 645,
+          "properties": {
+            "fontSize": {
+              "line": 645,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontStyle": {
+              "line": 645,
+              "col": 102,
+              "endCol": 110,
+              "raw": "'italic'"
+            }
+          }
+        }
+      ]
+    },
+    "renderStepContent@app/(tabs)/knowledge/index.tsx:391": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 391
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 578,
+          "properties": {
+            "borderRadius": {
+              "line": 580,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 581,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 582,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 584,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 586,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:402": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 402
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.progressContainer",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 640,
+          "properties": {
+            "gap": {
+              "line": 640,
+              "col": 28,
+              "endCol": 29,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:403": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 403
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.progressBar",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 641,
+          "properties": {
+            "height": {
+              "line": 641,
+              "col": 25,
+              "endCol": 26,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 641,
+              "col": 74,
+              "endCol": 75,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:404": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 404
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.progressFill",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 642,
+          "properties": {
+            "height": {
+              "line": 642,
+              "col": 26,
+              "endCol": 27,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 642,
+              "col": 76,
+              "endCol": 77,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:406": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 406
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.progressText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 643,
+          "properties": {
+            "fontSize": {
+              "line": 643,
+              "col": 54,
+              "endCol": 56,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:412": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 412
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.wizardNav",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 646,
+          "properties": {
+            "flexDirection": {
+              "line": 646,
+              "col": 30,
+              "endCol": 35,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 646,
+              "col": 49,
+              "endCol": 57,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 646,
+              "col": 64,
+              "endCol": 66,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 646,
+              "col": 79,
+              "endCol": 80,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:414": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 414
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnBack",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 647,
+          "properties": {
+            "flexDirection": {
+              "line": 648,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 649,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 650,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 651,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 652,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 653,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "borderWidth": {
+              "line": 654,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:416": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 416
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnBackText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 657,
+          "properties": {
+            "fontSize": {
+              "line": 657,
+              "col": 56,
+              "endCol": 58,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:419": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 419
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "properties": {
+            "flex": {
+              "line": 419,
+              "col": 29,
+              "endCol": 30,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:421": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 421
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnNext",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 658,
+          "properties": {
+            "flexDirection": {
+              "line": 659,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 660,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 661,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 662,
+              "col": 23,
+              "endCol": 25,
+              "raw": "18"
+            },
+            "paddingVertical": {
+              "line": 663,
+              "col": 21,
+              "endCol": 23,
+              "raw": "12"
+            },
+            "borderRadius": {
+              "line": 664,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:427": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 427
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnNextText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 667,
+          "properties": {
+            "fontSize": {
+              "line": 667,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:431": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 431
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnNext",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 658,
+          "properties": {
+            "flexDirection": {
+              "line": 659,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 660,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 661,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 662,
+              "col": 23,
+              "endCol": 25,
+              "raw": "18"
+            },
+            "paddingVertical": {
+              "line": 663,
+              "col": 21,
+              "endCol": 23,
+              "raw": "12"
+            },
+            "borderRadius": {
+              "line": 664,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "InterviewTab@app/(tabs)/knowledge/index.tsx:438": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 438
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.navBtnNextText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 667,
+          "properties": {
+            "fontSize": {
+              "line": 667,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:489": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 489
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 489,
+              "col": 89,
+              "endCol": 90,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:490": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 490
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilFilterRow",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 670,
+          "properties": {
+            "flexDirection": {
+              "line": 670,
+              "col": 37,
+              "endCol": 42,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 670,
+              "col": 49,
+              "endCol": 50,
+              "raw": "6"
+            },
+            "paddingBottom": {
+              "line": 670,
+              "col": 67,
+              "endCol": 68,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:492": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 492
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilFilterChip",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 671,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 672,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 673,
+              "col": 21,
+              "endCol": 22,
+              "raw": "7"
+            },
+            "borderRadius": {
+              "line": 674,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 676,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:498": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 498
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilFilterText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 680,
+          "properties": {
+            "fontSize": {
+              "line": 680,
+              "col": 59,
+              "endCol": 61,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:507": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 507
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilCard",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 682,
+          "properties": {
+            "borderRadius": {
+              "line": 684,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 685,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "gap": {
+              "line": 686,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "boxShadow": {
+              "line": 687,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 6px rgba(15, 25, 51, 0.04)'"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:508": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 508
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilHeader",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 690,
+          "properties": {
+            "flexDirection": {
+              "line": 690,
+              "col": 34,
+              "endCol": 39,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 690,
+              "col": 53,
+              "endCol": 61,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:509": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 509
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilBadge",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 691,
+          "properties": {
+            "flexDirection": {
+              "line": 692,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 693,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 694,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 695,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 696,
+              "col": 21,
+              "endCol": 22,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 697,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:521": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 521
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilBadgeText",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 699,
+          "properties": {
+            "fontSize": {
+              "line": 699,
+              "col": 58,
+              "endCol": 60,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:528": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 528
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilTitle",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 700,
+          "properties": {
+            "fontSize": {
+              "line": 700,
+              "col": 56,
+              "endCol": 58,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ConseilsTab@app/(tabs)/knowledge/index.tsx:529": {
+      "element": {
+        "file": "app/(tabs)/knowledge/index.tsx",
+        "line": 529
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.conseilContent",
+          "file": "app/(tabs)/knowledge/index.tsx",
+          "defLine": 701,
+          "properties": {
+            "fontSize": {
+              "line": 701,
+              "col": 57,
+              "endCol": 59,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 701,
+              "col": 102,
+              "endCol": 104,
+              "raw": "19"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:14": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 14
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/empty-state.tsx",
+          "defLine": 25,
+          "properties": {
+            "alignItems": {
+              "line": 26,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 27,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 28,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            },
+            "gap": {
+              "line": 29,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:15": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 15
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconContainer",
+          "file": "components/empty-state.tsx",
+          "defLine": 31,
+          "properties": {
+            "width": {
+              "line": 32,
+              "col": 11,
+              "endCol": 13,
+              "raw": "72"
+            },
+            "height": {
+              "line": 33,
+              "col": 12,
+              "endCol": 14,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 34,
+              "col": 18,
+              "endCol": 20,
+              "raw": "36"
+            },
+            "justifyContent": {
+              "line": 36,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 37,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 38,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:18": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 18
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.title",
+          "file": "components/empty-state.tsx",
+          "defLine": 40,
+          "properties": {
+            "fontSize": {
+              "line": 42,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            },
+            "textAlign": {
+              "line": 44,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:19": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 19
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.description",
+          "file": "components/empty-state.tsx",
+          "defLine": 46,
+          "properties": {
+            "fontSize": {
+              "line": 48,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 50,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "maxWidth": {
+              "line": 51,
+              "col": 14,
+              "endCol": 17,
+              "raw": "280"
+            }
+          }
+        }
+      ]
+    },
+    "PriorityBadge@components/priority-badge.tsx:22": {
+      "element": {
+        "file": "components/priority-badge.tsx",
+        "line": 22
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.badge",
+          "file": "components/priority-badge.tsx",
+          "defLine": 32,
+          "properties": {
+            "flexDirection": {
+              "line": 33,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 34,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 35,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 36,
+              "col": 21,
+              "endCol": 22,
+              "raw": "5"
+            },
+            "borderRadius": {
+              "line": 37,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "gap": {
+              "line": 38,
+              "col": 9,
+              "endCol": 10,
+              "raw": "5"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "PriorityBadge@components/priority-badge.tsx:23": {
+      "element": {
+        "file": "components/priority-badge.tsx",
+        "line": 23
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.dot",
+          "file": "components/priority-badge.tsx",
+          "defLine": 44,
+          "properties": {
+            "width": {
+              "line": 45,
+              "col": 11,
+              "endCol": 12,
+              "raw": "6"
+            },
+            "height": {
+              "line": 46,
+              "col": 12,
+              "endCol": 13,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 47,
+              "col": 18,
+              "endCol": 19,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "PriorityBadge@components/priority-badge.tsx:24": {
+      "element": {
+        "file": "components/priority-badge.tsx",
+        "line": 24
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.text",
+          "file": "components/priority-badge.tsx",
+          "defLine": 49,
+          "properties": {
+            "fontSize": {
+              "line": 51,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
         }
       ]
     }

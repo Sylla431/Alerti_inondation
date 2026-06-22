@@ -1,8 +1,93 @@
-/**
- * Base entity types for the app store.
- *
- * The skeleton phase will extend this file with app-specific entity
- * interfaces derived from the development plan's data model.
- */
+export interface Profile {
+  id: string;
+  nom: string | null;
+  quartier: string | null;
+  telephone: string | null;
+  role: 'resident' | 'enqueteur' | 'admin';
+  created_at: string;
+}
 
-export interface Preferences {}
+export interface SosSignal {
+  id: string;
+  user_id: string | null;
+  type: 'inondation' | 'glissement' | 'route_coupee' | 'autre';
+  priorite: 'faible' | 'moyenne' | 'haute' | 'critique';
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  photo_url: string | null;
+  signe_precurseur: string | null;
+  niveau_eau_estime: number | null;
+  quartier: string | null;
+  created_at: string;
+}
+
+export interface CommunityKnowledge {
+  id: string;
+  user_id: string | null;
+  titre: string;
+  description: string | null;
+  quartier: string | null;
+  type: 'savoir' | 'observation' | 'pratique' | 'risque';
+  latitude: number | null;
+  longitude: number | null;
+  photo_url: string | null;
+  valide: boolean;
+  created_at: string;
+}
+
+export interface FieldInterview {
+  id: string;
+  enqueteur_id: string | null;
+  nom_interviewe: string | null;
+  quartier: string | null;
+  age: number | null;
+  duree_residence: number | null;
+  historique_inondations: Record<string, unknown>[];
+  signes_precurseurs: Record<string, unknown>[];
+  zones_risque: Record<string, unknown>[];
+  pratiques_adaptation: Record<string, unknown>[];
+  ressources_reseaux: Record<string, unknown>[];
+  recommandations: string | null;
+  created_at: string;
+}
+
+export interface Conseil {
+  id: string;
+  titre: string;
+  contenu: string;
+  type: 'prevention' | 'evacuation' | 'apres_inondation' | 'sante' | 'infrastructure';
+  quartier: string | null;
+  ordre: number;
+}
+
+export interface Sensor {
+  id: string;
+  nom: string;
+  quartier: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  niveau_eau: number;
+  statut: 'actif' | 'inactif' | 'alerte';
+  derniere_lecture: string;
+}
+
+export interface QuartierSynthesis {
+  quartier: string;
+  nb_signalements: number;
+  niveau_eau_moyen: number;
+  derniere_alerte: string | null;
+  nb_savoirs: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  sources?: { titre: string; type: string }[];
+  timestamp: string;
+}
+
+export interface Preferences {
+  selectedQuartier?: string;
+}
