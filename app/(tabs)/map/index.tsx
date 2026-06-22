@@ -15,6 +15,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS, BAMAKO_CENTER } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
+import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import { PriorityBadge } from '@/components/priority-badge';
@@ -32,9 +33,11 @@ interface MapPin {
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
+  const savedQuartier = useAppStore((s) => s.preferences.selectedQuartier ?? null);
+  const setPreferences = useAppStore((s) => s.setPreferences);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedQuartier, setSelectedQuartier] = useState<string | null>(null);
+  const [selectedQuartier, setSelectedQuartier] = useState<string | null>(savedQuartier);
   const [activeLayers, setActiveLayers] = useState<Set<LayerType>>(
     new Set(['community_knowledge', 'sos_signals', 'sensors'])
   );
@@ -110,6 +113,11 @@ export default function MapScreen() {
     }
     return null;
   }, [synthesis, selectedQuartier]);
+
+  const handleSelectQuartier = useCallback((quartier: string | null) => {
+    setSelectedQuartier(quartier);
+    setPreferences({ selectedQuartier: quartier ?? undefined });
+  }, [setPreferences]);
 
   const toggleLayer = useCallback((layer: LayerType) => {
     setActiveLayers((prev) => {
@@ -193,7 +201,7 @@ export default function MapScreen() {
       >
         <TouchableOpacity
           style={[styles.quartierChip, !selectedQuartier && styles.quartierChipActive]}
-          onPress={() => setSelectedQuartier(null)}
+          onPress={() => handleSelectQuartier(null)}
           activeOpacity={0.7}
         >
           <Text style={[styles.quartierChipText, !selectedQuartier && styles.quartierChipTextActive]}>Tous</Text>
@@ -202,7 +210,7 @@ export default function MapScreen() {
           <TouchableOpacity
             key={q}
             style={[styles.quartierChip, selectedQuartier === q && styles.quartierChipActive]}
-            onPress={() => setSelectedQuartier(selectedQuartier === q ? null : q)}
+            onPress={() => handleSelectQuartier(selectedQuartier === q ? null : q)}
             activeOpacity={0.7}
           >
             <Text style={[styles.quartierChipText, selectedQuartier === q && styles.quartierChipTextActive]}>
@@ -292,10 +300,10 @@ export default function MapScreen() {
       {/* Bottom sheet modal for pin details */}
       <Modal visible={!!selectedPin} transparent animationType="slide">
         <Pressable style={styles.modalOverlay} onPress={() => setSelectedPin(null)}>
-          <Pressable style={[styles.bottomSheet, { paddingBottom: insets.bottom + 16 }]} onPress={() => {}}>
+          <View style={[styles.bottomSheet, { paddingBottom: insets.bottom + 16 }]}>
             <View style={styles.sheetHandle} />
             {selectedPin && <PinDetail pin={selectedPin} onClose={() => setSelectedPin(null)} />}
-          </Pressable>
+          </View>
         </Pressable>
       </Modal>
     </View>
