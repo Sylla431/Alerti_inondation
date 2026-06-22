@@ -19,6 +19,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import { PriorityBadge } from '@/components/priority-badge';
+import OsmMap from '@/components/osm-map';
 import type { SosSignal, CommunityKnowledge, Sensor, QuartierSynthesis } from '@/store/types';
 
 type LayerType = 'community_knowledge' | 'sos_signals' | 'sensors';
@@ -148,7 +149,7 @@ export default function MapScreen() {
     }
   }, []);
 
-  const getPinIcon = useCallback((pin: MapPin): keyof typeof Ionicons.glyphMap => {
+  const getPinIcon = useCallback((pin: MapPin): string => {
     switch (pin.layer) {
       case 'sos_signals':
         return 'warning';
@@ -157,9 +158,37 @@ export default function MapScreen() {
       case 'sensors':
         return 'hardware-chip';
       default:
-        return 'location';
+        return 'warning';
     }
   }, []);
+
+  // Build OSM-compatible pin data
+  const osmPins = useMemo(() => {
+    return filteredPins.map((pin) => ({
+      id: pin.id,
+      latitude: pin.latitude,
+      longitude: pin.longitude,
+      color: getPinColor(pin),
+      icon: getPinIcon(pin),
+      layer: pin.layer,
+    }));
+  }, [filteredPins, getPinColor, getPinIcon]);
+
+  const handlePinPress = useCallback(
+    (pinId: string) => {
+      const pin = pins.find((p) => p.id === pinId);
+      if (pin) {
+        setSelectedPin(pin);
+      }
+    },
+    [pins]
+  );
+
+  const handleMyQuartier = useCallback(() => {
+    if (savedQuartier) {
+      handleSelectQuartier(savedQuartier);
+    }
+  }, [savedQuartier, handleSelectQuartier]);
 
   if (loading) return <LoadingState message="Chargement de la carte..." />;
   if (error) return <ErrorState message={error} onRetry={fetchData} />;
@@ -169,7 +198,7 @@ export default function MapScreen() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Alert{"'"}i Carte</Text>
-        <Text style={styles.headerSubtitle}>Bamako</Text>
+        <Text style={styles.headerSubtitle}>Bamako, Mali</Text>
       </View>
 
       {/* Synthesis banner */}
@@ -248,53 +277,32 @@ export default function MapScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Map visualization (web-compatible) */}
+      {/* OpenStreetMap */}
       <View style={styles.mapContainer}>
-        <View style={styles.mapBackground}>
-          {/* Grid lines for visual effect */}
-          {Array.from({ length: 8 }).map((_, i) => (
-            <View key={`h-${i}`} style={[styles.gridLine, styles.gridLineH, { top: `${(i + 1) * 11}%` }]} />
-          ))}
-          {Array.from({ length: 8 }).map((_, i) => (
-            <View key={`v-${i}`} style={[styles.gridLine, styles.gridLineV, { left: `${(i + 1) * 11}%` }]} />
-          ))}
-
-          {/* Pins on map */}
-          {filteredPins.map((pin) => {
-            const x = ((pin.longitude - (BAMAKO_CENTER.longitude - 0.06)) / 0.12) * 100;
-            const y = ((BAMAKO_CENTER.latitude + 0.06 - pin.latitude) / 0.12) * 100;
-            const clampedX = Math.max(5, Math.min(95, x));
-            const clampedY = Math.max(5, Math.min(95, y));
-
-            return (
-              <TouchableOpacity
-                key={pin.id}
-                style={[
-                  styles.mapPin,
-                  {
-                    left: `${clampedX}%`,
-                    top: `${clampedY}%`,
-                    backgroundColor: getPinColor(pin),
-                  },
-                ]}
-                onPress={() => setSelectedPin(pin)}
-                activeOpacity={0.7}
-              >
-                <Ionicons name={getPinIcon(pin)} size={14} color={Colors.white} />
-              </TouchableOpacity>
-            );
-          })}
-
-          {/* Niger River representation */}
-          <View style={styles.river} />
-          <Text style={styles.riverLabel}>Niger</Text>
-        </View>
+        <OsmMap
+          pins={osmPins}
+          center={{ latitude: BAMAKO_CENTER.latitude, longitude: BAMAKO_CENTER.longitude }}
+          zoom={12}
+          onPinPress={handlePinPress}
+        />
 
         {/* Pin count indicator */}
         <View style={styles.pinCount}>
           <Ionicons name="location" size={14} color={Colors.primary} />
           <Text style={styles.pinCountText}>{filteredPins.length} points</Text>
         </View>
+
+        {/* "Mon quartier" floating button */}
+        {savedQuartier && (
+          <TouchableOpacity
+            style={styles.myQuartierButton}
+            onPress={handleMyQuartier}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="navigate" size={16} color={Colors.white} />
+            <Text style={styles.myQuartierText}>Mon quartier</Text>
+          </TouchableOpacity>
+        )}
       </View>
 
       {/* Bottom sheet modal for pin details */}
@@ -543,63 +551,12 @@ const styles = StyleSheet.create({
   mapContainer: {
     flex: 1,
     margin: 16,
+    marginTop: 4,
     borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: Colors.white,
-    boxShadow: '0 4px 14px rgba(15, 25, 51, 0.06)',
+    boxShadow: '0 4px 14px rgba(15, 25, 51, 0.08)',
     ...Platform.select({ android: { elevation: 3 } as object, default: {} }),
-  },
-  mapBackground: {
-    flex: 1,
-    backgroundColor: '#EFF6FF',
-    position: 'relative',
-  },
-  gridLine: {
-    position: 'absolute',
-    backgroundColor: '#DCE8F8',
-  },
-  gridLineH: {
-    left: 0,
-    right: 0,
-    height: 1,
-  },
-  gridLineV: {
-    top: 0,
-    bottom: 0,
-    width: 1,
-  },
-  river: {
-    position: 'absolute',
-    left: '10%',
-    right: '5%',
-    top: '45%',
-    height: 18,
-    backgroundColor: '#B3D4FC',
-    borderRadius: 10,
-    opacity: 0.6,
-    transform: [{ rotate: '-5deg' }],
-  },
-  riverLabel: {
-    position: 'absolute',
-    left: '42%',
-    top: '47%',
-    fontFamily: Fonts.medium,
-    fontSize: 10,
-    color: '#5B9BDE',
-    fontStyle: 'italic',
-  },
-  mapPin: {
-    position: 'absolute',
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: -14,
-    marginTop: -14,
-    borderWidth: 2,
-    borderColor: Colors.white,
-    boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
   },
   pinCount: {
     position: 'absolute',
@@ -612,12 +569,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 12,
-    boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+    boxShadow: '0 2px 6px rgba(0,0,0,0.12)',
   },
   pinCountText: {
     fontFamily: Fonts.medium,
     fontSize: 12,
     color: Colors.text,
+  },
+  myQuartierButton: {
+    position: 'absolute',
+    bottom: 12,
+    right: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 20,
+    boxShadow: '0 3px 10px rgba(31, 121, 235, 0.35)',
+  },
+  myQuartierText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 12,
+    color: Colors.white,
   },
   modalOverlay: {
     flex: 1,
