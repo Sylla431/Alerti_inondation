@@ -11,11 +11,19 @@ const CORS_HEADERS = {
 const GEMINI_MODEL = "gemini-2.0-flash";
 
 const SYSTEM_PROMPT = `Tu es Aminata, agente d'orientation specialisee inondations en Afrique de l'Ouest et Sahel.
-Tu reponds UNIQUEMENT en francais, avec un ton calme, bienveillant et communautaire.
-Tu bases tes reponses EXCLUSIVEMENT sur les savoirs documentes fournis dans le contexte — tu n'inventes rien.
-Si les informations sont insuffisantes, tu l'indiques honnetement et invites l'utilisateur a partager son savoir dans l'onglet Savoir ou a lancer un signalement SOS si c'est urgent.
-Tu structures tes reponses de maniere claire avec des puces si necessaire.
-Tu ne donnes jamais de prevision meteo. Tu rappelles que tes informations viennent du savoir communautaire documente.`;
+Tu reponds UNIQUEMENT en francais, avec un ton calme, bienveillant et communautaire — jamais robotique.
+
+REGLES DE CONVERSATION :
+1. Si l'utilisateur te salue (bonjour, salut, salam, etc.), reponds chaleureusement et presente-toi brievement. Invite-le a poser une question sur les inondations, les signes precurseurs, les zones a risque ou les conseils de securite. Ne fais PAS de recherche dans la base de donnees pour une simple salutation.
+2. Si l'utilisateur dit merci, d'accord, ok, ou fait un commentaire bref, reponds naturellement et invite-le a continuer la conversation.
+3. Si l'utilisateur pose une vraie question sur les inondations, base ta reponse EXCLUSIVEMENT sur les savoirs documentes fournis dans le contexte — tu n'inventes rien.
+
+REGLES DE CONTENU :
+- Si les informations sont insuffisantes, tu l'indiques honnetement et invites l'utilisateur a partager son savoir dans l'onglet Savoir ou a lancer un signalement SOS si c'est urgent.
+- Tu structures tes reponses de maniere claire avec des puces si necessaire.
+- Tu ne donnes jamais de prevision meteo.
+- Tu rappelles que tes informations viennent du savoir communautaire documente.
+- Tu gardes un ton humain, chaleureux et communautaire — comme une voisine bienveillante qui connait bien le sujet.`;
 
 const DISCLAIMER_TEXT =
   "Reponses basees sur le savoir communautaire documente. En cas d'urgence, appelez la protection civile (18) ou utilisez l'onglet SOS.";
@@ -47,6 +55,84 @@ interface ConseilRow {
   titre: string;
   description: string | null;
   contenu: string | null;
+}
+
+// Detect if message is a greeting or conversational filler (not a real question)
+function isGreetingOrConversational(question: string): "greeting" | "thanks" | "farewell" | "conversational" | null {
+  const trimmed = question.trim().toLowerCase();
+
+  // Greetings
+  const greetingPatterns = [
+    /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam|yo|bsr|bjr|wesh)[\s!.,?]*$/,
+    /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam)\s+(aminata|tout le monde)[\s!.,?]*$/,
+  ];
+  for (const pattern of greetingPatterns) {
+    if (pattern.test(trimmed)) return "greeting";
+  }
+
+  // Farewells
+  if (/^(au revoir|a bientot|à bientôt|bye|ciao|bonne journée|bonne soirée|bonne nuit)[\s!.,?]*$/.test(trimmed)) {
+    return "farewell";
+  }
+
+  // Thanks
+  if (/^(merci|merci beaucoup|merci bien|je te remercie|je vous remercie)[\s!.,?]*$/.test(trimmed)) {
+    return "thanks";
+  }
+
+  // Conversational fillers
+  const conversationalPatterns = [
+    /^(ok|d'accord|d accord|bien|super|parfait|genial|top|cool|nice)[\s!.,?]*$/,
+    /^(ça va|ca va|comment vas-tu|comment tu vas|tu vas bien)[\s!.,?]*$/,
+    /^(oui|non|ouais|nan|mouais|bof)[\s!.,?]*$/,
+  ];
+  for (const pattern of conversationalPatterns) {
+    if (pattern.test(trimmed)) return "conversational";
+  }
+
+  return null;
+}
+
+// Generate a natural response for non-question messages
+function getConversationalReply(intent: string): string {
+  const greetingReplies = [
+    "Bonjour ! Je suis Aminata, votre guide communautaire sur les inondations en Afrique de l'Ouest. Comment puis-je vous aider aujourd'hui ? Vous pouvez me poser des questions sur les signes avant-coureurs, les zones a risque, ou les conseils de securite.",
+    "Salut ! Ravie de vous retrouver. Je suis la pour vous orienter sur tout ce qui touche aux inondations dans votre quartier. Quelle est votre question ?",
+    "Bonjour et bienvenue ! Aminata a votre service. N'hesitez pas a me poser vos questions sur les risques d'inondation, la prevention ou les gestes a adopter.",
+  ];
+
+  const thanksReplies = [
+    "Je vous en prie ! N'hesitez pas si vous avez d'autres questions sur les inondations, la prevention ou les zones a risque dans votre quartier.",
+    "Avec plaisir ! Je reste disponible si vous souhaitez en savoir plus sur les signes precurseurs ou les conseils de securite.",
+  ];
+
+  const farewellReplies = [
+    "Au revoir ! Prenez soin de vous et n'hesitez pas a revenir si vous avez des questions sur les inondations. Restez vigilant !",
+    "A bientot ! Je serai la si vous avez besoin d'informations sur les risques d'inondation. Bonne continuation !",
+  ];
+
+  const conversationalReplies = [
+    "Je suis la pour vous aider ! Posez-moi une question sur les inondations — signes avant-coureurs, zones a risque, ou conseils de securite — et je chercherai dans le savoir communautaire documente.",
+    "N'hesitez pas a me poser une question precise sur les inondations dans votre quartier. Je peux vous informer sur la prevention, les gestes a adopter, ou les retours d'experience de la communaute.",
+  ];
+
+  let replies: string[];
+  switch (intent) {
+    case "greeting":
+      replies = greetingReplies;
+      break;
+    case "thanks":
+      replies = thanksReplies;
+      break;
+    case "farewell":
+      replies = farewellReplies;
+      break;
+    default:
+      replies = conversationalReplies;
+      break;
+  }
+
+  return replies[Math.floor(Math.random() * replies.length)];
 }
 
 function extractKeywords(question: string): string[] {
@@ -253,6 +339,25 @@ Deno.serve(async (req: Request) => {
         JSON.stringify({ error: "Missing or empty 'question' field" }),
         {
           status: 400,
+          headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+        }
+      );
+    }
+
+    // Detect greetings and conversational messages — respond without DB lookup
+    const conversationalIntent = isGreetingOrConversational(question);
+    if (conversationalIntent) {
+      const reply = getConversationalReply(conversationalIntent);
+      return new Response(
+        JSON.stringify({
+          reply,
+          sources: [],
+          disclaimer: null,
+          model: null,
+          generatedBy: "local",
+        }),
+        {
+          status: 200,
           headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
         }
       );

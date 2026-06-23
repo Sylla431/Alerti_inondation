@@ -19,13 +19,84 @@ import { useAppStore } from '@/store/useAppStore';
 import type { ChatMessage, ChatSource } from '@/store/types';
 
 const FALLBACK_ERROR_MESSAGE =
-  "Je n'ai pas pu accéder à la base de savoirs pour le moment. Réessayez dans un instant, ou consultez directement l'onglet Savoir pour les fiches documentées.";
+  "Je n’ai pas pu accéder à la base de savoirs pour le moment. Réessayez dans un instant, ou consultez directement l’onglet Savoir pour les fiches documentées.";
 
 const SUGGESTIONS = [
   "Quels signes avant l’eau au Niger ?",
   "Où monter quand ça pleut fort dans mon quartier ?",
   "Que faire après une inondation ?",
 ];
+
+// Greeting detection patterns
+const GREETING_PATTERNS = [
+  /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam|yo|bsr|bjr|wesh)[\s!.,?]*$/i,
+  /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam)\s+(aminata|tout le monde)[\s!.,?]*$/i,
+];
+
+const CONVERSATIONAL_PATTERNS = [
+  /^(merci|ok|d'accord|d accord|bien|super|parfait|genial|top|cool|nice)[\s!.,?]*$/i,
+  /^(ça va|ca va|comment vas-tu|comment tu vas|tu vas bien)[\s!.,?]*$/i,
+  /^(oui|non|ouais|nan|mouais|bof)[\s!.,?]*$/i,
+  /^(au revoir|a bientot|à bientôt|bye|ciao|bonne journée|bonne soirée|bonne nuit)[\s!.,?]*$/i,
+];
+
+const GREETING_RESPONSES = [
+  "Bonjour ! Je suis Aminata, votre guide communautaire sur les inondations en Afrique de l’Ouest. Comment puis-je vous aider aujourd’hui ? Vous pouvez me poser des questions sur les signes avant-coureurs, les zones à risque, ou les conseils de sécurité.",
+  "Salut ! Ravie de vous retrouver. Je suis là pour vous orienter sur tout ce qui touche aux inondations dans votre quartier. Quelle est votre question ?",
+  "Bonjour et bienvenue ! Aminata à votre service. N’hésitez pas à me poser vos questions sur les risques d’inondation, la prévention ou les gestes à adopter.",
+];
+
+const THANKS_RESPONSES = [
+  "Je vous en prie ! N’hésitez pas si vous avez d’autres questions sur les inondations, la prévention ou les zones à risque dans votre quartier.",
+  "Avec plaisir ! Je reste disponible si vous souhaitez en savoir plus sur les signes précurseurs ou les conseils de sécurité.",
+];
+
+const CONVERSATIONAL_RESPONSES = [
+  "Je suis là pour vous aider ! Posez-moi une question sur les inondations — signes avant-coureurs, zones à risque, ou conseils de sécurité — et je chercherai dans le savoir communautaire documenté.",
+  "N’hésitez pas à me poser une question précise sur les inondations dans votre quartier. Je peux vous informer sur la prévention, les gestes à adopter, ou les retours d’expérience de la communauté.",
+];
+
+const FAREWELL_RESPONSES = [
+  "Au revoir ! Prenez soin de vous et n’hésitez pas à revenir si vous avez des questions sur les inondations. Restez vigilant !",
+  "À bientôt ! Je serai là si vous avez besoin d’informations sur les risques d’inondation. Bonne continuation !",
+];
+
+type LocalIntentType = 'greeting' | 'thanks' | 'farewell' | 'conversational' | 'question';
+
+interface LocalIntentResult {
+  type: LocalIntentType;
+  response?: string;
+}
+
+function detectLocalIntent(message: string): LocalIntentResult {
+  const trimmed = message.trim();
+
+  for (const pattern of GREETING_PATTERNS) {
+    if (pattern.test(trimmed)) {
+      const response = GREETING_RESPONSES[Math.floor(Math.random() * GREETING_RESPONSES.length)];
+      return { type: 'greeting', response };
+    }
+  }
+
+  if (/^(au revoir|a bientot|bye|ciao|bonne journ.e|bonne soir.e|bonne nuit)[\s!.,?]*$/i.test(trimmed)) {
+    const response = FAREWELL_RESPONSES[Math.floor(Math.random() * FAREWELL_RESPONSES.length)];
+    return { type: 'farewell', response };
+  }
+
+  if (/^(merci|merci beaucoup|merci bien|je te remercie|je vous remercie)[\s!.,?]*$/i.test(trimmed)) {
+    const response = THANKS_RESPONSES[Math.floor(Math.random() * THANKS_RESPONSES.length)];
+    return { type: 'thanks', response };
+  }
+
+  for (const pattern of CONVERSATIONAL_PATTERNS) {
+    if (pattern.test(trimmed)) {
+      const response = CONVERSATIONAL_RESPONSES[Math.floor(Math.random() * CONVERSATIONAL_RESPONSES.length)];
+      return { type: 'conversational', response };
+    }
+  }
+
+  return { type: 'question' };
+}
 
 function ModelBadge({ model }: { model: string }) {
   return (
@@ -87,6 +158,22 @@ export default function OrientationScreen() {
 
       addMessage(userMessage);
       setInput('');
+
+      // Detect local intent — respond instantly for greetings/conversational messages
+      const intent = detectLocalIntent(query);
+      if (intent.type !== 'question' && intent.response) {
+        const localResponse: ChatMessage = {
+          id: `assistant-${Date.now()}`,
+          role: 'assistant',
+          content: intent.response,
+          timestamp: new Date().toISOString(),
+          generatedBy: 'local',
+        };
+        addMessage(localResponse);
+        return;
+      }
+
+      // Real question — call Edge Function with DB search + Gemini
       setSearching(true);
 
       try {
