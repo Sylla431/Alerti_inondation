@@ -203,7 +203,7 @@ export default function SosScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.headerTitle}>Signalements Citoyens</Text>
+          <Text style={styles.headerTitle}>Signalements</Text>
           <Text style={styles.headerSubtitle}>{signals.length} signalements actifs</Text>
         </View>
         <TouchableOpacity
