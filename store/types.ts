@@ -80,6 +80,15 @@ export interface QuartierSynthesis {
   nb_savoirs: number;
 }
 
+export interface QuartierSynthesisV2 {
+  commune: string;
+  evenements_inondation_documentes: number;
+  derniere_inondation_labellisee: string | null;
+  precip_7j_moyenne_jours_crues: number | null;
+  flood_days_count: number | null;
+  last_flood_date: string | null;
+}
+
 export interface ChatSource {
   id: string;
   titre: string;

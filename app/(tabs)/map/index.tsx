@@ -20,7 +20,7 @@ import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import { PriorityBadge } from '@/components/priority-badge';
 import OsmMap from '@/components/osm-map';
-import type { SosSignal, CommunityKnowledge, Sensor, QuartierSynthesis } from '@/store/types';
+import type { SosSignal, CommunityKnowledge, Sensor, QuartierSynthesis, QuartierSynthesisV2 } from '@/store/types';
 
 type LayerType = 'community_knowledge' | 'sos_signals' | 'sensors';
 
@@ -45,17 +45,19 @@ export default function MapScreen() {
   const [pins, setPins] = useState<MapPin[]>([]);
   const [selectedPin, setSelectedPin] = useState<MapPin | null>(null);
   const [synthesis, setSynthesis] = useState<QuartierSynthesis[]>([]);
+  const [synthesisV2, setSynthesisV2] = useState<QuartierSynthesisV2[]>([]);
 
   const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
 
-      const [sosRes, knowledgeRes, sensorsRes, synthRes] = await Promise.all([
+      const [sosRes, knowledgeRes, sensorsRes, synthRes, synthV2Res] = await Promise.all([
         supabase.from('sos_signals').select('*').order('created_at', { ascending: false }),
         supabase.from('community_knowledge').select('*'),
         supabase.from('sensors').select('*'),
         supabase.from('quartier_synthesis').select('*'),
+        supabase.from('quartier_synthesis_v2').select('*'),
       ]);
 
       const allPins: MapPin[] = [];
@@ -86,6 +88,7 @@ export default function MapScreen() {
 
       setPins(allPins);
       if (synthRes.data) setSynthesis(synthRes.data);
+      if (synthV2Res.data) setSynthesisV2(synthV2Res.data);
     } catch {
       setError('Impossible de charger les donnees de la carte');
     } finally {
@@ -114,6 +117,13 @@ export default function MapScreen() {
     }
     return null;
   }, [synthesis, selectedQuartier]);
+
+  const currentSynthesisV2 = useMemo(() => {
+    if (selectedQuartier) {
+      return synthesisV2.find((s) => s.commune === selectedQuartier);
+    }
+    return null;
+  }, [synthesisV2, selectedQuartier]);
 
   const handleSelectQuartier = useCallback((quartier: string | null) => {
     setSelectedQuartier(quartier);
@@ -217,6 +227,42 @@ export default function MapScreen() {
           <View style={styles.synthesisItem}>
             <Text style={styles.synthesisValue}>{currentSynthesis.nb_savoirs}</Text>
             <Text style={styles.synthesisLabel}>Savoirs</Text>
+          </View>
+        </View>
+      )}
+
+      {/* LSTM / Agent Synthese banner (v2) */}
+      {currentSynthesisV2 && (
+        <View style={styles.synthesisV2Banner}>
+          <View style={styles.synthesisV2Header}>
+            <Ionicons name="analytics-outline" size={14} color={Colors.primary} />
+            <Text style={styles.synthesisV2Title}>Donnees LSTM</Text>
+          </View>
+          <View style={styles.synthesisV2Row}>
+            <View style={styles.synthesisV2Item}>
+              <Text style={styles.synthesisV2Value}>
+                {currentSynthesisV2.evenements_inondation_documentes}
+              </Text>
+              <Text style={styles.synthesisV2Label}>Crues documentees</Text>
+            </View>
+            <View style={styles.synthesisV2Divider} />
+            <View style={styles.synthesisV2Item}>
+              <Text style={styles.synthesisV2Value}>
+                {currentSynthesisV2.derniere_inondation_labellisee
+                  ? new Date(currentSynthesisV2.derniere_inondation_labellisee).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+                  : '—'}
+              </Text>
+              <Text style={styles.synthesisV2Label}>Derniere crue</Text>
+            </View>
+            <View style={styles.synthesisV2Divider} />
+            <View style={styles.synthesisV2Item}>
+              <Text style={styles.synthesisV2Value}>
+                {currentSynthesisV2.precip_7j_moyenne_jours_crues !== null
+                  ? `${currentSynthesisV2.precip_7j_moyenne_jours_crues}mm`
+                  : '—'}
+              </Text>
+              <Text style={styles.synthesisV2Label}>Precip. 7j moy.</Text>
+            </View>
           </View>
         </View>
       )}
@@ -496,6 +542,54 @@ const styles = StyleSheet.create({
   synthesisDivider: {
     width: 1,
     backgroundColor: Colors.border,
+  },
+  synthesisV2Banner: {
+    marginHorizontal: 16,
+    marginTop: 8,
+    backgroundColor: `${Colors.primary}08`,
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: `${Colors.primary}20`,
+  },
+  synthesisV2Header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 8,
+  },
+  synthesisV2Title: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 11,
+    color: Colors.primary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  synthesisV2Row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  synthesisV2Item: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  synthesisV2Value: {
+    fontFamily: Fonts.bold,
+    fontSize: 15,
+    color: Colors.text,
+    fontVariant: ['tabular-nums'],
+  },
+  synthesisV2Label: {
+    fontFamily: Fonts.regular,
+    fontSize: 10,
+    color: Colors.textSecondary,
+    marginTop: 2,
+    textAlign: 'center',
+  },
+  synthesisV2Divider: {
+    width: 1,
+    height: 24,
+    backgroundColor: `${Colors.primary}20`,
   },
   quartierRow: {
     paddingHorizontal: 16,
