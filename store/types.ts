@@ -80,11 +80,20 @@ export interface QuartierSynthesis {
   nb_savoirs: number;
 }
 
+export interface ChatSource {
+  id: string;
+  titre: string;
+  porteur: string | null;
+  categorie: string | null;
+  source_type: string | null;
+  quartier: string | null;
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  sources?: { titre: string; type: string }[];
+  sources?: ChatSource[];
   timestamp: string;
 }
 
