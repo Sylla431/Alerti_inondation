@@ -26,7 +26,7 @@ export default function ProfileScreen() {
   const setProfile = useAppStore((s) => s.setProfile);
 
   if (!session) {
-    return <AuthScreen />;
+    return <AuthScreen insets={insets} />;
   }
 
   return (
@@ -41,8 +41,7 @@ export default function ProfileScreen() {
 }
 
 // === AUTH SCREEN ===
-function AuthScreen() {
-  const insets = useSafeAreaInsets();
+function AuthScreen({ insets }: { insets: { top: number; bottom: number } }) {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -74,7 +73,7 @@ function AuthScreen() {
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.authContainer, { paddingTop: insets.top + 40 }]}
+      contentContainerStyle={[styles.authContainer, { paddingTop: 24 }]}
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.authHeader}>
@@ -216,7 +215,7 @@ function ProfileView({
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.profileContainer, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20 }]}
+      contentContainerStyle={[styles.profileContainer, { paddingBottom: insets.bottom + 20 }]}
       showsVerticalScrollIndicator={false}
     >
       <Text style={styles.profileTitle}>Mon Profil</Text>

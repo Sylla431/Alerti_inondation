@@ -194,7 +194,7 @@ export default function MapScreen() {
   if (error) return <ErrorState message={error} onRetry={fetchData} />;
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Alert{"'"}i Carte</Text>

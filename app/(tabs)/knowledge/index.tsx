@@ -11,7 +11,6 @@ import {
   Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS } from '@/constants/Quartiers';
@@ -41,13 +40,12 @@ const CONSEIL_TYPES = [
 ];
 
 export default function KnowledgeScreen() {
-  const insets = useSafeAreaInsets();
   const session = useAppStore((s) => s.session);
   const profile = useAppStore((s) => s.profile);
   const [activeTab, setActiveTab] = useState<TabKey>('partager');
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Savoir Communautaire</Text>
       </View>

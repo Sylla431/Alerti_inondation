@@ -197,7 +197,7 @@ export default function SosScreen() {
   if (error) return <ErrorState message={error} onRetry={fetchSignals} />;
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={styles.container}>
       <View style={styles.header}>
         <View>
           <Text style={styles.headerTitle}>Alertes SOS</Text>
