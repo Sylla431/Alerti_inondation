@@ -95,6 +95,7 @@ export interface ChatMessage {
   content: string;
   sources?: ChatSource[];
   timestamp: string;
+  generatedBy?: 'ai' | 'local';
 }
 
 export interface Preferences {

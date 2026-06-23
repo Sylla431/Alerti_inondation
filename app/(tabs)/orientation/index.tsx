@@ -33,6 +33,12 @@ interface ConseilRow {
   contenu: string | null;
 }
 
+interface EdgeFunctionResponse {
+  reply: string;
+  sources: ChatSource[];
+  generatedBy: 'ai' | 'local';
+}
+
 function extractKeywords(question: string): string[] {
   return question
     .toLowerCase()
@@ -43,14 +49,11 @@ function extractKeywords(question: string): string[] {
 function detectIntention(question: string): string {
   const lower = question.toLowerCase();
   if (lower.includes('pendant') || lower.includes('maintenant')) {
-    // During flood: evacuation advice
     return '%evacuation%';
   }
   if (lower.includes('après') || lower.includes('apres') || lower.includes('aprés')) {
-    // After flood
     return '%apres%';
   }
-  // Before / prevention
   return '%prevention%';
 }
 
@@ -68,10 +71,43 @@ function scoreFiche(fiche: KnowledgeFiche, keywords: string[], userQuartier: str
   return score;
 }
 
-async function askAminata(
+async function askAminataViaEdgeFunction(
   question: string,
   quartier: string | null
-): Promise<{ reply: string; sources: ChatSource[] }> {
+): Promise<EdgeFunctionResponse> {
+  const { data: { session } } = await supabase.auth.getSession();
+  const accessToken = session?.access_token;
+
+  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+  const response = await fetch(`${supabaseUrl}/functions/v1/agent-orientation`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${accessToken ?? anonKey}`,
+      'apikey': anonKey ?? '',
+    },
+    body: JSON.stringify({ question, quartier }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.text();
+    throw new Error(`Edge function error ${response.status}: ${errorData}`);
+  }
+
+  const data = await response.json();
+  return {
+    reply: data.reply,
+    sources: data.sources ?? [],
+    generatedBy: data.generatedBy ?? 'local',
+  };
+}
+
+async function askAminataLocal(
+  question: string,
+  quartier: string | null
+): Promise<{ reply: string; sources: ChatSource[]; generatedBy: 'local' }> {
   const keywords = extractKeywords(question);
 
   // Query community_knowledge (validated only)
@@ -117,6 +153,7 @@ async function askAminata(
       reply:
         "Je n'ai pas encore de savoir documenté sur ce sujet pour votre quartier. Vous pouvez partager votre expérience dans l'onglet Savoir ou lancer un signalement SOS si c'est urgent.",
       sources: [],
+      generatedBy: 'local',
     };
   }
 
@@ -154,7 +191,21 @@ async function askAminata(
     quartier: fiche.quartier,
   }));
 
-  return { reply, sources };
+  return { reply, sources, generatedBy: 'local' };
+}
+
+async function askAminata(
+  question: string,
+  quartier: string | null
+): Promise<{ reply: string; sources: ChatSource[]; generatedBy: 'ai' | 'local' }> {
+  // Try Edge Function first (Gemini-powered)
+  try {
+    const result = await askAminataViaEdgeFunction(question, quartier);
+    return result;
+  } catch {
+    // Silent fallback to local logic on any error
+    return askAminataLocal(question, quartier);
+  }
 }
 
 const SUGGESTIONS = [
@@ -162,6 +213,22 @@ const SUGGESTIONS = [
   'Où monter quand ça pleut fort dans mon quartier ?',
   'Que faire après une inondation ?',
 ];
+
+function GeneratedByBadge({ generatedBy }: { generatedBy: 'ai' | 'local' }) {
+  const isAI = generatedBy === 'ai';
+  return (
+    <View style={[styles.generatedByBadge, isAI ? styles.badgeAI : styles.badgeLocal]}>
+      <Ionicons
+        name={isAI ? 'sparkles' : 'library-outline'}
+        size={10}
+        color={isAI ? '#7C3AED' : Colors.textSecondary}
+      />
+      <Text style={[styles.generatedByText, isAI ? styles.badgeTextAI : styles.badgeTextLocal]}>
+        {isAI ? 'IA' : 'Local'}
+      </Text>
+    </View>
+  );
+}
 
 export default function OrientationScreen() {
   const insets = useSafeAreaInsets();
@@ -208,13 +275,14 @@ export default function OrientationScreen() {
           }
         }
 
-        const { reply, sources } = await askAminata(query, userQuartier);
+        const { reply, sources, generatedBy } = await askAminata(query, userQuartier);
 
         const assistantMessage: ChatMessage = {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
           content: reply,
           sources: sources.length > 0 ? sources : undefined,
+          generatedBy,
           timestamp: new Date().toISOString(),
         };
 
@@ -226,6 +294,7 @@ export default function OrientationScreen() {
           content:
             'Désolée, une erreur est survenue lors de la recherche. Veuillez réessayer.',
           timestamp: new Date().toISOString(),
+          generatedBy: 'local',
         };
         addMessage(errorMessage);
       } finally {
@@ -305,6 +374,11 @@ export default function OrientationScreen() {
               >
                 {item.content}
               </Text>
+              {!isUser && item.generatedBy && (
+                <View style={styles.badgeRow}>
+                  <GeneratedByBadge generatedBy={item.generatedBy} />
+                </View>
+              )}
             </View>
             {!isUser && item.sources && item.sources.length > 0 && (
               <View style={styles.sourcesGrid}>
@@ -567,6 +641,38 @@ const styles = StyleSheet.create({
   },
   messageTextUser: {
     color: Colors.white,
+  },
+  // Generated By badge
+  badgeRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 6,
+  },
+  generatedByBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  badgeAI: {
+    backgroundColor: '#EDE9FE',
+  },
+  badgeLocal: {
+    backgroundColor: '#F0F3F9',
+  },
+  generatedByText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 9,
+    textTransform: 'uppercase',
+    letterSpacing: 0.3,
+  },
+  badgeTextAI: {
+    color: '#7C3AED',
+  },
+  badgeTextLocal: {
+    color: Colors.textSecondary,
   },
   // Source cards
   sourcesGrid: {
