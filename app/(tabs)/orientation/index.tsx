@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -252,7 +253,13 @@ export default function OrientationScreen() {
         style={styles.sourceChip}
         activeOpacity={0.7}
         onPress={() => {
-          // Could navigate to knowledge detail in future
+          const details = [
+            source.porteur ? `Source : ${source.porteur}` : null,
+            source.categorie ? `Catégorie : ${source.categorie}` : null,
+            source.source_type ? `Type : ${source.source_type}` : null,
+            source.quartier ? `Quartier : ${source.quartier}` : null,
+          ].filter(Boolean).join('\n');
+          Alert.alert(source.titre, details || 'Savoir communautaire documenté');
         }}
       >
         <View style={[styles.sourceChipDot, { backgroundColor: textColor }]} />
