@@ -37,16 +37,16 @@ function ModelBadge({ model }: { model: string }) {
 }
 
 function GeneratedByBadge({ generatedBy }: { generatedBy: 'ai' | 'local' }) {
-  const isAI = generatedBy === 'ai';
+  const isAi = generatedBy === 'ai';
   return (
-    <View style={[styles.generatedByBadge, isAI ? styles.badgeAI : styles.badgeLocal]}>
+    <View style={[styles.generatedByBadge, isAi ? styles.badgeAI : styles.badgeLocal]}>
       <Ionicons
-        name={isAI ? 'sparkles' : 'library-outline'}
+        name={isAi ? 'sparkles' : 'library-outline'}
         size={10}
-        color={isAI ? '#7C3AED' : Colors.textSecondary}
+        color={isAi ? '#7C3AED' : Colors.textSecondary}
       />
-      <Text style={[styles.generatedByText, isAI ? styles.badgeTextAI : styles.badgeTextLocal]}>
-        {isAI ? 'IA' : 'Local'}
+      <Text style={[styles.generatedByText, isAi ? styles.badgeTextAI : styles.badgeTextLocal]}>
+        {isAi ? 'IA' : 'Local'}
       </Text>
     </View>
   );
