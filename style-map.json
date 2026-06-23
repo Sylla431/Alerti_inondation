@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1782156838089,
+  "generatedAt": 1782210902168,
   "entries": {
     "Index@app/index.tsx:61": {
       "element": {
@@ -2026,157 +2026,975 @@
         }
       ]
     },
-    "EmptyState@components/empty-state.tsx:14": {
+    "renderMessage@app/(tabs)/orientation/index.tsx:125": {
       "element": {
-        "file": "components/empty-state.tsx",
-        "line": 14
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 125
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageBubbleContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 265,
+          "properties": {
+            "flexDirection": {
+              "line": 266,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 267,
+              "col": 16,
+              "endCol": 26,
+              "raw": "'flex-end'"
+            },
+            "gap": {
+              "line": 268,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "maxWidth": {
+              "line": 269,
+              "col": 14,
+              "endCol": 19,
+              "raw": "'85%'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:127": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 127
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.avatarAssistant",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 275,
+          "properties": {
+            "width": {
+              "line": 276,
+              "col": 11,
+              "endCol": 13,
+              "raw": "30"
+            },
+            "height": {
+              "line": 277,
+              "col": 12,
+              "endCol": 14,
+              "raw": "30"
+            },
+            "borderRadius": {
+              "line": 278,
+              "col": 18,
+              "endCol": 20,
+              "raw": "15"
+            },
+            "justifyContent": {
+              "line": 280,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 281,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:131": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 131
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageBubble",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 283,
+          "properties": {
+            "borderRadius": {
+              "line": 284,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "padding": {
+              "line": 285,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            },
+            "maxWidth": {
+              "line": 286,
+              "col": 14,
+              "endCol": 20,
+              "raw": "'100%'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:132": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 132
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.messageText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 298,
+          "properties": {
+            "fontSize": {
+              "line": 300,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "lineHeight": {
+              "line": 302,
+              "col": 16,
+              "endCol": 18,
+              "raw": "20"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:136": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 136
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourcesContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 307,
+          "properties": {
+            "marginTop": {
+              "line": 308,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            },
+            "paddingTop": {
+              "line": 309,
+              "col": 16,
+              "endCol": 17,
+              "raw": "8"
+            },
+            "borderTopWidth": {
+              "line": 310,
+              "col": 20,
+              "endCol": 21,
+              "raw": "1"
+            },
+            "gap": {
+              "line": 312,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:137": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 137
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourcesTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 314,
+          "properties": {
+            "fontSize": {
+              "line": 316,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:139": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 139
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourceChip",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 319,
+          "properties": {
+            "flexDirection": {
+              "line": 320,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 321,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 322,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 323,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 324,
+              "col": 21,
+              "endCol": 22,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 326,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            },
+            "alignSelf": {
+              "line": 327,
+              "col": 15,
+              "endCol": 27,
+              "raw": "'flex-start'"
+            }
+          }
+        }
+      ]
+    },
+    "renderMessage@app/(tabs)/orientation/index.tsx:145": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 145
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sourceText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 329,
+          "properties": {
+            "fontSize": {
+              "line": 331,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            },
+            "maxWidth": {
+              "line": 333,
+              "col": 14,
+              "endCol": 17,
+              "raw": "200"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:156": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 156
       },
       "styles": [
         {
           "origin": "stylesheet",
           "ref": "styles.container",
-          "file": "components/empty-state.tsx",
-          "defLine": 25,
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 252,
           "properties": {
+            "flex": {
+              "line": 252,
+              "col": 21,
+              "endCol": 22,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:162": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 162
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 253,
+          "properties": {
+            "flexDirection": {
+              "line": 254,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 255,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
             "alignItems": {
-              "line": 26,
+              "line": 256,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 257,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 258,
+              "col": 16,
+              "endCol": 18,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 259,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:164": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 164
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 261,
+          "properties": {
+            "fontSize": {
+              "line": 261,
+              "col": 51,
+              "endCol": 53,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:165": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 165
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerSubtitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 262,
+          "properties": {
+            "fontSize": {
+              "line": 262,
+              "col": 57,
+              "endCol": 59,
+              "raw": "13"
+            },
+            "marginTop": {
+              "line": 262,
+              "col": 101,
+              "endCol": 102,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:168": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 168
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.clearBtn",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 263,
+          "properties": {
+            "padding": {
+              "line": 263,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:184": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 184
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 380,
+          "properties": {
+            "flex": {
+              "line": 381,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 382,
               "col": 16,
               "endCol": 24,
               "raw": "'center'"
             },
             "justifyContent": {
-              "line": 27,
+              "line": 383,
               "col": 20,
               "endCol": 28,
               "raw": "'center'"
             },
             "padding": {
-              "line": 28,
+              "line": 384,
               "col": 13,
               "endCol": 15,
-              "raw": "32"
+              "raw": "24"
             },
             "gap": {
-              "line": 29,
+              "line": 385,
               "col": 9,
-              "endCol": 10,
-              "raw": "8"
+              "endCol": 11,
+              "raw": "12"
             }
           }
         }
       ]
     },
-    "EmptyState@components/empty-state.tsx:15": {
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:185": {
       "element": {
-        "file": "components/empty-state.tsx",
-        "line": 15
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 185
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "styles.iconContainer",
-          "file": "components/empty-state.tsx",
-          "defLine": 31,
+          "ref": "styles.welcomeIcon",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 387,
           "properties": {
             "width": {
-              "line": 32,
+              "line": 388,
               "col": 11,
               "endCol": 13,
               "raw": "72"
             },
             "height": {
-              "line": 33,
+              "line": 389,
               "col": 12,
               "endCol": 14,
               "raw": "72"
             },
             "borderRadius": {
-              "line": 34,
+              "line": 390,
               "col": 18,
               "endCol": 20,
               "raw": "36"
             },
             "justifyContent": {
-              "line": 36,
+              "line": 392,
               "col": 20,
               "endCol": 28,
               "raw": "'center'"
             },
             "alignItems": {
-              "line": 37,
+              "line": 393,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:188": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 188
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeTitle",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 395,
+          "properties": {
+            "fontSize": {
+              "line": 397,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            },
+            "textAlign": {
+              "line": 399,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:189": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 189
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.welcomeText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 401,
+          "properties": {
+            "fontSize": {
+              "line": 403,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 405,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "lineHeight": {
+              "line": 406,
+              "col": 16,
+              "endCol": 18,
+              "raw": "20"
+            },
+            "maxWidth": {
+              "line": 407,
+              "col": 14,
+              "endCol": 17,
+              "raw": "300"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:192": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 192
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionsContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 409,
+          "properties": {
+            "marginTop": {
+              "line": 410,
+              "col": 15,
+              "endCol": 17,
+              "raw": "16"
+            },
+            "gap": {
+              "line": 411,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "width": {
+              "line": 412,
+              "col": 11,
+              "endCol": 17,
+              "raw": "'100%'"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:193": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 193
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionsLabel",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 414,
+          "properties": {
+            "fontSize": {
+              "line": 416,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:200": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 200
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionChip",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 419,
+          "properties": {
+            "flexDirection": {
+              "line": 420,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 421,
               "col": 16,
               "endCol": 24,
               "raw": "'center'"
             },
-            "marginBottom": {
-              "line": 38,
+            "gap": {
+              "line": 422,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingHorizontal": {
+              "line": 424,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 425,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 426,
               "col": 18,
-              "endCol": 19,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 427,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:209": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 209
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.suggestionText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 430,
+          "properties": {
+            "fontSize": {
+              "line": 432,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:219": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 219
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.searchingIndicator",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 335,
+          "properties": {
+            "flexDirection": {
+              "line": 336,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 337,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 338,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 339,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 340,
+              "col": 21,
+              "endCol": 22,
               "raw": "8"
             }
           }
         }
       ]
     },
-    "EmptyState@components/empty-state.tsx:18": {
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:221": {
       "element": {
-        "file": "components/empty-state.tsx",
-        "line": 18
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 221
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "styles.title",
-          "file": "components/empty-state.tsx",
-          "defLine": 40,
+          "ref": "styles.searchingText",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 342,
           "properties": {
             "fontSize": {
-              "line": 42,
+              "line": 344,
               "col": 14,
               "endCol": 16,
-              "raw": "16"
-            },
-            "textAlign": {
-              "line": 44,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
+              "raw": "12"
             }
           }
         }
       ]
     },
-    "EmptyState@components/empty-state.tsx:19": {
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:226": {
       "element": {
-        "file": "components/empty-state.tsx",
-        "line": 19
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 226
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "styles.description",
-          "file": "components/empty-state.tsx",
-          "defLine": 46,
+          "ref": "styles.inputContainer",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 347,
           "properties": {
+            "flexDirection": {
+              "line": 348,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 349,
+              "col": 16,
+              "endCol": 26,
+              "raw": "'flex-end'"
+            },
+            "paddingHorizontal": {
+              "line": 350,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingTop": {
+              "line": 351,
+              "col": 16,
+              "endCol": 18,
+              "raw": "10"
+            },
+            "gap": {
+              "line": 352,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "borderTopWidth": {
+              "line": 354,
+              "col": 20,
+              "endCol": 21,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:227": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 227
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textInput",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 357,
+          "properties": {
+            "flex": {
+              "line": 358,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "borderRadius": {
+              "line": 360,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "paddingHorizontal": {
+              "line": 361,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingVertical": {
+              "line": 362,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
             "fontSize": {
-              "line": 48,
+              "line": 364,
               "col": 14,
               "endCol": 16,
               "raw": "14"
             },
-            "textAlign": {
-              "line": 50,
+            "maxHeight": {
+              "line": 366,
               "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "maxWidth": {
-              "line": 51,
-              "col": 14,
-              "endCol": 17,
-              "raw": "280"
+              "endCol": 18,
+              "raw": "100"
             }
           }
+        }
+      ]
+    },
+    "OrientationScreen@app/(tabs)/orientation/index.tsx:238": {
+      "element": {
+        "file": "app/(tabs)/orientation/index.tsx",
+        "line": 238
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sendButton",
+          "file": "app/(tabs)/orientation/index.tsx",
+          "defLine": 368,
+          "properties": {
+            "width": {
+              "line": 369,
+              "col": 11,
+              "endCol": 13,
+              "raw": "40"
+            },
+            "height": {
+              "line": 370,
+              "col": 12,
+              "endCol": 14,
+              "raw": "40"
+            },
+            "borderRadius": {
+              "line": 371,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "justifyContent": {
+              "line": 373,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 374,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
         }
       ]
     },
@@ -3685,6 +4503,2252 @@
               "col": 14,
               "endCol": 16,
               "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:197": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 197
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 452,
+          "properties": {
+            "flex": {
+              "line": 453,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:199": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 199
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 456,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 457,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 458,
+              "col": 16,
+              "endCol": 18,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 459,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:200": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 200
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 461,
+          "properties": {
+            "fontSize": {
+              "line": 463,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:201": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 201
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerSubtitle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 466,
+          "properties": {
+            "fontSize": {
+              "line": 468,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:206": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 206
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisBanner",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 471,
+          "properties": {
+            "flexDirection": {
+              "line": 472,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "marginHorizontal": {
+              "line": 473,
+              "col": 22,
+              "endCol": 24,
+              "raw": "16"
+            },
+            "borderRadius": {
+              "line": 475,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 476,
+              "col": 13,
+              "endCol": 15,
+              "raw": "12"
+            },
+            "boxShadow": {
+              "line": 477,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.06)'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:207": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 207
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisItem",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 480,
+          "properties": {
+            "flex": {
+              "line": 481,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 482,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:208": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 208
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisValue",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 484,
+          "properties": {
+            "fontSize": {
+              "line": 486,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:209": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 209
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisLabel",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 490,
+          "properties": {
+            "fontSize": {
+              "line": 492,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            },
+            "marginTop": {
+              "line": 494,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:211": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 211
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisDivider",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 496,
+          "properties": {
+            "width": {
+              "line": 497,
+              "col": 11,
+              "endCol": 12,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:212": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 212
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisItem",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 480,
+          "properties": {
+            "flex": {
+              "line": 481,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 482,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:213": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 213
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisValue",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 484,
+          "properties": {
+            "fontSize": {
+              "line": 486,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:214": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 214
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisLabel",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 490,
+          "properties": {
+            "fontSize": {
+              "line": 492,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            },
+            "marginTop": {
+              "line": 494,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:216": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 216
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisDivider",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 496,
+          "properties": {
+            "width": {
+              "line": 497,
+              "col": 11,
+              "endCol": 12,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:217": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 217
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisItem",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 480,
+          "properties": {
+            "flex": {
+              "line": 481,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 482,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:218": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 218
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisValue",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 484,
+          "properties": {
+            "fontSize": {
+              "line": 486,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:219": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 219
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.synthesisLabel",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 490,
+          "properties": {
+            "fontSize": {
+              "line": 492,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            },
+            "marginTop": {
+              "line": 494,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:225": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/map/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 228,
+              "col": 27,
+              "endCol": 28,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:231": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 231
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChip",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 505,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 506,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 507,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 508,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 510,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:236": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 236
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChipText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 517,
+          "properties": {
+            "fontSize": {
+              "line": 519,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:239": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 239
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChip",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 505,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 506,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 507,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 508,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 510,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:245": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 245
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierChipText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 517,
+          "properties": {
+            "fontSize": {
+              "line": 519,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:253": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 253
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 525,
+          "properties": {
+            "flexDirection": {
+              "line": 526,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "paddingHorizontal": {
+              "line": 527,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "gap": {
+              "line": 528,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingBottom": {
+              "line": 529,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:254": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 254
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerToggle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 531,
+          "properties": {
+            "flexDirection": {
+              "line": 532,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 533,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 534,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 535,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 536,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 537,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            },
+            "borderWidth": {
+              "line": 539,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:260": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 260
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 546,
+          "properties": {
+            "fontSize": {
+              "line": 548,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:262": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 262
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerToggle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 531,
+          "properties": {
+            "flexDirection": {
+              "line": 532,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 533,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 534,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 535,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 536,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 537,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            },
+            "borderWidth": {
+              "line": 539,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:268": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 268
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 546,
+          "properties": {
+            "fontSize": {
+              "line": 548,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:270": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 270
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerToggle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 531,
+          "properties": {
+            "flexDirection": {
+              "line": 532,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 533,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 534,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 535,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 536,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 537,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            },
+            "borderWidth": {
+              "line": 539,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:276": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 276
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.layerText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 546,
+          "properties": {
+            "fontSize": {
+              "line": 548,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:281": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 281
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.mapContainer",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 551,
+          "properties": {
+            "flex": {
+              "line": 552,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "margin": {
+              "line": 553,
+              "col": 12,
+              "endCol": 14,
+              "raw": "16"
+            },
+            "marginTop": {
+              "line": 554,
+              "col": 15,
+              "endCol": 16,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 555,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "overflow": {
+              "line": 556,
+              "col": 14,
+              "endCol": 22,
+              "raw": "'hidden'"
+            },
+            "boxShadow": {
+              "line": 558,
+              "col": 15,
+              "endCol": 50,
+              "raw": "'0 4px 14px rgba(15, 25, 51, 0.08)'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:290": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 290
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.pinCount",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 561,
+          "properties": {
+            "position": {
+              "line": 562,
+              "col": 14,
+              "endCol": 24,
+              "raw": "'absolute'"
+            },
+            "bottom": {
+              "line": 563,
+              "col": 12,
+              "endCol": 14,
+              "raw": "12"
+            },
+            "left": {
+              "line": 564,
+              "col": 10,
+              "endCol": 12,
+              "raw": "12"
+            },
+            "flexDirection": {
+              "line": 565,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 566,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 567,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 569,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 570,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 571,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "boxShadow": {
+              "line": 572,
+              "col": 15,
+              "endCol": 43,
+              "raw": "'0 2px 6px rgba(0,0,0,0.12)'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:292": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 292
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.pinCountText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 574,
+          "properties": {
+            "fontSize": {
+              "line": 576,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:297": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 297
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.myQuartierButton",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 579,
+          "properties": {
+            "position": {
+              "line": 580,
+              "col": 14,
+              "endCol": 24,
+              "raw": "'absolute'"
+            },
+            "bottom": {
+              "line": 581,
+              "col": 12,
+              "endCol": 14,
+              "raw": "12"
+            },
+            "right": {
+              "line": 582,
+              "col": 11,
+              "endCol": 13,
+              "raw": "12"
+            },
+            "flexDirection": {
+              "line": 583,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 584,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 585,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 587,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 588,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 589,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "boxShadow": {
+              "line": 590,
+              "col": 15,
+              "endCol": 52,
+              "raw": "'0 3px 10px rgba(31, 121, 235, 0.35)'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:303": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 303
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.myQuartierText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 592,
+          "properties": {
+            "fontSize": {
+              "line": 594,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:310": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 310
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.modalOverlay",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 597,
+          "properties": {
+            "flex": {
+              "line": 598,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "backgroundColor": {
+              "line": 599,
+              "col": 21,
+              "endCol": 38,
+              "raw": "'rgba(0,0,0,0.4)'"
+            },
+            "justifyContent": {
+              "line": 600,
+              "col": 20,
+              "endCol": 30,
+              "raw": "'flex-end'"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:311": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 311
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.bottomSheet",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 602,
+          "properties": {
+            "borderTopLeftRadius": {
+              "line": 604,
+              "col": 25,
+              "endCol": 27,
+              "raw": "20"
+            },
+            "borderTopRightRadius": {
+              "line": 605,
+              "col": 26,
+              "endCol": 28,
+              "raw": "20"
+            },
+            "padding": {
+              "line": 606,
+              "col": 13,
+              "endCol": 15,
+              "raw": "20"
+            },
+            "minHeight": {
+              "line": 607,
+              "col": 15,
+              "endCol": 18,
+              "raw": "200"
+            }
+          }
+        }
+      ]
+    },
+    "MapScreen@app/(tabs)/map/index.tsx:312": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 312
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.sheetHandle",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 609,
+          "properties": {
+            "width": {
+              "line": 610,
+              "col": 11,
+              "endCol": 13,
+              "raw": "36"
+            },
+            "height": {
+              "line": 611,
+              "col": 12,
+              "endCol": 13,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 613,
+              "col": 18,
+              "endCol": 19,
+              "raw": "2"
+            },
+            "alignSelf": {
+              "line": 614,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 615,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:327": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 327
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.content",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 435,
+          "properties": {
+            "gap": {
+              "line": 435,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "paddingTop": {
+              "line": 435,
+              "col": 34,
+              "endCol": 35,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:328": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 328
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.row",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 436,
+          "properties": {
+            "flexDirection": {
+              "line": 436,
+              "col": 24,
+              "endCol": 29,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 436,
+              "col": 43,
+              "endCol": 51,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 436,
+              "col": 58,
+              "endCol": 59,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:330": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 330
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.title",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 437,
+          "properties": {
+            "fontSize": {
+              "line": 437,
+              "col": 49,
+              "endCol": 51,
+              "raw": "16"
+            },
+            "flex": {
+              "line": 437,
+              "col": 79,
+              "endCol": 80,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:333": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 333
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.type",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 438,
+          "properties": {
+            "fontSize": {
+              "line": 438,
+              "col": 46,
+              "endCol": 48,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:338": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 338
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.description",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 439,
+          "properties": {
+            "fontSize": {
+              "line": 439,
+              "col": 54,
+              "endCol": 56,
+              "raw": "14"
+            },
+            "lineHeight": {
+              "line": 439,
+              "col": 90,
+              "endCol": 92,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:340": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 340
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:342": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 342
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:346": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 346
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:348": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 348
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:352": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 352
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:354": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 354
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:357": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 357
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.date",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 442,
+          "properties": {
+            "fontSize": {
+              "line": 442,
+              "col": 47,
+              "endCol": 49,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 442,
+              "col": 90,
+              "endCol": 91,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:366": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 366
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.content",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 435,
+          "properties": {
+            "gap": {
+              "line": 435,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "paddingTop": {
+              "line": 435,
+              "col": 34,
+              "endCol": 35,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:367": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 367
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.row",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 436,
+          "properties": {
+            "flexDirection": {
+              "line": 436,
+              "col": 24,
+              "endCol": 29,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 436,
+              "col": 43,
+              "endCol": 51,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 436,
+              "col": 58,
+              "endCol": 59,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:369": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 369
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.title",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 437,
+          "properties": {
+            "fontSize": {
+              "line": 437,
+              "col": 49,
+              "endCol": 51,
+              "raw": "16"
+            },
+            "flex": {
+              "line": 437,
+              "col": 79,
+              "endCol": 80,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:371": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 371
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.typeBadge",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 443,
+          "properties": {
+            "alignSelf": {
+              "line": 443,
+              "col": 26,
+              "endCol": 38,
+              "raw": "'flex-start'"
+            },
+            "paddingHorizontal": {
+              "line": 443,
+              "col": 99,
+              "endCol": 101,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 443,
+              "col": 120,
+              "endCol": 121,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 443,
+              "col": 137,
+              "endCol": 139,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:372": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 372
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.typeBadgeText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 444,
+          "properties": {
+            "fontSize": {
+              "line": 444,
+              "col": 55,
+              "endCol": 57,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:376": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 376
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.description",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 439,
+          "properties": {
+            "fontSize": {
+              "line": 439,
+              "col": 54,
+              "endCol": 56,
+              "raw": "14"
+            },
+            "lineHeight": {
+              "line": 439,
+              "col": 90,
+              "endCol": 92,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:378": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 378
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:380": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 380
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:383": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 383
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.date",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 442,
+          "properties": {
+            "fontSize": {
+              "line": 442,
+              "col": 47,
+              "endCol": 49,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 442,
+              "col": 90,
+              "endCol": 91,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:392": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 392
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.content",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 435,
+          "properties": {
+            "gap": {
+              "line": 435,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "paddingTop": {
+              "line": 435,
+              "col": 34,
+              "endCol": 35,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:393": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 393
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.row",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 436,
+          "properties": {
+            "flexDirection": {
+              "line": 436,
+              "col": 24,
+              "endCol": 29,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 436,
+              "col": 43,
+              "endCol": 51,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 436,
+              "col": 58,
+              "endCol": 59,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:395": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 395
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.title",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 437,
+          "properties": {
+            "fontSize": {
+              "line": 437,
+              "col": 49,
+              "endCol": 51,
+              "raw": "16"
+            },
+            "flex": {
+              "line": 437,
+              "col": 79,
+              "endCol": 80,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:397": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 397
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.statusBadge",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 445,
+          "properties": {
+            "alignSelf": {
+              "line": 445,
+              "col": 28,
+              "endCol": 40,
+              "raw": "'flex-start'"
+            },
+            "flexDirection": {
+              "line": 445,
+              "col": 57,
+              "endCol": 62,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 445,
+              "col": 76,
+              "endCol": 84,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 445,
+              "col": 91,
+              "endCol": 92,
+              "raw": "5"
+            },
+            "paddingHorizontal": {
+              "line": 445,
+              "col": 113,
+              "endCol": 115,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 445,
+              "col": 134,
+              "endCol": 135,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 445,
+              "col": 151,
+              "endCol": 153,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:398": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 398
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.statusDot",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 446,
+          "properties": {
+            "width": {
+              "line": 446,
+              "col": 22,
+              "endCol": 23,
+              "raw": "6"
+            },
+            "height": {
+              "line": 446,
+              "col": 33,
+              "endCol": 34,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 446,
+              "col": 50,
+              "endCol": 51,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:399": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 399
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.statusText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 447,
+          "properties": {
+            "fontSize": {
+              "line": 447,
+              "col": 52,
+              "endCol": 54,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:403": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 403
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:405": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 405
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:408": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 408
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoRow",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 440,
+          "properties": {
+            "flexDirection": {
+              "line": 440,
+              "col": 28,
+              "endCol": 33,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 440,
+              "col": 47,
+              "endCol": 55,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 440,
+              "col": 62,
+              "endCol": 63,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:410": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 410
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.infoText",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 441,
+          "properties": {
+            "fontSize": {
+              "line": 441,
+              "col": 51,
+              "endCol": 53,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "renderContent@app/(tabs)/map/index.tsx:413": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 413
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.date",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 442,
+          "properties": {
+            "fontSize": {
+              "line": 442,
+              "col": 47,
+              "endCol": 49,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 442,
+              "col": 90,
+              "endCol": 91,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "PinDetail@app/(tabs)/map/index.tsx:426": {
+      "element": {
+        "file": "app/(tabs)/map/index.tsx",
+        "line": 426
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "detailStyles.closeBtn",
+          "file": "app/(tabs)/map/index.tsx",
+          "defLine": 448,
+          "properties": {
+            "position": {
+              "line": 448,
+              "col": 24,
+              "endCol": 34,
+              "raw": "'absolute'"
+            },
+            "top": {
+              "line": 448,
+              "col": 41,
+              "endCol": 42,
+              "raw": "0"
+            },
+            "right": {
+              "line": 448,
+              "col": 51,
+              "endCol": 52,
+              "raw": "0"
+            },
+            "padding": {
+              "line": 448,
+              "col": 63,
+              "endCol": 64,
+              "raw": "4"
+            },
+            "zIndex": {
+              "line": 448,
+              "col": 74,
+              "endCol": 76,
+              "raw": "10"
             }
           }
         }
@@ -6492,3283 +9556,119 @@
         }
       ]
     },
-    "renderMessage@app/(tabs)/orientation/index.tsx:125": {
+    "PriorityBadge@components/priority-badge.tsx:22": {
       "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 125
+        "file": "components/priority-badge.tsx",
+        "line": 22
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "styles.messageBubbleContainer",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 265,
+          "ref": "styles.badge",
+          "file": "components/priority-badge.tsx",
+          "defLine": 32,
           "properties": {
             "flexDirection": {
-              "line": 266,
+              "line": 33,
               "col": 19,
               "endCol": 24,
               "raw": "'row'"
             },
             "alignItems": {
-              "line": 267,
-              "col": 16,
-              "endCol": 26,
-              "raw": "'flex-end'"
-            },
-            "gap": {
-              "line": 268,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "maxWidth": {
-              "line": 269,
-              "col": 14,
-              "endCol": 19,
-              "raw": "'85%'"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:127": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 127
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.avatarAssistant",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 275,
-          "properties": {
-            "width": {
-              "line": 276,
-              "col": 11,
-              "endCol": 13,
-              "raw": "30"
-            },
-            "height": {
-              "line": 277,
-              "col": 12,
-              "endCol": 14,
-              "raw": "30"
-            },
-            "borderRadius": {
-              "line": 278,
-              "col": 18,
-              "endCol": 20,
-              "raw": "15"
-            },
-            "justifyContent": {
-              "line": 280,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 281,
+              "line": 34,
               "col": 16,
               "endCol": 24,
               "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:131": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 131
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.messageBubble",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 283,
-          "properties": {
-            "borderRadius": {
-              "line": 284,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            },
-            "padding": {
-              "line": 285,
-              "col": 13,
-              "endCol": 15,
-              "raw": "12"
-            },
-            "maxWidth": {
-              "line": 286,
-              "col": 14,
-              "endCol": 20,
-              "raw": "'100%'"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:132": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 132
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.messageText",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 298,
-          "properties": {
-            "fontSize": {
-              "line": 300,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "lineHeight": {
-              "line": 302,
-              "col": 16,
-              "endCol": 18,
-              "raw": "20"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:136": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 136
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sourcesContainer",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 307,
-          "properties": {
-            "marginTop": {
-              "line": 308,
-              "col": 15,
-              "endCol": 16,
-              "raw": "8"
-            },
-            "paddingTop": {
-              "line": 309,
-              "col": 16,
-              "endCol": 17,
-              "raw": "8"
-            },
-            "borderTopWidth": {
-              "line": 310,
-              "col": 20,
-              "endCol": 21,
-              "raw": "1"
-            },
-            "gap": {
-              "line": 312,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:137": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 137
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sourcesTitle",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 314,
-          "properties": {
-            "fontSize": {
-              "line": 316,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:139": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 139
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sourceChip",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 319,
-          "properties": {
-            "flexDirection": {
-              "line": 320,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 321,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 322,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
             },
             "paddingHorizontal": {
-              "line": 323,
+              "line": 35,
               "col": 23,
-              "endCol": 24,
-              "raw": "8"
+              "endCol": 25,
+              "raw": "10"
             },
             "paddingVertical": {
-              "line": 324,
+              "line": 36,
               "col": 21,
               "endCol": 22,
-              "raw": "3"
-            },
-            "borderRadius": {
-              "line": 326,
-              "col": 18,
-              "endCol": 19,
-              "raw": "6"
-            },
-            "alignSelf": {
-              "line": 327,
-              "col": 15,
-              "endCol": 27,
-              "raw": "'flex-start'"
-            }
-          }
-        }
-      ]
-    },
-    "renderMessage@app/(tabs)/orientation/index.tsx:145": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 145
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sourceText",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 329,
-          "properties": {
-            "fontSize": {
-              "line": 331,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            },
-            "maxWidth": {
-              "line": 333,
-              "col": 14,
-              "endCol": 17,
-              "raw": "200"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:156": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 156
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 252,
-          "properties": {
-            "flex": {
-              "line": 252,
-              "col": 21,
-              "endCol": 22,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:162": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 162
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.header",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 253,
-          "properties": {
-            "flexDirection": {
-              "line": 254,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "justifyContent": {
-              "line": 255,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            },
-            "alignItems": {
-              "line": 256,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "paddingHorizontal": {
-              "line": 257,
-              "col": 23,
-              "endCol": 25,
-              "raw": "20"
-            },
-            "paddingTop": {
-              "line": 258,
-              "col": 16,
-              "endCol": 18,
-              "raw": "12"
-            },
-            "paddingBottom": {
-              "line": 259,
-              "col": 19,
-              "endCol": 20,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:164": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 164
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerTitle",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 261,
-          "properties": {
-            "fontSize": {
-              "line": 261,
-              "col": 51,
-              "endCol": 53,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:165": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 165
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerSubtitle",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 262,
-          "properties": {
-            "fontSize": {
-              "line": 262,
-              "col": 57,
-              "endCol": 59,
-              "raw": "13"
-            },
-            "marginTop": {
-              "line": 262,
-              "col": 101,
-              "endCol": 102,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:168": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 168
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.clearBtn",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 263,
-          "properties": {
-            "padding": {
-              "line": 263,
-              "col": 23,
-              "endCol": 24,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:184": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 184
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.welcomeContainer",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 380,
-          "properties": {
-            "flex": {
-              "line": 381,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 382,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 383,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 384,
-              "col": 13,
-              "endCol": 15,
-              "raw": "24"
-            },
-            "gap": {
-              "line": 385,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:185": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 185
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.welcomeIcon",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 387,
-          "properties": {
-            "width": {
-              "line": 388,
-              "col": 11,
-              "endCol": 13,
-              "raw": "72"
-            },
-            "height": {
-              "line": 389,
-              "col": 12,
-              "endCol": 14,
-              "raw": "72"
-            },
-            "borderRadius": {
-              "line": 390,
-              "col": 18,
-              "endCol": 20,
-              "raw": "36"
-            },
-            "justifyContent": {
-              "line": 392,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 393,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:188": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 188
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.welcomeTitle",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 395,
-          "properties": {
-            "fontSize": {
-              "line": 397,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            },
-            "textAlign": {
-              "line": 399,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:189": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 189
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.welcomeText",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 401,
-          "properties": {
-            "fontSize": {
-              "line": 403,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "textAlign": {
-              "line": 405,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "lineHeight": {
-              "line": 406,
-              "col": 16,
-              "endCol": 18,
-              "raw": "20"
-            },
-            "maxWidth": {
-              "line": 407,
-              "col": 14,
-              "endCol": 17,
-              "raw": "300"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:192": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 192
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.suggestionsContainer",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 409,
-          "properties": {
-            "marginTop": {
-              "line": 410,
-              "col": 15,
-              "endCol": 17,
-              "raw": "16"
-            },
-            "gap": {
-              "line": 411,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "width": {
-              "line": 412,
-              "col": 11,
-              "endCol": 17,
-              "raw": "'100%'"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:193": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 193
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.suggestionsLabel",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 414,
-          "properties": {
-            "fontSize": {
-              "line": 416,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:200": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 200
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.suggestionChip",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 419,
-          "properties": {
-            "flexDirection": {
-              "line": 420,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 421,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 422,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "paddingHorizontal": {
-              "line": 424,
-              "col": 23,
-              "endCol": 25,
-              "raw": "14"
-            },
-            "paddingVertical": {
-              "line": 425,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "borderRadius": {
-              "line": 426,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "borderWidth": {
-              "line": 427,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:209": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 209
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.suggestionText",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 430,
-          "properties": {
-            "fontSize": {
-              "line": 432,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:219": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 219
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.searchingIndicator",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 335,
-          "properties": {
-            "flexDirection": {
-              "line": 336,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 337,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 338,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 339,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "paddingVertical": {
-              "line": 340,
-              "col": 21,
-              "endCol": 22,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:221": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 221
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.searchingText",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 342,
-          "properties": {
-            "fontSize": {
-              "line": 344,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:226": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 226
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.inputContainer",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 347,
-          "properties": {
-            "flexDirection": {
-              "line": 348,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 349,
-              "col": 16,
-              "endCol": 26,
-              "raw": "'flex-end'"
-            },
-            "paddingHorizontal": {
-              "line": 350,
-              "col": 23,
-              "endCol": 25,
-              "raw": "16"
-            },
-            "paddingTop": {
-              "line": 351,
-              "col": 16,
-              "endCol": 18,
-              "raw": "10"
-            },
-            "gap": {
-              "line": 352,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "borderTopWidth": {
-              "line": 354,
-              "col": 20,
-              "endCol": 21,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:227": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 227
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.textInput",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 357,
-          "properties": {
-            "flex": {
-              "line": 358,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "borderRadius": {
-              "line": 360,
-              "col": 18,
-              "endCol": 20,
-              "raw": "20"
-            },
-            "paddingHorizontal": {
-              "line": 361,
-              "col": 23,
-              "endCol": 25,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 362,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "fontSize": {
-              "line": 364,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "maxHeight": {
-              "line": 366,
-              "col": 15,
-              "endCol": 18,
-              "raw": "100"
-            }
-          }
-        }
-      ]
-    },
-    "OrientationScreen@app/(tabs)/orientation/index.tsx:238": {
-      "element": {
-        "file": "app/(tabs)/orientation/index.tsx",
-        "line": 238
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sendButton",
-          "file": "app/(tabs)/orientation/index.tsx",
-          "defLine": 368,
-          "properties": {
-            "width": {
-              "line": 369,
-              "col": 11,
-              "endCol": 13,
-              "raw": "40"
-            },
-            "height": {
-              "line": 370,
-              "col": 12,
-              "endCol": 14,
-              "raw": "40"
-            },
-            "borderRadius": {
-              "line": 371,
-              "col": 18,
-              "endCol": 20,
-              "raw": "20"
-            },
-            "justifyContent": {
-              "line": 373,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 374,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:197": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 197
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 452,
-          "properties": {
-            "flex": {
-              "line": 453,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:199": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 199
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.header",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 456,
-          "properties": {
-            "paddingHorizontal": {
-              "line": 457,
-              "col": 23,
-              "endCol": 25,
-              "raw": "20"
-            },
-            "paddingTop": {
-              "line": 458,
-              "col": 16,
-              "endCol": 18,
-              "raw": "12"
-            },
-            "paddingBottom": {
-              "line": 459,
-              "col": 19,
-              "endCol": 20,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:200": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 200
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerTitle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 461,
-          "properties": {
-            "fontSize": {
-              "line": 463,
-              "col": 14,
-              "endCol": 16,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:201": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 201
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerSubtitle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 466,
-          "properties": {
-            "fontSize": {
-              "line": 468,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:206": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 206
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisBanner",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 471,
-          "properties": {
-            "flexDirection": {
-              "line": 472,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "marginHorizontal": {
-              "line": 473,
-              "col": 22,
-              "endCol": 24,
-              "raw": "16"
-            },
-            "borderRadius": {
-              "line": 475,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "padding": {
-              "line": 476,
-              "col": 13,
-              "endCol": 15,
-              "raw": "12"
-            },
-            "boxShadow": {
-              "line": 477,
-              "col": 15,
-              "endCol": 49,
-              "raw": "'0 2px 8px rgba(15, 25, 51, 0.06)'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:207": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 207
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisItem",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 480,
-          "properties": {
-            "flex": {
-              "line": 481,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 482,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:208": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 208
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisValue",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 484,
-          "properties": {
-            "fontSize": {
-              "line": 486,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:209": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 209
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisLabel",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 490,
-          "properties": {
-            "fontSize": {
-              "line": 492,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            },
-            "marginTop": {
-              "line": 494,
-              "col": 15,
-              "endCol": 16,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:211": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 211
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisDivider",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 496,
-          "properties": {
-            "width": {
-              "line": 497,
-              "col": 11,
-              "endCol": 12,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:212": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 212
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisItem",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 480,
-          "properties": {
-            "flex": {
-              "line": 481,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 482,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:213": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 213
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisValue",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 484,
-          "properties": {
-            "fontSize": {
-              "line": 486,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:214": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 214
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisLabel",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 490,
-          "properties": {
-            "fontSize": {
-              "line": 492,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            },
-            "marginTop": {
-              "line": 494,
-              "col": 15,
-              "endCol": 16,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:216": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 216
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisDivider",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 496,
-          "properties": {
-            "width": {
-              "line": 497,
-              "col": 11,
-              "endCol": 12,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:217": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 217
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisItem",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 480,
-          "properties": {
-            "flex": {
-              "line": 481,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 482,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:218": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 218
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisValue",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 484,
-          "properties": {
-            "fontSize": {
-              "line": 486,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:219": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 219
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.synthesisLabel",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 490,
-          "properties": {
-            "fontSize": {
-              "line": 492,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            },
-            "marginTop": {
-              "line": 494,
-              "col": 15,
-              "endCol": 16,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:225": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 225
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/(tabs)/map/index.tsx",
-          "properties": {
-            "flexGrow": {
-              "line": 228,
-              "col": 27,
-              "endCol": 28,
-              "raw": "0"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:231": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 231
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierChip",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 505,
-          "properties": {
-            "paddingHorizontal": {
-              "line": 506,
-              "col": 23,
-              "endCol": 25,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 507,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 508,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            },
-            "borderWidth": {
-              "line": 510,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:236": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 236
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierChipText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 517,
-          "properties": {
-            "fontSize": {
-              "line": 519,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:239": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 239
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierChip",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 505,
-          "properties": {
-            "paddingHorizontal": {
-              "line": 506,
-              "col": 23,
-              "endCol": 25,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 507,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 508,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            },
-            "borderWidth": {
-              "line": 510,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:245": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 245
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierChipText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 517,
-          "properties": {
-            "fontSize": {
-              "line": 519,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:253": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 253
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 525,
-          "properties": {
-            "flexDirection": {
-              "line": 526,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "paddingHorizontal": {
-              "line": 527,
-              "col": 23,
-              "endCol": 25,
-              "raw": "16"
-            },
-            "gap": {
-              "line": 528,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "paddingBottom": {
-              "line": 529,
-              "col": 19,
-              "endCol": 20,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:254": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 254
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerToggle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 531,
-          "properties": {
-            "flexDirection": {
-              "line": 532,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 533,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 534,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 535,
-              "col": 23,
-              "endCol": 25,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 536,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 537,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            },
-            "borderWidth": {
-              "line": 539,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:260": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 260
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 546,
-          "properties": {
-            "fontSize": {
-              "line": 548,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:262": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 262
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerToggle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 531,
-          "properties": {
-            "flexDirection": {
-              "line": 532,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 533,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 534,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 535,
-              "col": 23,
-              "endCol": 25,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 536,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 537,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            },
-            "borderWidth": {
-              "line": 539,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:268": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 268
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 546,
-          "properties": {
-            "fontSize": {
-              "line": 548,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:270": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 270
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerToggle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 531,
-          "properties": {
-            "flexDirection": {
-              "line": 532,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 533,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 534,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 535,
-              "col": 23,
-              "endCol": 25,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 536,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 537,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            },
-            "borderWidth": {
-              "line": 539,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:276": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 276
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.layerText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 546,
-          "properties": {
-            "fontSize": {
-              "line": 548,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:281": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 281
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.mapContainer",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 551,
-          "properties": {
-            "flex": {
-              "line": 552,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "margin": {
-              "line": 553,
-              "col": 12,
-              "endCol": 14,
-              "raw": "16"
-            },
-            "marginTop": {
-              "line": 554,
-              "col": 15,
-              "endCol": 16,
-              "raw": "4"
-            },
-            "borderRadius": {
-              "line": 555,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            },
-            "overflow": {
-              "line": 556,
-              "col": 14,
-              "endCol": 22,
-              "raw": "'hidden'"
-            },
-            "boxShadow": {
-              "line": 558,
-              "col": 15,
-              "endCol": 50,
-              "raw": "'0 4px 14px rgba(15, 25, 51, 0.08)'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:290": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 290
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.pinCount",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 561,
-          "properties": {
-            "position": {
-              "line": 562,
-              "col": 14,
-              "endCol": 24,
-              "raw": "'absolute'"
-            },
-            "bottom": {
-              "line": 563,
-              "col": 12,
-              "endCol": 14,
-              "raw": "12"
-            },
-            "left": {
-              "line": 564,
-              "col": 10,
-              "endCol": 12,
-              "raw": "12"
-            },
-            "flexDirection": {
-              "line": 565,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 566,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 567,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 569,
-              "col": 23,
-              "endCol": 25,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 570,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 571,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "boxShadow": {
-              "line": 572,
-              "col": 15,
-              "endCol": 43,
-              "raw": "'0 2px 6px rgba(0,0,0,0.12)'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:292": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 292
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.pinCountText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 574,
-          "properties": {
-            "fontSize": {
-              "line": 576,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:297": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 297
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.myQuartierButton",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 579,
-          "properties": {
-            "position": {
-              "line": 580,
-              "col": 14,
-              "endCol": 24,
-              "raw": "'absolute'"
-            },
-            "bottom": {
-              "line": 581,
-              "col": 12,
-              "endCol": 14,
-              "raw": "12"
-            },
-            "right": {
-              "line": 582,
-              "col": 11,
-              "endCol": 13,
-              "raw": "12"
-            },
-            "flexDirection": {
-              "line": 583,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 584,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 585,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            },
-            "paddingHorizontal": {
-              "line": 587,
-              "col": 23,
-              "endCol": 25,
-              "raw": "14"
-            },
-            "paddingVertical": {
-              "line": 588,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "borderRadius": {
-              "line": 589,
-              "col": 18,
-              "endCol": 20,
-              "raw": "20"
-            },
-            "boxShadow": {
-              "line": 590,
-              "col": 15,
-              "endCol": 52,
-              "raw": "'0 3px 10px rgba(31, 121, 235, 0.35)'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:303": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 303
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.myQuartierText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 592,
-          "properties": {
-            "fontSize": {
-              "line": 594,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:310": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 310
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.modalOverlay",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 597,
-          "properties": {
-            "flex": {
-              "line": 598,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "backgroundColor": {
-              "line": 599,
-              "col": 21,
-              "endCol": 38,
-              "raw": "'rgba(0,0,0,0.4)'"
-            },
-            "justifyContent": {
-              "line": 600,
-              "col": 20,
-              "endCol": 30,
-              "raw": "'flex-end'"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:311": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 311
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.bottomSheet",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 602,
-          "properties": {
-            "borderTopLeftRadius": {
-              "line": 604,
-              "col": 25,
-              "endCol": 27,
-              "raw": "20"
-            },
-            "borderTopRightRadius": {
-              "line": 605,
-              "col": 26,
-              "endCol": 28,
-              "raw": "20"
-            },
-            "padding": {
-              "line": 606,
-              "col": 13,
-              "endCol": 15,
-              "raw": "20"
-            },
-            "minHeight": {
-              "line": 607,
-              "col": 15,
-              "endCol": 18,
-              "raw": "200"
-            }
-          }
-        }
-      ]
-    },
-    "MapScreen@app/(tabs)/map/index.tsx:312": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 312
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.sheetHandle",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 609,
-          "properties": {
-            "width": {
-              "line": 610,
-              "col": 11,
-              "endCol": 13,
-              "raw": "36"
-            },
-            "height": {
-              "line": 611,
-              "col": 12,
-              "endCol": 13,
-              "raw": "4"
-            },
-            "borderRadius": {
-              "line": 613,
-              "col": 18,
-              "endCol": 19,
-              "raw": "2"
-            },
-            "alignSelf": {
-              "line": 614,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "marginBottom": {
-              "line": 615,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:327": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 327
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.content",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 435,
-          "properties": {
-            "gap": {
-              "line": 435,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "paddingTop": {
-              "line": 435,
-              "col": 34,
-              "endCol": 35,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:328": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 328
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.row",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 436,
-          "properties": {
-            "flexDirection": {
-              "line": 436,
-              "col": 24,
-              "endCol": 29,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 436,
-              "col": 43,
-              "endCol": 51,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 436,
-              "col": 58,
-              "endCol": 59,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:330": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 330
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.title",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 437,
-          "properties": {
-            "fontSize": {
-              "line": 437,
-              "col": 49,
-              "endCol": 51,
-              "raw": "16"
-            },
-            "flex": {
-              "line": 437,
-              "col": 79,
-              "endCol": 80,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:333": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 333
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.type",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 438,
-          "properties": {
-            "fontSize": {
-              "line": 438,
-              "col": 46,
-              "endCol": 48,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:338": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 338
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.description",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 439,
-          "properties": {
-            "fontSize": {
-              "line": 439,
-              "col": 54,
-              "endCol": 56,
-              "raw": "14"
-            },
-            "lineHeight": {
-              "line": 439,
-              "col": 90,
-              "endCol": 92,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:340": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 340
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:342": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 342
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:346": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 346
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:348": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 348
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:352": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 352
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:354": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 354
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:357": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 357
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.date",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 442,
-          "properties": {
-            "fontSize": {
-              "line": 442,
-              "col": 47,
-              "endCol": 49,
-              "raw": "12"
-            },
-            "marginTop": {
-              "line": 442,
-              "col": 90,
-              "endCol": 91,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:366": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 366
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.content",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 435,
-          "properties": {
-            "gap": {
-              "line": 435,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "paddingTop": {
-              "line": 435,
-              "col": 34,
-              "endCol": 35,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:367": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 367
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.row",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 436,
-          "properties": {
-            "flexDirection": {
-              "line": 436,
-              "col": 24,
-              "endCol": 29,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 436,
-              "col": 43,
-              "endCol": 51,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 436,
-              "col": 58,
-              "endCol": 59,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:369": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 369
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.title",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 437,
-          "properties": {
-            "fontSize": {
-              "line": 437,
-              "col": 49,
-              "endCol": 51,
-              "raw": "16"
-            },
-            "flex": {
-              "line": 437,
-              "col": 79,
-              "endCol": 80,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:371": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 371
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.typeBadge",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 443,
-          "properties": {
-            "alignSelf": {
-              "line": 443,
-              "col": 26,
-              "endCol": 38,
-              "raw": "'flex-start'"
-            },
-            "paddingHorizontal": {
-              "line": 443,
-              "col": 99,
-              "endCol": 101,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 443,
-              "col": 120,
-              "endCol": 121,
-              "raw": "4"
-            },
-            "borderRadius": {
-              "line": 443,
-              "col": 137,
-              "endCol": 139,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:372": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 372
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.typeBadgeText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 444,
-          "properties": {
-            "fontSize": {
-              "line": 444,
-              "col": 55,
-              "endCol": 57,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:376": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 376
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.description",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 439,
-          "properties": {
-            "fontSize": {
-              "line": 439,
-              "col": 54,
-              "endCol": 56,
-              "raw": "14"
-            },
-            "lineHeight": {
-              "line": 439,
-              "col": 90,
-              "endCol": 92,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:378": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 378
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:380": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 380
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:383": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 383
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.date",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 442,
-          "properties": {
-            "fontSize": {
-              "line": 442,
-              "col": 47,
-              "endCol": 49,
-              "raw": "12"
-            },
-            "marginTop": {
-              "line": 442,
-              "col": 90,
-              "endCol": 91,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:392": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 392
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.content",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 435,
-          "properties": {
-            "gap": {
-              "line": 435,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "paddingTop": {
-              "line": 435,
-              "col": 34,
-              "endCol": 35,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:393": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 393
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.row",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 436,
-          "properties": {
-            "flexDirection": {
-              "line": 436,
-              "col": 24,
-              "endCol": 29,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 436,
-              "col": 43,
-              "endCol": 51,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 436,
-              "col": 58,
-              "endCol": 59,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:395": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 395
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.title",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 437,
-          "properties": {
-            "fontSize": {
-              "line": 437,
-              "col": 49,
-              "endCol": 51,
-              "raw": "16"
-            },
-            "flex": {
-              "line": 437,
-              "col": 79,
-              "endCol": 80,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:397": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 397
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.statusBadge",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 445,
-          "properties": {
-            "alignSelf": {
-              "line": 445,
-              "col": 28,
-              "endCol": 40,
-              "raw": "'flex-start'"
-            },
-            "flexDirection": {
-              "line": 445,
-              "col": 57,
-              "endCol": 62,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 445,
-              "col": 76,
-              "endCol": 84,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 445,
-              "col": 91,
-              "endCol": 92,
               "raw": "5"
             },
-            "paddingHorizontal": {
-              "line": 445,
-              "col": 113,
-              "endCol": 115,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 445,
-              "col": 134,
-              "endCol": 135,
-              "raw": "4"
-            },
             "borderRadius": {
-              "line": 445,
-              "col": 151,
-              "endCol": 153,
-              "raw": "12"
+              "line": 37,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "gap": {
+              "line": 38,
+              "col": 9,
+              "endCol": 10,
+              "raw": "5"
             }
           }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
         }
       ]
     },
-    "renderContent@app/(tabs)/map/index.tsx:398": {
+    "PriorityBadge@components/priority-badge.tsx:23": {
       "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 398
+        "file": "components/priority-badge.tsx",
+        "line": 23
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "detailStyles.statusDot",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 446,
+          "ref": "styles.dot",
+          "file": "components/priority-badge.tsx",
+          "defLine": 44,
           "properties": {
             "width": {
-              "line": 446,
-              "col": 22,
-              "endCol": 23,
+              "line": 45,
+              "col": 11,
+              "endCol": 12,
               "raw": "6"
             },
             "height": {
-              "line": 446,
-              "col": 33,
-              "endCol": 34,
+              "line": 46,
+              "col": 12,
+              "endCol": 13,
               "raw": "6"
             },
             "borderRadius": {
-              "line": 446,
-              "col": 50,
-              "endCol": 51,
+              "line": 47,
+              "col": 18,
+              "endCol": 19,
               "raw": "3"
             }
           }
         }
       ]
     },
-    "renderContent@app/(tabs)/map/index.tsx:399": {
+    "PriorityBadge@components/priority-badge.tsx:24": {
       "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 399
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.statusText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 447,
-          "properties": {
-            "fontSize": {
-              "line": 447,
-              "col": 52,
-              "endCol": 54,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:403": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 403
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:405": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 405
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:408": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 408
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoRow",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 440,
-          "properties": {
-            "flexDirection": {
-              "line": 440,
-              "col": 28,
-              "endCol": 33,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 440,
-              "col": 47,
-              "endCol": 55,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 440,
-              "col": 62,
-              "endCol": 63,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:410": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 410
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.infoText",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 441,
-          "properties": {
-            "fontSize": {
-              "line": 441,
-              "col": 51,
-              "endCol": 53,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "renderContent@app/(tabs)/map/index.tsx:413": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 413
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.date",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 442,
-          "properties": {
-            "fontSize": {
-              "line": 442,
-              "col": 47,
-              "endCol": 49,
-              "raw": "12"
-            },
-            "marginTop": {
-              "line": 442,
-              "col": 90,
-              "endCol": 91,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "PinDetail@app/(tabs)/map/index.tsx:426": {
-      "element": {
-        "file": "app/(tabs)/map/index.tsx",
-        "line": 426
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "detailStyles.closeBtn",
-          "file": "app/(tabs)/map/index.tsx",
-          "defLine": 448,
-          "properties": {
-            "position": {
-              "line": 448,
-              "col": 24,
-              "endCol": 34,
-              "raw": "'absolute'"
-            },
-            "top": {
-              "line": 448,
-              "col": 41,
-              "endCol": 42,
-              "raw": "0"
-            },
-            "right": {
-              "line": 448,
-              "col": 51,
-              "endCol": 52,
-              "raw": "0"
-            },
-            "padding": {
-              "line": 448,
-              "col": 63,
-              "endCol": 64,
-              "raw": "4"
-            },
-            "zIndex": {
-              "line": 448,
-              "col": 74,
-              "endCol": 76,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "LoadingState@components/loading-state.tsx:11": {
-      "element": {
-        "file": "components/loading-state.tsx",
-        "line": 11
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "components/loading-state.tsx",
-          "defLine": 19,
-          "properties": {
-            "flex": {
-              "line": 20,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "justifyContent": {
-              "line": 21,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 22,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 24,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "LoadingState@components/loading-state.tsx:13": {
-      "element": {
-        "file": "components/loading-state.tsx",
-        "line": 13
+        "file": "components/priority-badge.tsx",
+        "line": 24
       },
       "styles": [
         {
           "origin": "stylesheet",
           "ref": "styles.text",
-          "file": "components/loading-state.tsx",
-          "defLine": 26,
+          "file": "components/priority-badge.tsx",
+          "defLine": 49,
           "properties": {
             "fontSize": {
-              "line": 28,
+              "line": 51,
               "col": 14,
               "endCol": 16,
-              "raw": "14"
+              "raw": "12"
             }
           }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
         }
       ]
     },
@@ -9978,119 +9878,219 @@
         }
       ]
     },
-    "PriorityBadge@components/priority-badge.tsx:22": {
+    "LoadingState@components/loading-state.tsx:11": {
       "element": {
-        "file": "components/priority-badge.tsx",
-        "line": 22
+        "file": "components/loading-state.tsx",
+        "line": 11
       },
       "styles": [
         {
           "origin": "stylesheet",
-          "ref": "styles.badge",
-          "file": "components/priority-badge.tsx",
-          "defLine": 32,
+          "ref": "styles.container",
+          "file": "components/loading-state.tsx",
+          "defLine": 19,
           "properties": {
-            "flexDirection": {
-              "line": 33,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
+            "flex": {
+              "line": 20,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "justifyContent": {
+              "line": 21,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
             },
             "alignItems": {
-              "line": 34,
+              "line": 22,
               "col": 16,
               "endCol": 24,
               "raw": "'center'"
             },
-            "paddingHorizontal": {
-              "line": 35,
-              "col": 23,
-              "endCol": 25,
-              "raw": "10"
-            },
-            "paddingVertical": {
-              "line": 36,
-              "col": 21,
-              "endCol": 22,
-              "raw": "5"
-            },
-            "borderRadius": {
-              "line": 37,
-              "col": 18,
-              "endCol": 20,
-              "raw": "20"
-            },
             "gap": {
-              "line": 38,
+              "line": 24,
               "col": 9,
-              "endCol": 10,
-              "raw": "5"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "PriorityBadge@components/priority-badge.tsx:23": {
-      "element": {
-        "file": "components/priority-badge.tsx",
-        "line": 23
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.dot",
-          "file": "components/priority-badge.tsx",
-          "defLine": 44,
-          "properties": {
-            "width": {
-              "line": 45,
-              "col": 11,
-              "endCol": 12,
-              "raw": "6"
-            },
-            "height": {
-              "line": 46,
-              "col": 12,
-              "endCol": 13,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 47,
-              "col": 18,
-              "endCol": 19,
-              "raw": "3"
+              "endCol": 11,
+              "raw": "12"
             }
           }
         }
       ]
     },
-    "PriorityBadge@components/priority-badge.tsx:24": {
+    "LoadingState@components/loading-state.tsx:13": {
       "element": {
-        "file": "components/priority-badge.tsx",
-        "line": 24
+        "file": "components/loading-state.tsx",
+        "line": 13
       },
       "styles": [
         {
           "origin": "stylesheet",
           "ref": "styles.text",
-          "file": "components/priority-badge.tsx",
-          "defLine": 49,
+          "file": "components/loading-state.tsx",
+          "defLine": 26,
           "properties": {
             "fontSize": {
-              "line": 51,
+              "line": 28,
               "col": 14,
               "endCol": 16,
-              "raw": "12"
+              "raw": "14"
             }
           }
-        },
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:14": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 14
+      },
+      "styles": [
         {
-          "origin": "dynamic",
-          "resolvable": false
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/empty-state.tsx",
+          "defLine": 25,
+          "properties": {
+            "alignItems": {
+              "line": 26,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 27,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 28,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            },
+            "gap": {
+              "line": 29,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:15": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 15
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconContainer",
+          "file": "components/empty-state.tsx",
+          "defLine": 31,
+          "properties": {
+            "width": {
+              "line": 32,
+              "col": 11,
+              "endCol": 13,
+              "raw": "72"
+            },
+            "height": {
+              "line": 33,
+              "col": 12,
+              "endCol": 14,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 34,
+              "col": 18,
+              "endCol": 20,
+              "raw": "36"
+            },
+            "justifyContent": {
+              "line": 36,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 37,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 38,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:18": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 18
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.title",
+          "file": "components/empty-state.tsx",
+          "defLine": 40,
+          "properties": {
+            "fontSize": {
+              "line": 42,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            },
+            "textAlign": {
+              "line": 44,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:19": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 19
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.description",
+          "file": "components/empty-state.tsx",
+          "defLine": 46,
+          "properties": {
+            "fontSize": {
+              "line": 48,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 50,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "maxWidth": {
+              "line": 51,
+              "col": 14,
+              "endCol": 17,
+              "raw": "280"
+            }
+          }
         }
       ]
     },
