@@ -19,6 +19,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import { EmptyState } from '@/components/empty-state';
+import { AuthRequiredModal } from '@/components/auth-required-modal';
 import type { CommunityKnowledge, Conseil } from '@/store/types';
 
 type TabKey = 'partager' | 'entretien' | 'conseils';
@@ -94,6 +95,7 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
   const [quartier, setQuartier] = useState(profile?.quartier ?? '');
   const [type, setType] = useState('savoir');
   const [submitting, setSubmitting] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [recentKnowledge, setRecentKnowledge] = useState<CommunityKnowledge[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -119,7 +121,7 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
 
   const handleSubmit = useCallback(async () => {
     if (!session) {
-      Alert.alert('Connexion requise', 'Connectez-vous pour partager un savoir.');
+      setShowAuthModal(true);
       return;
     }
     if (!titre.trim()) {
@@ -150,6 +152,11 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
   }, [session, titre, description, quartier, type, fetchRecent]);
 
   return (
+    <>
+    <AuthRequiredModal
+      visible={showAuthModal}
+      onDismiss={() => setShowAuthModal(false)}
+    />
     <ScrollView contentContainerStyle={styles.formContent} showsVerticalScrollIndicator={false}>
       {/* Form */}
       <View style={styles.formSection}>
@@ -246,6 +253,7 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
         ))
       )}
     </ScrollView>
+    </>
   );
 }
 
@@ -253,6 +261,7 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
 function InterviewTab({ session }: { session: { user: { id: string } } | null }) {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   // Form data
   const [nomInterviewe, setNomInterviewe] = useState('');
@@ -283,7 +292,7 @@ function InterviewTab({ session }: { session: { user: { id: string } } | null })
 
   const handleSubmit = useCallback(async () => {
     if (!session) {
-      Alert.alert('Connexion requise', 'Connectez-vous pour enregistrer l\'entretien.');
+      setShowAuthModal(true);
       return;
     }
 
@@ -395,6 +404,11 @@ function InterviewTab({ session }: { session: { user: { id: string } } | null })
   };
 
   return (
+    <>
+    <AuthRequiredModal
+      visible={showAuthModal}
+      onDismiss={() => setShowAuthModal(false)}
+    />
     <ScrollView contentContainerStyle={styles.formContent} showsVerticalScrollIndicator={false}>
       {/* Progress bar */}
       <View style={styles.progressContainer}>
@@ -438,6 +452,7 @@ function InterviewTab({ session }: { session: { user: { id: string } } | null })
         )}
       </View>
     </ScrollView>
+    </>
   );
 }
 

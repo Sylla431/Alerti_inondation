@@ -22,6 +22,7 @@ import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import { EmptyState } from '@/components/empty-state';
 import { PriorityBadge } from '@/components/priority-badge';
+import { AuthRequiredModal } from '@/components/auth-required-modal';
 import type { SosSignal } from '@/store/types';
 
 const SOS_TYPES = [
@@ -46,6 +47,7 @@ export default function SosScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // Form state
@@ -99,7 +101,8 @@ export default function SosScreen() {
 
   const handleSubmit = useCallback(async () => {
     if (!session) {
-      Alert.alert('Connexion requise', 'Veuillez vous connecter pour signaler un incident.');
+      setShowForm(false);
+      setShowAuthModal(true);
       return;
     }
 
@@ -205,7 +208,13 @@ export default function SosScreen() {
         </View>
         <TouchableOpacity
           style={styles.addButton}
-          onPress={() => setShowForm(true)}
+          onPress={() => {
+            if (!session) {
+              setShowAuthModal(true);
+            } else {
+              setShowForm(true);
+            }
+          }}
           activeOpacity={0.7}
         >
           <Ionicons name="add" size={22} color={Colors.white} />
@@ -232,6 +241,12 @@ export default function SosScreen() {
             description="La zone est calme. Signalez un incident si necessaire."
           />
         }
+      />
+
+      {/* Auth required modal */}
+      <AuthRequiredModal
+        visible={showAuthModal}
+        onDismiss={() => setShowAuthModal(false)}
       />
 
       {/* New signal form modal */}
