@@ -8,6 +8,8 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+const GEMINI_MODEL = "gemini-2.0-flash";
+
 const SYSTEM_PROMPT = `Tu es Aminata, agente d'orientation specialisee inondations en Afrique de l'Ouest et Sahel.
 Tu reponds UNIQUEMENT en francais, avec un ton calme, bienveillant et communautaire.
 Tu bases tes reponses EXCLUSIVEMENT sur les savoirs documentes fournis dans le contexte — tu n'inventes rien.
@@ -15,9 +17,19 @@ Si les informations sont insuffisantes, tu l'indiques honnetement et invites l'u
 Tu structures tes reponses de maniere claire avec des puces si necessaire.
 Tu ne donnes jamais de prevision meteo. Tu rappelles que tes informations viennent du savoir communautaire documente.`;
 
+const DISCLAIMER_TEXT =
+  "Reponses basees sur le savoir communautaire documente. En cas d'urgence, appelez la protection civile (18) ou utilisez l'onglet SOS.";
+
+interface HistoryMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
 interface RequestBody {
   question: string;
   quartier: string | null;
+  commune: string | null;
+  history: HistoryMessage[];
 }
 
 interface KnowledgeFiche {
@@ -118,17 +130,30 @@ function scoreFiche(
 async function callGemini(
   apiKey: string,
   systemPrompt: string,
+  history: HistoryMessage[],
   userPrompt: string
 ): Promise<string> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+
+  // Build contents with conversation history
+  const contents: Array<{ role: string; parts: Array<{ text: string }> }> = [];
+
+  // Add history messages for context
+  for (const msg of history) {
+    contents.push({
+      role: msg.role === "user" ? "user" : "model",
+      parts: [{ text: msg.content }],
+    });
+  }
+
+  // Add current user prompt
+  contents.push({
+    role: "user",
+    parts: [{ text: userPrompt }],
+  });
 
   const body = {
-    contents: [
-      {
-        role: "user",
-        parts: [{ text: userPrompt }],
-      },
-    ],
+    contents,
     systemInstruction: {
       parts: [{ text: systemPrompt }],
     },
@@ -216,7 +241,8 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { question, quartier } = (await req.json()) as RequestBody;
+    const body = (await req.json()) as RequestBody;
+    const { question, quartier, commune, history } = body;
 
     if (
       !question ||
@@ -298,7 +324,13 @@ Deno.serve(async (req: Request) => {
       );
       const reply = buildLocalFallbackReply(top5, conseilsList);
       return new Response(
-        JSON.stringify({ reply, sources, generatedBy: "local" }),
+        JSON.stringify({
+          reply,
+          sources,
+          disclaimer: DISCLAIMER_TEXT,
+          model: null,
+          generatedBy: "local",
+        }),
         {
           status: 200,
           headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
@@ -334,13 +366,41 @@ Deno.serve(async (req: Request) => {
         "Aucun savoir documente trouve pour cette question specifique.";
     }
 
-    const userPrompt = `Contexte documentaire disponible :\n${context}\n\nQuartier de l'utilisateur : ${quartier ?? "Non specifie"}\n\nQuestion de l'utilisateur : ${question}\n\nReponds de maniere concise et utile en te basant UNIQUEMENT sur le contexte ci-dessus. Si les informations sont insuffisantes, dis-le honnetement.`;
+    const locationInfo = [
+      quartier ? `Quartier: ${quartier}` : null,
+      commune ? `Commune: ${commune}` : null,
+    ]
+      .filter(Boolean)
+      .join(", ");
 
-    // Call Gemini API
-    const reply = await callGemini(geminiApiKey, SYSTEM_PROMPT, userPrompt);
+    const userPrompt = `Contexte documentaire disponible :\n${context}\n\nLocalisation de l'utilisateur : ${locationInfo || "Non specifie"}\n\nQuestion de l'utilisateur : ${question}\n\nReponds de maniere concise et utile en te basant UNIQUEMENT sur le contexte ci-dessus. Si les informations sont insuffisantes, dis-le honnetement.`;
+
+    // Sanitize history - only take last 4 messages
+    const sanitizedHistory = Array.isArray(history)
+      ? history.slice(-4).map((msg) => ({
+          role: msg.role === "user" ? ("user" as const) : ("assistant" as const),
+          content: typeof msg.content === "string" ? msg.content.slice(0, 500) : "",
+        }))
+      : [];
+
+    // Call Gemini API with history context
+    const reply = await callGemini(
+      geminiApiKey,
+      SYSTEM_PROMPT,
+      sanitizedHistory,
+      userPrompt
+    );
+
+    const modelLabel = `gemini:${GEMINI_MODEL}`;
 
     return new Response(
-      JSON.stringify({ reply, sources, generatedBy: "ai" }),
+      JSON.stringify({
+        reply,
+        sources,
+        disclaimer: DISCLAIMER_TEXT,
+        model: modelLabel,
+        generatedBy: "ai",
+      }),
       {
         status: 200,
         headers: { ...CORS_HEADERS, "Content-Type": "application/json" },

@@ -94,6 +94,8 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
   sources?: ChatSource[];
+  disclaimer?: string;
+  model?: string;
   timestamp: string;
   generatedBy?: 'ai' | 'local';
 }

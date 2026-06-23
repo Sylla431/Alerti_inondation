@@ -8,6 +8,7 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,202 +18,23 @@ import { supabase } from '@/lib/supabase';
 import { useAppStore } from '@/store/useAppStore';
 import type { ChatMessage, ChatSource } from '@/store/types';
 
-interface KnowledgeFiche {
-  id: string;
-  titre: string;
-  contenu: string | null;
-  categorie: string | null;
-  porteur: string | null;
-  source_type: string | null;
-  quartier: string | null;
-}
-
-interface ConseilRow {
-  type: string;
-  description: string | null;
-  contenu: string | null;
-}
-
-interface EdgeFunctionResponse {
-  reply: string;
-  sources: ChatSource[];
-  generatedBy: 'ai' | 'local';
-}
-
-function extractKeywords(question: string): string[] {
-  return question
-    .toLowerCase()
-    .split(/[\s,;.!?']+/)
-    .filter((w) => w.length > 3);
-}
-
-function detectIntention(question: string): string {
-  const lower = question.toLowerCase();
-  if (lower.includes('pendant') || lower.includes('maintenant')) {
-    return '%evacuation%';
-  }
-  if (lower.includes('après') || lower.includes('apres') || lower.includes('aprés')) {
-    return '%apres%';
-  }
-  return '%prevention%';
-}
-
-function scoreFiche(fiche: KnowledgeFiche, keywords: string[], userQuartier: string | null): number {
-  let score = 0;
-  if (userQuartier && fiche.quartier && fiche.quartier.toLowerCase().includes(userQuartier.toLowerCase())) {
-    score += 5;
-  }
-  const searchable = `${fiche.titre ?? ''} ${fiche.contenu ?? ''}`.toLowerCase();
-  for (const kw of keywords) {
-    if (searchable.includes(kw)) {
-      score += 2;
-    }
-  }
-  return score;
-}
-
-async function askAminataViaEdgeFunction(
-  question: string,
-  quartier: string | null
-): Promise<EdgeFunctionResponse> {
-  const { data: { session } } = await supabase.auth.getSession();
-  const accessToken = session?.access_token;
-
-  const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
-
-  const response = await fetch(`${supabaseUrl}/functions/v1/agent-orientation`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${accessToken ?? anonKey}`,
-      'apikey': anonKey ?? '',
-    },
-    body: JSON.stringify({ question, quartier }),
-  });
-
-  if (!response.ok) {
-    const errorData = await response.text();
-    throw new Error(`Edge function error ${response.status}: ${errorData}`);
-  }
-
-  const data = await response.json();
-  return {
-    reply: data.reply,
-    sources: data.sources ?? [],
-    generatedBy: data.generatedBy ?? 'local',
-  };
-}
-
-async function askAminataLocal(
-  question: string,
-  quartier: string | null
-): Promise<{ reply: string; sources: ChatSource[]; generatedBy: 'local' }> {
-  const keywords = extractKeywords(question);
-
-  // Query community_knowledge (validated only)
-  let knowledgeQuery = supabase
-    .from('community_knowledge')
-    .select('id, titre, contenu, categorie, porteur, source_type, quartier')
-    .eq('validated', true)
-    .limit(20);
-
-  if (quartier) {
-    knowledgeQuery = knowledgeQuery.or(`quartier.ilike.%${quartier}%,quartier.is.null`);
-  }
-
-  const { data: fiches, error: fichesError } = await knowledgeQuery;
-
-  if (fichesError) {
-    throw new Error(fichesError.message);
-  }
-
-  const allFiches = (fiches ?? []) as KnowledgeFiche[];
-
-  // Score and rank fiches
-  const scored = allFiches.map((f) => ({
-    fiche: f,
-    score: scoreFiche(f, keywords, quartier),
-  }));
-  scored.sort((a, b) => b.score - a.score);
-  const top5 = scored.slice(0, 5).filter((s) => s.score > 0);
-
-  // Query conseils based on detected intention
-  const intentionFilter = detectIntention(question);
-  const { data: conseils } = await supabase
-    .from('conseils')
-    .select('type, description, contenu')
-    .ilike('type', intentionFilter)
-    .limit(3);
-
-  const conseilsList = (conseils ?? []) as ConseilRow[];
-
-  // Build response
-  if (top5.length === 0 && conseilsList.length === 0) {
-    return {
-      reply:
-        "Je n'ai pas encore de savoir documenté sur ce sujet pour votre quartier. Vous pouvez partager votre expérience dans l'onglet Savoir ou lancer un signalement SOS si c'est urgent.",
-      sources: [],
-      generatedBy: 'local',
-    };
-  }
-
-  let reply = 'Voici ce que la communauté a documenté sur votre question :\n\n';
-
-  if (top5.length > 0) {
-    top5.forEach(({ fiche }) => {
-      const porteurLabel = fiche.porteur ?? 'Communauté';
-      const sourceLabel = fiche.source_type ?? 'savoir';
-      const contenuText = fiche.contenu ?? '';
-      reply += `• ${fiche.titre} (${porteurLabel}, ${sourceLabel}) : ${contenuText}\n\n`;
-    });
-  }
-
-  if (conseilsList.length > 0) {
-    reply += 'Conseils pratiques :\n';
-    conseilsList.forEach((c) => {
-      const text = c.description ?? c.contenu ?? '';
-      reply += `• ${text}\n`;
-    });
-    reply += '\n';
-  }
-
-  if (top5.length > 0) {
-    reply += 'Sources communautaires : ';
-    reply += top5.map(({ fiche }) => fiche.titre).join(' | ');
-  }
-
-  const sources: ChatSource[] = top5.map(({ fiche }) => ({
-    id: fiche.id,
-    titre: fiche.titre,
-    porteur: fiche.porteur,
-    categorie: fiche.categorie,
-    source_type: fiche.source_type,
-    quartier: fiche.quartier,
-  }));
-
-  return { reply, sources, generatedBy: 'local' };
-}
-
-async function askAminata(
-  question: string,
-  quartier: string | null
-): Promise<{ reply: string; sources: ChatSource[]; generatedBy: 'ai' | 'local' }> {
-  // Try Edge Function first (Gemini-powered)
-  try {
-    const result = await askAminataViaEdgeFunction(question, quartier);
-    return result;
-  } catch {
-    // Silent fallback to local logic on any error
-    return askAminataLocal(question, quartier);
-  }
-}
+const FALLBACK_ERROR_MESSAGE =
+  "Je n'ai pas pu accéder à la base de savoirs pour le moment. Réessayez dans un instant, ou consultez directement l'onglet Savoir pour les fiches documentées.";
 
 const SUGGESTIONS = [
-  'Quels signes avant l’eau au Niger ?',
-  'Où monter quand ça pleut fort dans mon quartier ?',
-  'Que faire après une inondation ?',
+  "Quels signes avant l’eau au Niger ?",
+  "Où monter quand ça pleut fort dans mon quartier ?",
+  "Que faire après une inondation ?",
 ];
+
+function ModelBadge({ model }: { model: string }) {
+  return (
+    <View style={styles.modelBadge}>
+      <Ionicons name="hardware-chip-outline" size={8} color={Colors.textTertiary} />
+      <Text style={styles.modelBadgeText}>{model}</Text>
+    </View>
+  );
+}
 
 function GeneratedByBadge({ generatedBy }: { generatedBy: 'ai' | 'local' }) {
   const isAI = generatedBy === 'ai';
@@ -242,6 +64,15 @@ export default function OrientationScreen() {
 
   const showSuggestions = useMemo(() => messages.length === 0, [messages.length]);
 
+  // Build last 4 messages for history context
+  const buildHistory = useCallback(() => {
+    const last4 = messages.slice(-4);
+    return last4.map((msg) => ({
+      role: msg.role,
+      content: msg.content,
+    }));
+  }, [messages]);
+
   const handleSend = useCallback(
     async (overrideText?: string) => {
       const query = (overrideText ?? input).trim();
@@ -259,30 +90,39 @@ export default function OrientationScreen() {
       setSearching(true);
 
       try {
-        // Get user quartier from profile
-        let userQuartier: string | null = profile?.quartier ?? null;
+        const last4Messages = buildHistory();
 
-        // If no profile quartier, try fetching from Supabase
-        if (!userQuartier) {
-          const { data: { user } } = await supabase.auth.getUser();
-          if (user) {
-            const { data: profileData } = await supabase
-              .from('profiles')
-              .select('quartier')
-              .eq('id', user.id)
-              .single();
-            userQuartier = profileData?.quartier ?? null;
-          }
+        const { data, error } = await supabase.functions.invoke('agent-orientation', {
+          body: {
+            question: query,
+            quartier: profile?.quartier ?? null,
+            commune: null,
+            history: last4Messages,
+          },
+        });
+
+        if (error || !data) {
+          const errorMessage: ChatMessage = {
+            id: `assistant-${Date.now()}`,
+            role: 'assistant',
+            content: FALLBACK_ERROR_MESSAGE,
+            timestamp: new Date().toISOString(),
+            generatedBy: 'local',
+          };
+          addMessage(errorMessage);
+          return;
         }
 
-        const { reply, sources, generatedBy } = await askAminata(query, userQuartier);
+        const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
 
         const assistantMessage: ChatMessage = {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
-          content: reply,
+          content: data.reply ?? FALLBACK_ERROR_MESSAGE,
           sources: sources.length > 0 ? sources : undefined,
-          generatedBy,
+          disclaimer: data.disclaimer ?? undefined,
+          model: data.model ?? undefined,
+          generatedBy: data.generatedBy ?? 'local',
           timestamp: new Date().toISOString(),
         };
 
@@ -291,8 +131,7 @@ export default function OrientationScreen() {
         const errorMessage: ChatMessage = {
           id: `error-${Date.now()}`,
           role: 'assistant',
-          content:
-            'Désolée, une erreur est survenue lors de la recherche. Veuillez réessayer.',
+          content: FALLBACK_ERROR_MESSAGE,
           timestamp: new Date().toISOString(),
           generatedBy: 'local',
         };
@@ -301,7 +140,7 @@ export default function OrientationScreen() {
         setSearching(false);
       }
     },
-    [input, searching, addMessage, profile]
+    [input, searching, addMessage, profile, buildHistory]
   );
 
   const handleSuggestionPress = useCallback(
@@ -311,42 +150,34 @@ export default function OrientationScreen() {
     [handleSend]
   );
 
-  const renderSourceCard = useCallback((source: ChatSource) => {
+  const renderSourceChip = useCallback((source: ChatSource) => {
     const categoryColors: Record<string, string> = {
-      signe_precurseur: '#E8F4FD',
-      zone_risque: '#FEF3E8',
-      pratique: '#E8FDF0',
-      savoir: '#F0E8FD',
-    };
-    const categoryTextColors: Record<string, string> = {
       signe_precurseur: '#1560c0',
       zone_risque: '#C05515',
       pratique: '#15803D',
       savoir: '#6B21A8',
     };
-    const bgColor = categoryColors[source.categorie ?? ''] ?? '#F4F7FB';
-    const textColor = categoryTextColors[source.categorie ?? ''] ?? Colors.primary;
+    const textColor = categoryColors[source.categorie ?? ''] ?? Colors.primary;
 
     return (
-      <View key={source.id} style={[styles.sourceCard, { backgroundColor: bgColor }]}>
-        <View style={styles.sourceCardHeader}>
-          <Text style={[styles.sourceCardTitle, { color: textColor }]} numberOfLines={2}>
+      <TouchableOpacity
+        key={source.id}
+        style={styles.sourceChip}
+        activeOpacity={0.7}
+        onPress={() => {
+          // Could navigate to knowledge detail in future
+        }}
+      >
+        <View style={[styles.sourceChipDot, { backgroundColor: textColor }]} />
+        <View style={styles.sourceChipContent}>
+          <Text style={styles.sourceChipTitle} numberOfLines={1}>
             {source.titre}
           </Text>
-          {source.categorie && (
-            <View style={[styles.sourceBadge, { backgroundColor: `${textColor}18` }]}>
-              <Text style={[styles.sourceBadgeText, { color: textColor }]}>
-                {source.categorie.replace('_', ' ')}
-              </Text>
-            </View>
-          )}
-        </View>
-        {source.porteur && (
-          <Text style={styles.sourceCardPorteur} numberOfLines={1}>
-            {source.porteur}
+          <Text style={styles.sourceChipMeta} numberOfLines={1}>
+            {[source.porteur, source.source_type].filter(Boolean).join(' · ')}
           </Text>
-        )}
-      </View>
+        </View>
+      </TouchableOpacity>
     );
   }, []);
 
@@ -374,22 +205,37 @@ export default function OrientationScreen() {
               >
                 {item.content}
               </Text>
-              {!isUser && item.generatedBy && (
+              {!isUser && (
                 <View style={styles.badgeRow}>
-                  <GeneratedByBadge generatedBy={item.generatedBy} />
+                  {item.generatedBy && (
+                    <GeneratedByBadge generatedBy={item.generatedBy} />
+                  )}
+                  {item.model && <ModelBadge model={item.model} />}
                 </View>
               )}
             </View>
+
+            {/* Source chips - horizontal scroll */}
             {!isUser && item.sources && item.sources.length > 0 && (
-              <View style={styles.sourcesGrid}>
-                {item.sources.map((src) => renderSourceCard(src))}
-              </View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={{ flexGrow: 0 }}
+                contentContainerStyle={styles.sourcesScrollContent}
+              >
+                {item.sources.map((src) => renderSourceChip(src))}
+              </ScrollView>
+            )}
+
+            {/* Disclaimer text */}
+            {!isUser && item.disclaimer && (
+              <Text style={styles.disclaimerInline}>{item.disclaimer}</Text>
             )}
           </View>
         </View>
       );
     },
-    [renderSourceCard]
+    [renderSourceChip]
   );
 
   const renderTypingIndicator = useCallback(() => {
@@ -427,7 +273,7 @@ export default function OrientationScreen() {
             <View style={styles.headerTextBlock}>
               <Text style={styles.headerTitle}>Aminata — Agent Orientation</Text>
               <Text style={styles.headerSubtitle}>
-                Spécialiste inondations · Afrique de l{"'"}Ouest & Sahel · savoir communautaire
+                Spécialiste inondations · Afrique de l{"'"}Ouest & Sahel
               </Text>
             </View>
           </View>
@@ -438,9 +284,9 @@ export default function OrientationScreen() {
           )}
         </View>
         <View style={styles.headerBanner}>
-          <Ionicons name="information-circle-outline" size={14} color={Colors.white} />
+          <Ionicons name="sparkles-outline" size={14} color={Colors.white} />
           <Text style={styles.headerBannerText}>
-            Réponses ancrées dans le savoir local documenté — pas une prévision météo
+            Aminata — savoir communautaire documenté · formulation Gemini · sources citées
           </Text>
         </View>
       </View>
@@ -462,7 +308,7 @@ export default function OrientationScreen() {
             </View>
             <Text style={styles.welcomeTitle}>Bonjour, je suis Aminata</Text>
             <Text style={styles.welcomeText}>
-              Je vous aide à trouver des informations sur les inondations dans votre quartier, basées sur le savoir communautaire documenté.
+              Je vous aide à trouver des informations sur les inondations dans votre quartier, basées sur le savoir communautaire documenté et formulées par Gemini.
             </Text>
             {showSuggestions && (
               <View style={styles.suggestionsContainer}>
@@ -484,10 +330,10 @@ export default function OrientationScreen() {
         }
       />
 
-      {/* Disclaimer */}
+      {/* Disclaimer bar */}
       <View style={styles.disclaimerBar}>
         <Ionicons name="warning-outline" size={13} color={Colors.alert} />
-        <Text style={styles.disclaimerText}>
+        <Text style={styles.disclaimerBarText}>
           En urgence : onglet SOS ou protection civile (18)
         </Text>
       </View>
@@ -642,11 +488,13 @@ const styles = StyleSheet.create({
   messageTextUser: {
     color: Colors.white,
   },
-  // Generated By badge
+  // Badges row
   badgeRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    alignItems: 'center',
     marginTop: 6,
+    gap: 6,
   },
   generatedByBadge: {
     flexDirection: 'row',
@@ -674,42 +522,70 @@ const styles = StyleSheet.create({
   badgeTextLocal: {
     color: Colors.textSecondary,
   },
-  // Source cards
-  sourcesGrid: {
-    gap: 6,
-  },
-  sourceCard: {
-    borderRadius: 10,
-    padding: 10,
-    borderCurve: 'continuous',
-  },
-  sourceCardHeader: {
+  // Model badge
+  modelBadge: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
-  sourceCardTitle: {
-    fontFamily: Fonts.semiBold,
-    fontSize: 12,
-    flex: 1,
-    lineHeight: 16,
-  },
-  sourceBadge: {
+    alignItems: 'center',
+    gap: 3,
     paddingHorizontal: 6,
     paddingVertical: 2,
-    borderRadius: 4,
+    borderRadius: 8,
+    backgroundColor: '#F0F3F9',
   },
-  sourceBadgeText: {
-    fontFamily: Fonts.medium,
-    fontSize: 9,
-    textTransform: 'uppercase',
+  modelBadgeText: {
+    fontFamily: Fonts.regular,
+    fontSize: 8,
+    color: Colors.textTertiary,
+    letterSpacing: 0.2,
   },
-  sourceCardPorteur: {
+  // Source chips (horizontal scroll)
+  sourcesScrollContent: {
+    gap: 8,
+    paddingRight: 4,
+  },
+  sourceChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: Colors.white,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderCurve: 'continuous',
+    minWidth: 160,
+    maxWidth: 240,
+    boxShadow: '0 1px 4px rgba(15, 25, 51, 0.04)',
+    ...Platform.select({ android: { elevation: 1 } as object, default: {} }),
+  },
+  sourceChipDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  sourceChipContent: {
+    flex: 1,
+    gap: 2,
+  },
+  sourceChipTitle: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 12,
+    color: Colors.text,
+    lineHeight: 16,
+  },
+  sourceChipMeta: {
+    fontFamily: Fonts.regular,
+    fontSize: 10,
+    color: Colors.textSecondary,
+  },
+  // Disclaimer inline (under sources)
+  disclaimerInline: {
     fontFamily: Fonts.regular,
     fontSize: 11,
-    color: Colors.textSecondary,
-    marginTop: 4,
+    color: Colors.textTertiary,
+    lineHeight: 15,
+    paddingLeft: 2,
   },
   // Typing indicator
   typingContainer: {
@@ -824,7 +700,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
     flex: 1,
   },
-  // Disclaimer
+  // Disclaimer bar
   disclaimerBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -836,7 +712,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#FDE8D0',
   },
-  disclaimerText: {
+  disclaimerBarText: {
     fontFamily: Fonts.medium,
     fontSize: 11,
     color: Colors.alert,
