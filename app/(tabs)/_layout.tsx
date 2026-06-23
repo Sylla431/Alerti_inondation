@@ -3,9 +3,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/Typography';
+import { useAppStore } from '@/store/useAppStore';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
+  const unreadAlertesCount = useAppStore((s) => s.unreadAlertesCount);
 
   return (
     <Tabs
@@ -69,6 +71,16 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person-outline" size={size} color={color} />
           ),
+          tabBarBadge: unreadAlertesCount > 0 ? unreadAlertesCount : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: Colors.critical,
+            fontSize: 10,
+            fontFamily: Fonts.bold,
+            minWidth: 18,
+            height: 18,
+            lineHeight: 18,
+            borderRadius: 9,
+          },
         }}
       />
     </Tabs>

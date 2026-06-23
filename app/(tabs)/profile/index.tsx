@@ -9,14 +9,17 @@ import {
   Alert,
   Platform,
   Switch,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
 import { useAppStore } from '@/store/useAppStore';
+import type { AgentAlerteResponse } from '@/store/types';
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -37,6 +40,107 @@ export default function ProfileScreen() {
       setProfile={setProfile}
       insets={insets}
     />
+  );
+}
+
+// === ADMIN AGENT BUTTON ===
+function AdminAgentSection() {
+  const [running, setRunning] = useState(false);
+  const [result, setResult] = useState<AgentAlerteResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleLaunchAgent = useCallback(async () => {
+    try {
+      setRunning(true);
+      setError(null);
+      setResult(null);
+
+      const { data, error: fnError } = await supabase.functions.invoke('agent-alerte');
+
+      if (fnError) throw fnError;
+      setResult(data as AgentAlerteResponse);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Erreur lors de l\'analyse';
+      setError(message);
+    } finally {
+      setRunning(false);
+    }
+  }, []);
+
+  const niveauColor = (niveau: string) => {
+    if (niveau === 'urgence') return Colors.critical;
+    if (niveau === 'alerte') return Colors.alert;
+    return '#F5A623';
+  };
+
+  return (
+    <View style={styles.adminSection}>
+      <View style={styles.adminHeader}>
+        <Ionicons name="hardware-chip" size={18} color={Colors.primary} />
+        <Text style={styles.adminTitle}>Agent IA Alertes</Text>
+      </View>
+      <Text style={styles.adminDesc}>
+        Lancer l{"'"}analyse des donnees d{"'"}inondation et signalements pour generer des alertes.
+      </Text>
+
+      <TouchableOpacity
+        style={[styles.agentButton, running && { opacity: 0.6 }]}
+        onPress={handleLaunchAgent}
+        disabled={running}
+        activeOpacity={0.7}
+      >
+        {running ? (
+          <ActivityIndicator size="small" color={Colors.white} />
+        ) : (
+          <Ionicons name="flash" size={16} color={Colors.white} />
+        )}
+        <Text style={styles.agentButtonText}>
+          {running ? 'Analyse en cours...' : 'Lancer analyse alertes'}
+        </Text>
+      </TouchableOpacity>
+
+      {error && (
+        <View style={styles.agentError}>
+          <Ionicons name="alert-circle" size={14} color={Colors.critical} />
+          <Text style={styles.agentErrorText}>{error}</Text>
+        </View>
+      )}
+
+      {result && (
+        <View style={styles.agentResult}>
+          <View style={styles.agentResultHeader}>
+            <Ionicons
+              name={result.alertes_generees > 0 ? 'warning' : 'shield-checkmark'}
+              size={16}
+              color={result.alertes_generees > 0 ? Colors.alert : Colors.success}
+            />
+            <Text style={styles.agentResultTitle}>
+              {result.alertes_generees > 0
+                ? `${result.alertes_generees} alerte(s) generee(s)`
+                : 'Aucune alerte detectee'}
+            </Text>
+          </View>
+
+          <View style={styles.contextRow}>
+            <Text style={styles.contextText}>
+              Evenements: {result.contexte.flood_events_analyses} | SOS: {result.contexte.sos_recents} | Communes: {result.contexte.communes_meteo}
+            </Text>
+          </View>
+
+          {result.alertes.map((alerte, idx) => (
+            <View key={idx} style={[styles.agentResultItem, { borderLeftColor: niveauColor(alerte.niveau) }]}>
+              <View style={styles.agentResultItemHeader}>
+                <View style={[styles.miniNiveauBadge, { backgroundColor: niveauColor(alerte.niveau) }]}>
+                  <Text style={styles.miniNiveauText}>{alerte.niveau.toUpperCase()}</Text>
+                </View>
+                <Text style={styles.agentResultCommune}>{alerte.commune}</Text>
+              </View>
+              <Text style={styles.agentResultMessage}>{alerte.message}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -149,12 +253,31 @@ function ProfileView({
   setProfile: (p: null) => void;
   insets: { top: number; bottom: number };
 }) {
+  const router = useRouter();
+  const unreadAlertesCount = useAppStore((s) => s.unreadAlertesCount);
+  const setUnreadCount = useAppStore((s) => s.setUnreadAlertesCount);
   const [nom, setNom] = useState(profile?.nom ?? '');
   const [quartier, setQuartier] = useState(profile?.quartier ?? '');
   const [telephone, setTelephone] = useState(profile?.telephone ?? '');
   const [isEnqueteur, setIsEnqueteur] = useState(profile?.role === 'enqueteur');
   const [saving, setSaving] = useState(false);
   const [stats, setStats] = useState({ signalements: 0, savoirs: 0 });
+
+  // Fetch unread alertes count on mount
+  useEffect(() => {
+    const fetchUnread = async () => {
+      try {
+        const { count } = await supabase
+          .from('alertes_ia')
+          .select('id', { count: 'exact', head: true })
+          .eq('lu', false);
+        setUnreadCount(count ?? 0);
+      } catch {
+        // Silent
+      }
+    };
+    fetchUnread();
+  }, [setUnreadCount]);
 
   const fetchStats = useCallback(async () => {
     try {
@@ -302,6 +425,34 @@ function ProfileView({
           <Text style={styles.saveButtonText}>{saving ? 'Sauvegarde...' : 'Sauvegarder'}</Text>
         </TouchableOpacity>
       </View>
+
+      {/* Alertes IA Section */}
+      <TouchableOpacity
+        style={styles.alertesLink}
+        onPress={() => router.push('/(tabs)/profile/alertes-ia')}
+        activeOpacity={0.7}
+      >
+        <View style={styles.alertesLinkLeft}>
+          <View style={styles.alertesIconWrap}>
+            <Ionicons name="notifications" size={20} color={Colors.primary} />
+          </View>
+          <View style={styles.alertesLinkTextWrap}>
+            <Text style={styles.alertesLinkTitle}>Alertes IA</Text>
+            <Text style={styles.alertesLinkDesc}>Alertes inondation generees par l{"'"}IA</Text>
+          </View>
+        </View>
+        <View style={styles.alertesLinkRight}>
+          {unreadAlertesCount > 0 && (
+            <View style={styles.alertesBadge}>
+              <Text style={styles.alertesBadgeText}>{unreadAlertesCount}</Text>
+            </View>
+          )}
+          <Ionicons name="chevron-forward" size={18} color={Colors.textTertiary} />
+        </View>
+      </TouchableOpacity>
+
+      {/* Admin section - only visible for admin role */}
+      {profile?.role === 'admin' && <AdminAgentSection />}
 
       {/* Logout */}
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout} activeOpacity={0.7}>
@@ -522,5 +673,176 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.semiBold,
     fontSize: 15,
     color: Colors.critical,
+  },
+  // Alertes link
+  alertesLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    padding: 14,
+    boxShadow: '0 2px 8px rgba(15, 25, 51, 0.05)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
+  },
+  alertesLinkLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
+  },
+  alertesIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: `${Colors.primary}12`,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  alertesLinkTextWrap: {
+    gap: 2,
+  },
+  alertesLinkTitle: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 14,
+    color: Colors.text,
+  },
+  alertesLinkDesc: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.textSecondary,
+  },
+  alertesLinkRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  alertesBadge: {
+    backgroundColor: Colors.critical,
+    minWidth: 22,
+    height: 22,
+    borderRadius: 11,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 6,
+  },
+  alertesBadgeText: {
+    fontFamily: Fonts.bold,
+    fontSize: 11,
+    color: Colors.white,
+    fontVariant: ['tabular-nums'],
+  },
+  // Admin section
+  adminSection: {
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    padding: 16,
+    gap: 12,
+    borderWidth: 1,
+    borderColor: `${Colors.primary}30`,
+    boxShadow: '0 2px 8px rgba(15, 25, 51, 0.05)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
+  },
+  adminHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  adminTitle: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 15,
+    color: Colors.text,
+  },
+  adminDesc: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.textSecondary,
+    lineHeight: 17,
+  },
+  agentButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: Colors.primary,
+    padding: 13,
+    borderRadius: 10,
+  },
+  agentButtonText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 14,
+    color: Colors.white,
+  },
+  agentError: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: `${Colors.critical}10`,
+    padding: 10,
+    borderRadius: 8,
+  },
+  agentErrorText: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.critical,
+    flex: 1,
+  },
+  agentResult: {
+    gap: 10,
+    backgroundColor: Colors.background,
+    borderRadius: 10,
+    padding: 12,
+  },
+  agentResultHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  agentResultTitle: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 13,
+    color: Colors.text,
+  },
+  contextRow: {
+    paddingVertical: 4,
+  },
+  contextText: {
+    fontFamily: Fonts.regular,
+    fontSize: 11,
+    color: Colors.textSecondary,
+  },
+  agentResultItem: {
+    backgroundColor: Colors.white,
+    borderRadius: 8,
+    padding: 10,
+    gap: 6,
+    borderLeftWidth: 3,
+  },
+  agentResultItemHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  miniNiveauBadge: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  miniNiveauText: {
+    fontFamily: Fonts.bold,
+    fontSize: 9,
+    color: Colors.white,
+    letterSpacing: 0.3,
+  },
+  agentResultCommune: {
+    fontFamily: Fonts.medium,
+    fontSize: 12,
+    color: Colors.text,
+  },
+  agentResultMessage: {
+    fontFamily: Fonts.regular,
+    fontSize: 12,
+    color: Colors.textSecondary,
+    lineHeight: 17,
   },
 });

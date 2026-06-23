@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
+import { View } from 'react-native';
 import { FontMap } from '@/constants/Typography';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
@@ -8,8 +9,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { supabase } from '@/lib/supabase';
 import { useAppStore } from '@/store/useAppStore';
+import { AlerteBanner } from '@/components/alerte-banner';
+import { useAlertesRealtime } from '@/hooks/use-alertes-realtime';
 
 SplashScreen.preventAutoHideAsync();
+
+function AlertesRealtimeProvider({ children }: { children: React.ReactNode }) {
+  useAlertesRealtime();
+  return <>{children}</>;
+}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(FontMap);
@@ -65,10 +73,15 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" />
-        </Stack>
+        <AlertesRealtimeProvider>
+          <View style={{ flex: 1 }}>
+            <StatusBar style="dark" />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(tabs)" />
+            </Stack>
+            <AlerteBanner />
+          </View>
+        </AlertesRealtimeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

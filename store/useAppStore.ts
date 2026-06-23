@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Profile, ChatMessage, Preferences } from './types';
+import type { Profile, ChatMessage, Preferences, AlerteIA } from './types';
 
 interface AuthSlice {
   session: { user: { id: string; email: string } } | null;
@@ -21,7 +21,16 @@ interface PreferencesSlice {
   setPreferences: (preferences: Partial<Preferences>) => void;
 }
 
-export type AppStore = AuthSlice & ChatSlice & PreferencesSlice;
+interface AlertesSlice {
+  unreadAlertesCount: number;
+  latestAlerte: AlerteIA | null;
+  showAlerteBanner: boolean;
+  setUnreadAlertesCount: (count: number) => void;
+  setLatestAlerte: (alerte: AlerteIA | null) => void;
+  setShowAlerteBanner: (show: boolean) => void;
+}
+
+export type AppStore = AuthSlice & ChatSlice & PreferencesSlice & AlertesSlice;
 
 export const useAppStore = create<AppStore>()(
   persist(
@@ -44,6 +53,14 @@ export const useAppStore = create<AppStore>()(
         set((state) => ({
           preferences: { ...state.preferences, ...prefs },
         })),
+
+      // Alertes IA
+      unreadAlertesCount: 0,
+      latestAlerte: null,
+      showAlerteBanner: false,
+      setUnreadAlertesCount: (count) => set({ unreadAlertesCount: count }),
+      setLatestAlerte: (alerte) => set({ latestAlerte: alerte }),
+      setShowAlerteBanner: (show) => set({ showAlerteBanner: show }),
     }),
     {
       name: 'app-storage',

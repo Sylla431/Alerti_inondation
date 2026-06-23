@@ -109,6 +109,36 @@ export interface ChatMessage {
   generatedBy?: 'ai' | 'local';
 }
 
+export interface AlerteIA {
+  id: string;
+  commune: string;
+  niveau: 'vigilance' | 'alerte' | 'urgence';
+  message: string;
+  flood_severity: number | null;
+  nb_sos_critiques: number;
+  lu: boolean;
+  created_at: string;
+}
+
+export interface AgentAlerteResponse {
+  success: boolean;
+  alertes_generees: number;
+  alertes: {
+    commune: string;
+    niveau: 'vigilance' | 'alerte' | 'urgence';
+    message: string;
+    flood_severity: number;
+    nb_sos: number;
+    timestamp: string;
+  }[];
+  contexte: {
+    flood_events_analyses: number;
+    sos_recents: number;
+    communes_meteo: number;
+  };
+  error?: string;
+}
+
 export interface Preferences {
   selectedQuartier?: string;
 }
