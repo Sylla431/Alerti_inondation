@@ -10,6 +10,8 @@ import {
   Platform,
   Switch,
   ActivityIndicator,
+  Modal,
+  Pressable,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -143,6 +145,268 @@ function AdminAgentSection() {
     </View>
   );
 }
+
+// === TEST ALERT BUTTON (Admin only) ===
+interface TestAlertResult {
+  niveau: string;
+  message: string;
+  commune: string;
+}
+
+function TestAlertSection({ commune }: { commune: string }) {
+  const [loading, setLoading] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [alertResult, setAlertResult] = useState<TestAlertResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const getNiveauConfig = (niveau: string) => {
+    const upper = niveau.toUpperCase();
+    if (upper === 'URGENCE') return { color: '#E63946', icon: 'alert-circle' as const, label: 'URGENCE' };
+    if (upper === 'ALERTE') return { color: '#FF6B35', icon: 'warning' as const, label: 'ALERTE' };
+    return { color: '#FFC107', icon: 'eye' as const, label: 'VIGILANCE' };
+  };
+
+  const handleTestAlert = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      setAlertResult(null);
+
+      const { data, error: fnError } = await supabase.functions.invoke('agent-alerte', {
+        body: { commune: commune || 'Commune IV', test: true },
+      });
+
+      if (fnError) throw fnError;
+
+      if (data && data.message) {
+        setAlertResult({
+          niveau: data.niveau ?? 'VIGILANCE',
+          message: data.message,
+          commune: data.commune ?? commune ?? 'Commune IV',
+        });
+        setModalVisible(true);
+      } else {
+        throw new Error('Reponse invalide du serveur');
+      }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Erreur lors du test d'alerte";
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
+  }, [commune]);
+
+  const handleCloseModal = useCallback(() => {
+    setModalVisible(false);
+  }, []);
+
+  const niveauConfig = alertResult ? getNiveauConfig(alertResult.niveau) : null;
+
+  return (
+    <View style={testStyles.section}>
+      <View style={testStyles.sectionHeader}>
+        <Ionicons name="shield-checkmark" size={18} color={Colors.critical} />
+        <Text style={testStyles.sectionTitle}>Administration</Text>
+      </View>
+
+      <TouchableOpacity
+        style={[testStyles.testButton, loading && { opacity: 0.7 }]}
+        onPress={handleTestAlert}
+        disabled={loading}
+        activeOpacity={0.7}
+      >
+        {loading ? (
+          <ActivityIndicator size="small" color={Colors.white} />
+        ) : (
+          <Ionicons name="notifications" size={18} color={Colors.white} />
+        )}
+        <Text style={testStyles.testButtonText}>
+          {loading ? 'Test en cours...' : "Tester l'alerte IA"}
+        </Text>
+      </TouchableOpacity>
+
+      {error && (
+        <View style={testStyles.errorBox}>
+          <Ionicons name="close-circle" size={14} color={Colors.critical} />
+          <Text style={testStyles.errorText}>{error}</Text>
+        </View>
+      )}
+
+      {/* Alert Result Modal */}
+      <Modal
+        visible={modalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={handleCloseModal}
+      >
+        <Pressable style={testStyles.modalOverlay} onPress={handleCloseModal}>
+          <Pressable style={testStyles.modalContent} onPress={() => {}}>
+            {niveauConfig && alertResult && (
+              <View style={[testStyles.modalCard, { backgroundColor: niveauConfig.color }]}>
+                {/* Header with icon and level */}
+                <View style={testStyles.modalHeader}>
+                  <View style={testStyles.modalIconCircle}>
+                    <Ionicons name={niveauConfig.icon} size={32} color={niveauConfig.color} />
+                  </View>
+                  <Text style={testStyles.modalNiveau}>{niveauConfig.label}</Text>
+                </View>
+
+                {/* Commune */}
+                <View style={testStyles.modalCommuneRow}>
+                  <Ionicons name="location" size={14} color="rgba(255,255,255,0.85)" />
+                  <Text style={testStyles.modalCommune}>{alertResult.commune}</Text>
+                </View>
+
+                {/* Message from Gemini */}
+                <Text style={testStyles.modalMessage} selectable>
+                  {alertResult.message}
+                </Text>
+
+                {/* Close button */}
+                <TouchableOpacity
+                  style={testStyles.modalCloseButton}
+                  onPress={handleCloseModal}
+                  activeOpacity={0.8}
+                >
+                  <Text style={testStyles.modalCloseText}>Fermer</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </Pressable>
+        </Pressable>
+      </Modal>
+    </View>
+  );
+}
+
+const testStyles = StyleSheet.create({
+  section: {
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    padding: 16,
+    gap: 12,
+    borderWidth: 1.5,
+    borderColor: 'rgba(230, 57, 70, 0.2)',
+    boxShadow: '0 2px 12px rgba(230, 57, 70, 0.08)',
+    ...Platform.select({ android: { elevation: 3 } as object, default: {} }),
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  sectionTitle: {
+    fontFamily: Fonts.bold,
+    fontSize: 15,
+    color: Colors.text,
+  },
+  testButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    backgroundColor: '#E63946',
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    boxShadow: '0 4px 12px rgba(230, 57, 70, 0.3)',
+    ...Platform.select({ android: { elevation: 4 } as object, default: {} }),
+  },
+  testButtonText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 15,
+    color: Colors.white,
+  },
+  errorBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(230, 57, 70, 0.08)',
+    padding: 12,
+    borderRadius: 10,
+  },
+  errorText: {
+    fontFamily: Fonts.regular,
+    fontSize: 13,
+    color: Colors.critical,
+    flex: 1,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  modalContent: {
+    width: '100%',
+    maxWidth: 380,
+  },
+  modalCard: {
+    borderRadius: 20,
+    padding: 28,
+    gap: 16,
+    alignItems: 'center',
+    borderCurve: 'continuous',
+    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
+    ...Platform.select({ android: { elevation: 12 } as object, default: {} }),
+  },
+  modalHeader: {
+    alignItems: 'center',
+    gap: 12,
+  },
+  modalIconCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+  },
+  modalNiveau: {
+    fontFamily: Fonts.bold,
+    fontSize: 22,
+    color: Colors.white,
+    letterSpacing: 2,
+  },
+  modalCommuneRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  modalCommune: {
+    fontFamily: Fonts.medium,
+    fontSize: 13,
+    color: 'rgba(255, 255, 255, 0.9)',
+  },
+  modalMessage: {
+    fontFamily: Fonts.regular,
+    fontSize: 15,
+    color: Colors.white,
+    lineHeight: 22,
+    textAlign: 'center',
+  },
+  modalCloseButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    marginTop: 4,
+  },
+  modalCloseText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 15,
+    color: Colors.white,
+  },
+});
 
 // === AUTH SCREEN ===
 function AuthScreen({ insets }: { insets: { top: number; bottom: number } }) {
@@ -453,6 +717,11 @@ function ProfileView({
 
       {/* Admin section - only visible for admin role */}
       {profile?.role === 'admin' && <AdminAgentSection />}
+
+      {/* Test Alert section - only visible for admin role */}
+      {profile?.role === 'admin' && (
+        <TestAlertSection commune={profile?.quartier ?? 'Commune IV'} />
+      )}
 
       {/* Logout */}
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout} activeOpacity={0.7}>
