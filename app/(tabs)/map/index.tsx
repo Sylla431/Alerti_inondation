@@ -15,6 +15,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { BAMAKO_CENTER } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
@@ -79,18 +80,22 @@ export default function MapScreen() {
       setError(null);
 
       // Fetch community knowledge and SOS signals (required)
-      const [knowledgeRes, sosRes] = await Promise.all([
-        supabase
-          .from('community_knowledge')
-          .select('*')
-          .eq('validated', true)
-          .not('geo_lat', 'is', null),
-        supabase
-          .from('sos_signals')
-          .select('*')
-          .eq('type', 'inondation')
-          .order('created_at', { ascending: false }),
-      ]);
+      const [knowledgeRes, sosRes] = await withTimeout(
+        Promise.all([
+          supabase
+            .from('community_knowledge')
+            .select('*')
+            .eq('validated', true)
+            .not('geo_lat', 'is', null),
+          supabase
+            .from('sos_signals')
+            .select('*')
+            .eq('type', 'inondation')
+            .order('created_at', { ascending: false }),
+        ]),
+        15000,
+        'Le chargement des données de la carte prend trop de temps. Vérifiez votre connexion et réessayez.'
+      );
 
       if (knowledgeRes.error) {
         throw new Error(knowledgeRes.error.message || 'Erreur community_knowledge');

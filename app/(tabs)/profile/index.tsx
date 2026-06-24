@@ -20,6 +20,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import type { AgentAlerteResponse } from '@/store/types';
 
@@ -57,7 +58,11 @@ function AdminAgentSection() {
       setError(null);
       setResult(null);
 
-      const { data, error: fnError } = await supabase.functions.invoke('agent-alerte');
+      const { data, error: fnError } = await withTimeout(
+        supabase.functions.invoke('agent-alerte'),
+        30000,
+        'L\'analyse prend trop de temps. Veuillez réessayer.'
+      );
 
       if (fnError) throw fnError;
       setResult(data as AgentAlerteResponse);
@@ -172,9 +177,13 @@ function TestAlertSection({ commune }: { commune: string }) {
       setError(null);
       setAlertResult(null);
 
-      const { data, error: fnError } = await supabase.functions.invoke('agent-alerte', {
-        body: { commune: commune || 'Commune IV', test: true },
-      });
+      const { data, error: fnError } = await withTimeout(
+        supabase.functions.invoke('agent-alerte', {
+          body: { commune: commune || 'Commune IV', test: true },
+        }),
+        30000,
+        'Le test d\'alerte prend trop de temps. Veuillez réessayer.'
+      );
 
       if (fnError) throw fnError;
 

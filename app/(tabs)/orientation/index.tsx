@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import type { ChatMessage, ChatSource } from '@/store/types';
 
@@ -176,14 +177,18 @@ export default function OrientationScreen() {
       setSearching(true);
 
 try {
-  const { data, error } = await supabase.functions.invoke('agent-orientation', {
-    body: {
-      question: query,
-      quartier: profile?.quartier ?? null,
-      commune: profile?.commune ?? null,
-      history: historyForApi,
-    },
-  });
+  const { data, error } = await withTimeout(
+    supabase.functions.invoke('agent-orientation', {
+      body: {
+        question: query,
+        quartier: profile?.quartier ?? null,
+        commune: profile?.commune ?? null,
+        history: historyForApi,
+      },
+    }),
+    30000,
+    'Aminata met trop de temps à répondre. Veuillez réessayer dans un instant.'
+  );
 
   if (error) {
     console.error('agent-orientation error:', error, data);
@@ -226,7 +231,16 @@ try {
   });
 } catch (e) {
   console.error('agent-orientation catch:', e);
-  // ... fallback existant
+  const timeoutMsg = e instanceof Error && e.message.includes('trop de temps')
+    ? e.message
+    : FALLBACK_ERROR_MESSAGE;
+  addMessage({
+    id: `assistant-${Date.now()}`,
+    role: 'assistant',
+    content: timeoutMsg,
+    timestamp: new Date().toISOString(),
+    generatedBy: 'local',
+  });
 } finally {
   setSearching(false);
 }
