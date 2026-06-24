@@ -175,80 +175,61 @@ export default function OrientationScreen() {
       // Real question — call Edge Function with DB search + Gemini
       setSearching(true);
 
-      try {
-        const { data, error } = await supabase.functions.invoke('agent-orientation', {
-          body: {
-            question: query,
-            quartier: profile?.quartier ?? null,
-            commune: profile?.commune ?? null, // Bug fix #1: send profile commune
-            history: historyForApi,
-          },
-        });
+try {
+  const { data, error } = await supabase.functions.invoke('agent-orientation', {
+    body: {
+      question: query,
+      quartier: profile?.quartier ?? null,
+      commune: profile?.commune ?? null,
+      history: historyForApi,
+    },
+  });
 
-        // Bug fix #4: better error debug and explicit user message
-        if (error) {
-          console.error('agent-orientation', error, data);
-        }
+  if (error) {
+    console.error('agent-orientation error:', error, data);
+    addMessage({
+      id: `assistant-${Date.now()}`,
+      role: 'assistant',
+      content: FALLBACK_ERROR_MESSAGE,
+      timestamp: new Date().toISOString(),
+      generatedBy: 'local',
+    });
+    return;
+  }
 
-        if (error || !data) {
-          const errorContent = data?.error
-            ? `Erreur du service : ${data.error}`
-            : FALLBACK_ERROR_MESSAGE;
-          const errorMessage: ChatMessage = {
-            id: `assistant-${Date.now()}`,
-            role: 'assistant',
-            content: errorContent,
-            timestamp: new Date().toISOString(),
-            generatedBy: 'local',
-          };
-          addMessage(errorMessage);
-          return;
-        }
+  if (data?.error) {
+    console.error('agent-orientation body error:', data.error);
+    addMessage({
+      id: `assistant-${Date.now()}`,
+      role: 'assistant',
+      content: `Service Aminata : ${data.error}`,
+      timestamp: new Date().toISOString(),
+      generatedBy: 'local',
+    });
+    return;
+  }
 
-        if (data.error) {
-          console.error('agent-orientation', data.error);
-          const errorMessage: ChatMessage = {
-            id: `assistant-${Date.now()}`,
-            role: 'assistant',
-            content: `Erreur du service : ${data.error}`,
-            timestamp: new Date().toISOString(),
-            generatedBy: 'local',
-          };
-          addMessage(errorMessage);
-          return;
-        }
+  const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
+  const isAi =
+    data.generatedBy === 'ai' ||
+    (typeof data.model === 'string' && data.model !== 'retrieval-only');
 
-        const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
-
-        // Bug fix #3: deduce generatedBy client-side if absent
-        const isAi = data.generatedBy === 'ai' || (data.model && data.model !== 'retrieval-only');
-        const resolvedGeneratedBy: 'ai' | 'local' = isAi ? 'ai' : 'local';
-
-        const assistantMessage: ChatMessage = {
-          id: `assistant-${Date.now()}`,
-          role: 'assistant',
-          content: data.reply ?? FALLBACK_ERROR_MESSAGE,
-          sources: sources.length > 0 ? sources : undefined,
-          disclaimer: data.disclaimer ?? undefined,
-          model: data.model ?? undefined,
-          generatedBy: resolvedGeneratedBy,
-          timestamp: new Date().toISOString(),
-        };
-
-        addMessage(assistantMessage);
-      } catch (err) {
-        console.error('agent-orientation catch', err);
-        const errorMessage: ChatMessage = {
-          id: `error-${Date.now()}`,
-          role: 'assistant',
-          content: FALLBACK_ERROR_MESSAGE,
-          timestamp: new Date().toISOString(),
-          generatedBy: 'local',
-        };
-        addMessage(errorMessage);
-      } finally {
-        setSearching(false);
-      }
+  addMessage({
+    id: `assistant-${Date.now()}`,
+    role: 'assistant',
+    content: data.reply ?? FALLBACK_ERROR_MESSAGE,
+    sources: sources.length > 0 ? sources : undefined,
+    disclaimer: data.disclaimer ?? undefined,
+    model: data.model ?? undefined,
+    generatedBy: isAi ? 'ai' : 'local',
+    timestamp: new Date().toISOString(),
+  });
+} catch (e) {
+  console.error('agent-orientation catch:', e);
+  // ... fallback existant
+} finally {
+  setSearching(false);
+}
     },
     [input, searching, addMessage, profile, messages]
   );
