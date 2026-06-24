@@ -1,7 +1,1795 @@
 {
   "version": 1,
-  "generatedAt": 1782320458161,
+  "generatedAt": 1782320608011,
   "entries": {
+    "LoadingState@components/loading-state.tsx:11": {
+      "element": {
+        "file": "components/loading-state.tsx",
+        "line": 11
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/loading-state.tsx",
+          "defLine": 19,
+          "properties": {
+            "flex": {
+              "line": 20,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "justifyContent": {
+              "line": 21,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 22,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 24,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "LoadingState@components/loading-state.tsx:13": {
+      "element": {
+        "file": "components/loading-state.tsx",
+        "line": 13
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.text",
+          "file": "components/loading-state.tsx",
+          "defLine": 26,
+          "properties": {
+            "fontSize": {
+              "line": 28,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:35": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 35
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.overlay",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 76,
+          "properties": {
+            "flex": {
+              "line": 77,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "backgroundColor": {
+              "line": 78,
+              "col": 21,
+              "endCol": 44,
+              "raw": "'rgba(15, 25, 51, 0.5)'"
+            },
+            "justifyContent": {
+              "line": 79,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 80,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 81,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:36": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 36
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 83,
+          "properties": {
+            "width": {
+              "line": 84,
+              "col": 11,
+              "endCol": 17,
+              "raw": "'100%'"
+            },
+            "maxWidth": {
+              "line": 85,
+              "col": 14,
+              "endCol": 17,
+              "raw": "340"
+            },
+            "borderRadius": {
+              "line": 87,
+              "col": 18,
+              "endCol": 20,
+              "raw": "20"
+            },
+            "padding": {
+              "line": 88,
+              "col": 13,
+              "endCol": 15,
+              "raw": "28"
+            },
+            "alignItems": {
+              "line": 89,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 90,
+              "col": 9,
+              "endCol": 11,
+              "raw": "14"
+            },
+            "boxShadow": {
+              "line": 91,
+              "col": 15,
+              "endCol": 51,
+              "raw": "'0 16px 48px rgba(15, 25, 51, 0.18)'"
+            },
+            "borderCurve": {
+              "line": 93,
+              "col": 17,
+              "endCol": 29,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:38": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 38
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconContainer",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 95,
+          "properties": {
+            "marginBottom": {
+              "line": 96,
+              "col": 18,
+              "endCol": 19,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:39": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 39
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconCircle",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 98,
+          "properties": {
+            "width": {
+              "line": 99,
+              "col": 11,
+              "endCol": 13,
+              "raw": "60"
+            },
+            "height": {
+              "line": 100,
+              "col": 12,
+              "endCol": 14,
+              "raw": "60"
+            },
+            "borderRadius": {
+              "line": 101,
+              "col": 18,
+              "endCol": 20,
+              "raw": "30"
+            },
+            "justifyContent": {
+              "line": 103,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 104,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:45": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 45
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.title",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 106,
+          "properties": {
+            "fontSize": {
+              "line": 108,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            },
+            "textAlign": {
+              "line": 110,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:46": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 46
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.message",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 112,
+          "properties": {
+            "fontSize": {
+              "line": 114,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 116,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "lineHeight": {
+              "line": 117,
+              "col": 16,
+              "endCol": 18,
+              "raw": "21"
+            },
+            "paddingHorizontal": {
+              "line": 118,
+              "col": 23,
+              "endCol": 24,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:51": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 51
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.buttonGroup",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 120,
+          "properties": {
+            "width": {
+              "line": 121,
+              "col": 11,
+              "endCol": 17,
+              "raw": "'100%'"
+            },
+            "gap": {
+              "line": 122,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            },
+            "marginTop": {
+              "line": 123,
+              "col": 15,
+              "endCol": 16,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:52": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 52
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.loginButton",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 125,
+          "properties": {
+            "flexDirection": {
+              "line": 126,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 127,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 128,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 129,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 131,
+              "col": 21,
+              "endCol": 23,
+              "raw": "14"
+            },
+            "borderRadius": {
+              "line": 132,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderCurve": {
+              "line": 133,
+              "col": 17,
+              "endCol": 29,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:58": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 58
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.loginButtonText",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 135,
+          "properties": {
+            "fontSize": {
+              "line": 137,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:61": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 61
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.cancelButton",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 140,
+          "properties": {
+            "alignItems": {
+              "line": 141,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 142,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "paddingVertical": {
+              "line": 143,
+              "col": 21,
+              "endCol": 23,
+              "raw": "12"
+            },
+            "borderRadius": {
+              "line": 144,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderCurve": {
+              "line": 146,
+              "col": 17,
+              "endCol": 29,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "AuthRequiredModal@components/auth-required-modal.tsx:66": {
+      "element": {
+        "file": "components/auth-required-modal.tsx",
+        "line": 66
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.cancelButtonText",
+          "file": "components/auth-required-modal.tsx",
+          "defLine": 148,
+          "properties": {
+            "fontSize": {
+              "line": 150,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:151": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 151
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteCard",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 405,
+          "properties": {
+            "borderRadius": {
+              "line": 406,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "padding": {
+              "line": 407,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "gap": {
+              "line": 408,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            },
+            "borderLeftWidth": {
+              "line": 409,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            },
+            "boxShadow": {
+              "line": 410,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:161": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 161
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteHeader",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 417,
+          "properties": {
+            "flexDirection": {
+              "line": 418,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 419,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 420,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:162": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 162
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.niveauBadge",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 422,
+          "properties": {
+            "flexDirection": {
+              "line": 423,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 424,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 425,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 426,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 427,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 428,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:164": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 164
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.niveauText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 430,
+          "properties": {
+            "fontSize": {
+              "line": 432,
+              "col": 14,
+              "endCol": 16,
+              "raw": "10"
+            },
+            "letterSpacing": {
+              "line": 434,
+              "col": 19,
+              "endCol": 22,
+              "raw": "0.5"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:166": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 166
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteTime",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 436,
+          "properties": {
+            "fontSize": {
+              "line": 438,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:169": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 169
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteBody",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 441,
+          "properties": {
+            "gap": {
+              "line": 442,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:170": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 170
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.communeRow",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 444,
+          "properties": {
+            "flexDirection": {
+              "line": 445,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 446,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 447,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:172": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 172
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.communeName",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 449,
+          "properties": {
+            "fontSize": {
+              "line": 451,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:174": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 174
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteMessage",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 454,
+          "properties": {
+            "fontSize": {
+              "line": 456,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 458,
+              "col": 16,
+              "endCol": 18,
+              "raw": "19"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:177": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 177
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.alerteFooter",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 460,
+          "properties": {
+            "flexDirection": {
+              "line": 461,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 462,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 463,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "marginTop": {
+              "line": 464,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:178": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 178
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.metricsRow",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 466,
+          "properties": {
+            "flexDirection": {
+              "line": 467,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 468,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:180": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 180
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.metricChip",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 470,
+          "properties": {
+            "flexDirection": {
+              "line": 471,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 472,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 473,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            },
+            "paddingHorizontal": {
+              "line": 475,
+              "col": 23,
+              "endCol": 24,
+              "raw": "7"
+            },
+            "paddingVertical": {
+              "line": 476,
+              "col": 21,
+              "endCol": 22,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 477,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:182": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 182
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.metricText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 479,
+          "properties": {
+            "fontSize": {
+              "line": 481,
+              "col": 14,
+              "endCol": 16,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:188": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 188
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.metricChip",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 470,
+          "properties": {
+            "flexDirection": {
+              "line": 471,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 472,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 473,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            },
+            "paddingHorizontal": {
+              "line": 475,
+              "col": 23,
+              "endCol": 24,
+              "raw": "7"
+            },
+            "paddingVertical": {
+              "line": 476,
+              "col": 21,
+              "endCol": 22,
+              "raw": "3"
+            },
+            "borderRadius": {
+              "line": 477,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:190": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 190
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.metricText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 479,
+          "properties": {
+            "fontSize": {
+              "line": 481,
+              "col": 14,
+              "endCol": 16,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:198": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 198
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.markReadButton",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 484,
+          "properties": {
+            "flexDirection": {
+              "line": 485,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 486,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 487,
+              "col": 9,
+              "endCol": 10,
+              "raw": "4"
+            },
+            "paddingHorizontal": {
+              "line": 488,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 489,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 490,
+              "col": 18,
+              "endCol": 19,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:204": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 204
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.markReadText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 493,
+          "properties": {
+            "fontSize": {
+              "line": 495,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:214": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 214
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.centered",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 306,
+          "properties": {
+            "flex": {
+              "line": 307,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "justifyContent": {
+              "line": 308,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 309,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 310,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            },
+            "gap": {
+              "line": 311,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:216": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 216
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.loadingText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 314,
+          "properties": {
+            "fontSize": {
+              "line": 316,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "marginTop": {
+              "line": 318,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:223": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 223
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.centered",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 306,
+          "properties": {
+            "flex": {
+              "line": 307,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "justifyContent": {
+              "line": 308,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 309,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 310,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            },
+            "gap": {
+              "line": 311,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:225": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.errorTitle",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 320,
+          "properties": {
+            "fontSize": {
+              "line": 322,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:226": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 226
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.errorMessage",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 325,
+          "properties": {
+            "fontSize": {
+              "line": 327,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "textAlign": {
+              "line": 329,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:227": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 227
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.retryButton",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 331,
+          "properties": {
+            "flexDirection": {
+              "line": 332,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 333,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 334,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 336,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingVertical": {
+              "line": 337,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 338,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "marginTop": {
+              "line": 339,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:229": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 229
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.retryText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 341,
+          "properties": {
+            "fontSize": {
+              "line": 343,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:236": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 236
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 302,
+          "properties": {
+            "flex": {
+              "line": 303,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:238": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 238
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 346,
+          "properties": {
+            "flexDirection": {
+              "line": 347,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 348,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 349,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            },
+            "paddingVertical": {
+              "line": 350,
+              "col": 21,
+              "endCol": 23,
+              "raw": "12"
+            },
+            "gap": {
+              "line": 351,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            },
+            "borderBottomWidth": {
+              "line": 352,
+              "col": 23,
+              "endCol": 24,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:239": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 239
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.backButton",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 356,
+          "properties": {
+            "width": {
+              "line": 357,
+              "col": 11,
+              "endCol": 13,
+              "raw": "36"
+            },
+            "height": {
+              "line": 358,
+              "col": 12,
+              "endCol": 14,
+              "raw": "36"
+            },
+            "borderRadius": {
+              "line": 359,
+              "col": 18,
+              "endCol": 20,
+              "raw": "18"
+            },
+            "justifyContent": {
+              "line": 361,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 362,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:246": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 246
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitleWrap",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 364,
+          "properties": {
+            "flex": {
+              "line": 365,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "flexDirection": {
+              "line": 366,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 367,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 368,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:248": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 248
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 370,
+          "properties": {
+            "fontSize": {
+              "line": 372,
+              "col": 14,
+              "endCol": 16,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:250": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 250
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerBadge",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 375,
+          "properties": {
+            "minWidth": {
+              "line": 377,
+              "col": 14,
+              "endCol": 16,
+              "raw": "20"
+            },
+            "height": {
+              "line": 378,
+              "col": 12,
+              "endCol": 14,
+              "raw": "20"
+            },
+            "borderRadius": {
+              "line": 379,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "justifyContent": {
+              "line": 380,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 381,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 382,
+              "col": 23,
+              "endCol": 24,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:251": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 251
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerBadgeText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 384,
+          "properties": {
+            "fontSize": {
+              "line": 386,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:256": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 256
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.markAllButton",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 390,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 391,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 392,
+              "col": 21,
+              "endCol": 22,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 393,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:261": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 261
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.markAllText",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 396,
+          "properties": {
+            "fontSize": {
+              "line": 398,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:268": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 268
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.emptyState",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 498,
+          "properties": {
+            "flex": {
+              "line": 499,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "justifyContent": {
+              "line": 500,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 501,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 502,
+              "col": 13,
+              "endCol": 15,
+              "raw": "40"
+            },
+            "gap": {
+              "line": 503,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:269": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 269
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.emptyIcon",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 505,
+          "properties": {
+            "width": {
+              "line": 506,
+              "col": 11,
+              "endCol": 13,
+              "raw": "80"
+            },
+            "height": {
+              "line": 507,
+              "col": 12,
+              "endCol": 14,
+              "raw": "80"
+            },
+            "borderRadius": {
+              "line": 508,
+              "col": 18,
+              "endCol": 20,
+              "raw": "40"
+            },
+            "justifyContent": {
+              "line": 510,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 511,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 512,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:272": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 272
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.emptyTitle",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 514,
+          "properties": {
+            "fontSize": {
+              "line": 516,
+              "col": 14,
+              "endCol": 16,
+              "raw": "17"
+            }
+          }
+        }
+      ]
+    },
+    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:273": {
+      "element": {
+        "file": "app/(tabs)/profile/alertes-ia.tsx",
+        "line": 273
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.emptyDesc",
+          "file": "app/(tabs)/profile/alertes-ia.tsx",
+          "defLine": 519,
+          "properties": {
+            "fontSize": {
+              "line": 521,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "textAlign": {
+              "line": 523,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "lineHeight": {
+              "line": 524,
+              "col": 16,
+              "endCol": 18,
+              "raw": "19"
+            }
+          }
+        }
+      ]
+    },
     "renderSourceChip@app/(tabs)/orientation/index.tsx:156": {
       "element": {
         "file": "app/(tabs)/orientation/index.tsx",
@@ -1877,200 +3665,6 @@
         {
           "origin": "dynamic",
           "resolvable": false
-        }
-      ]
-    },
-    "EmptyState@components/empty-state.tsx:14": {
-      "element": {
-        "file": "components/empty-state.tsx",
-        "line": 14
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "components/empty-state.tsx",
-          "defLine": 25,
-          "properties": {
-            "alignItems": {
-              "line": 26,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 27,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 28,
-              "col": 13,
-              "endCol": 15,
-              "raw": "32"
-            },
-            "gap": {
-              "line": 29,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "EmptyState@components/empty-state.tsx:15": {
-      "element": {
-        "file": "components/empty-state.tsx",
-        "line": 15
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.iconContainer",
-          "file": "components/empty-state.tsx",
-          "defLine": 31,
-          "properties": {
-            "width": {
-              "line": 32,
-              "col": 11,
-              "endCol": 13,
-              "raw": "72"
-            },
-            "height": {
-              "line": 33,
-              "col": 12,
-              "endCol": 14,
-              "raw": "72"
-            },
-            "borderRadius": {
-              "line": 34,
-              "col": 18,
-              "endCol": 20,
-              "raw": "36"
-            },
-            "justifyContent": {
-              "line": 36,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 37,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "marginBottom": {
-              "line": 38,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "EmptyState@components/empty-state.tsx:18": {
-      "element": {
-        "file": "components/empty-state.tsx",
-        "line": 18
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.title",
-          "file": "components/empty-state.tsx",
-          "defLine": 40,
-          "properties": {
-            "fontSize": {
-              "line": 42,
-              "col": 14,
-              "endCol": 16,
-              "raw": "16"
-            },
-            "textAlign": {
-              "line": 44,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "EmptyState@components/empty-state.tsx:19": {
-      "element": {
-        "file": "components/empty-state.tsx",
-        "line": 19
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.description",
-          "file": "components/empty-state.tsx",
-          "defLine": 46,
-          "properties": {
-            "fontSize": {
-              "line": 48,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "textAlign": {
-              "line": 50,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "maxWidth": {
-              "line": 51,
-              "col": 14,
-              "endCol": 17,
-              "raw": "280"
-            }
-          }
-        }
-      ]
-    },
-    "RootLayout@app/_layout.tsx:78": {
-      "element": {
-        "file": "app/_layout.tsx",
-        "line": 78
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/_layout.tsx",
-          "properties": {
-            "flex": {
-              "line": 78,
-              "col": 43,
-              "endCol": 44,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "RootLayout@app/_layout.tsx:81": {
-      "element": {
-        "file": "app/_layout.tsx",
-        "line": 81
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/_layout.tsx",
-          "properties": {
-            "flex": {
-              "line": 81,
-              "col": 31,
-              "endCol": 32,
-              "raw": "1"
-            }
-          }
         }
       ]
     },
@@ -4876,1304 +6470,6 @@
         }
       ]
     },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:151": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 151
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteCard",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 405,
-          "properties": {
-            "borderRadius": {
-              "line": 406,
-              "col": 18,
-              "endCol": 20,
-              "raw": "14"
-            },
-            "padding": {
-              "line": 407,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "gap": {
-              "line": 408,
-              "col": 9,
-              "endCol": 11,
-              "raw": "10"
-            },
-            "borderLeftWidth": {
-              "line": 409,
-              "col": 21,
-              "endCol": 22,
-              "raw": "4"
-            },
-            "boxShadow": {
-              "line": 410,
-              "col": 15,
-              "endCol": 49,
-              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:161": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 161
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteHeader",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 417,
-          "properties": {
-            "flexDirection": {
-              "line": 418,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 419,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 420,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:162": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 162
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.niveauBadge",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 422,
-          "properties": {
-            "flexDirection": {
-              "line": 423,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 424,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 425,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 426,
-              "col": 23,
-              "endCol": 24,
-              "raw": "8"
-            },
-            "paddingVertical": {
-              "line": 427,
-              "col": 21,
-              "endCol": 22,
-              "raw": "4"
-            },
-            "borderRadius": {
-              "line": 428,
-              "col": 18,
-              "endCol": 19,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:164": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 164
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.niveauText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 430,
-          "properties": {
-            "fontSize": {
-              "line": 432,
-              "col": 14,
-              "endCol": 16,
-              "raw": "10"
-            },
-            "letterSpacing": {
-              "line": 434,
-              "col": 19,
-              "endCol": 22,
-              "raw": "0.5"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:166": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 166
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteTime",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 436,
-          "properties": {
-            "fontSize": {
-              "line": 438,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:169": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 169
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteBody",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 441,
-          "properties": {
-            "gap": {
-              "line": 442,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:170": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 170
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.communeRow",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 444,
-          "properties": {
-            "flexDirection": {
-              "line": 445,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 446,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 447,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:172": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 172
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.communeName",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 449,
-          "properties": {
-            "fontSize": {
-              "line": 451,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:174": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 174
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteMessage",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 454,
-          "properties": {
-            "fontSize": {
-              "line": 456,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            },
-            "lineHeight": {
-              "line": 458,
-              "col": 16,
-              "endCol": 18,
-              "raw": "19"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:177": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 177
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.alerteFooter",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 460,
-          "properties": {
-            "flexDirection": {
-              "line": 461,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 462,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 463,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            },
-            "marginTop": {
-              "line": 464,
-              "col": 15,
-              "endCol": 16,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:178": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 178
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.metricsRow",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 466,
-          "properties": {
-            "flexDirection": {
-              "line": 467,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "gap": {
-              "line": 468,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:180": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 180
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.metricChip",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 470,
-          "properties": {
-            "flexDirection": {
-              "line": 471,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 472,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 473,
-              "col": 9,
-              "endCol": 10,
-              "raw": "3"
-            },
-            "paddingHorizontal": {
-              "line": 475,
-              "col": 23,
-              "endCol": 24,
-              "raw": "7"
-            },
-            "paddingVertical": {
-              "line": 476,
-              "col": 21,
-              "endCol": 22,
-              "raw": "3"
-            },
-            "borderRadius": {
-              "line": 477,
-              "col": 18,
-              "endCol": 19,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:182": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 182
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.metricText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 479,
-          "properties": {
-            "fontSize": {
-              "line": 481,
-              "col": 14,
-              "endCol": 16,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:188": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 188
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.metricChip",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 470,
-          "properties": {
-            "flexDirection": {
-              "line": 471,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 472,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 473,
-              "col": 9,
-              "endCol": 10,
-              "raw": "3"
-            },
-            "paddingHorizontal": {
-              "line": 475,
-              "col": 23,
-              "endCol": 24,
-              "raw": "7"
-            },
-            "paddingVertical": {
-              "line": 476,
-              "col": 21,
-              "endCol": 22,
-              "raw": "3"
-            },
-            "borderRadius": {
-              "line": 477,
-              "col": 18,
-              "endCol": 19,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:190": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 190
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.metricText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 479,
-          "properties": {
-            "fontSize": {
-              "line": 481,
-              "col": 14,
-              "endCol": 16,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:198": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 198
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.markReadButton",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 484,
-          "properties": {
-            "flexDirection": {
-              "line": 485,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 486,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 487,
-              "col": 9,
-              "endCol": 10,
-              "raw": "4"
-            },
-            "paddingHorizontal": {
-              "line": 488,
-              "col": 23,
-              "endCol": 24,
-              "raw": "8"
-            },
-            "paddingVertical": {
-              "line": 489,
-              "col": 21,
-              "endCol": 22,
-              "raw": "4"
-            },
-            "borderRadius": {
-              "line": 490,
-              "col": 18,
-              "endCol": 19,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "renderAlerte@app/(tabs)/profile/alertes-ia.tsx:204": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 204
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.markReadText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 493,
-          "properties": {
-            "fontSize": {
-              "line": 495,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:214": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 214
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.centered",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 306,
-          "properties": {
-            "flex": {
-              "line": 307,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "justifyContent": {
-              "line": 308,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 309,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 310,
-              "col": 13,
-              "endCol": 15,
-              "raw": "32"
-            },
-            "gap": {
-              "line": 311,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:216": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 216
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.loadingText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 314,
-          "properties": {
-            "fontSize": {
-              "line": 316,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "marginTop": {
-              "line": 318,
-              "col": 15,
-              "endCol": 16,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:223": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 223
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.centered",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 306,
-          "properties": {
-            "flex": {
-              "line": 307,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "justifyContent": {
-              "line": 308,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 309,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 310,
-              "col": 13,
-              "endCol": 15,
-              "raw": "32"
-            },
-            "gap": {
-              "line": 311,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:225": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 225
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.errorTitle",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 320,
-          "properties": {
-            "fontSize": {
-              "line": 322,
-              "col": 14,
-              "endCol": 16,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:226": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 226
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.errorMessage",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 325,
-          "properties": {
-            "fontSize": {
-              "line": 327,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            },
-            "textAlign": {
-              "line": 329,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:227": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 227
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.retryButton",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 331,
-          "properties": {
-            "flexDirection": {
-              "line": 332,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 333,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 334,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            },
-            "paddingHorizontal": {
-              "line": 336,
-              "col": 23,
-              "endCol": 25,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 337,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "borderRadius": {
-              "line": 338,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "marginTop": {
-              "line": 339,
-              "col": 15,
-              "endCol": 16,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:229": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 229
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.retryText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 341,
-          "properties": {
-            "fontSize": {
-              "line": 343,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:236": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 236
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 302,
-          "properties": {
-            "flex": {
-              "line": 303,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:238": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 238
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.header",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 346,
-          "properties": {
-            "flexDirection": {
-              "line": 347,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 348,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "paddingHorizontal": {
-              "line": 349,
-              "col": 23,
-              "endCol": 25,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 350,
-              "col": 21,
-              "endCol": 23,
-              "raw": "12"
-            },
-            "gap": {
-              "line": 351,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            },
-            "borderBottomWidth": {
-              "line": 352,
-              "col": 23,
-              "endCol": 24,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:239": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 239
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.backButton",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 356,
-          "properties": {
-            "width": {
-              "line": 357,
-              "col": 11,
-              "endCol": 13,
-              "raw": "36"
-            },
-            "height": {
-              "line": 358,
-              "col": 12,
-              "endCol": 14,
-              "raw": "36"
-            },
-            "borderRadius": {
-              "line": 359,
-              "col": 18,
-              "endCol": 20,
-              "raw": "18"
-            },
-            "justifyContent": {
-              "line": 361,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 362,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:246": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 246
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerTitleWrap",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 364,
-          "properties": {
-            "flex": {
-              "line": 365,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "flexDirection": {
-              "line": 366,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 367,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 368,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:248": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 248
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerTitle",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 370,
-          "properties": {
-            "fontSize": {
-              "line": 372,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:250": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 250
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerBadge",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 375,
-          "properties": {
-            "minWidth": {
-              "line": 377,
-              "col": 14,
-              "endCol": 16,
-              "raw": "20"
-            },
-            "height": {
-              "line": 378,
-              "col": 12,
-              "endCol": 14,
-              "raw": "20"
-            },
-            "borderRadius": {
-              "line": 379,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "justifyContent": {
-              "line": 380,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 381,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "paddingHorizontal": {
-              "line": 382,
-              "col": 23,
-              "endCol": 24,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:251": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 251
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerBadgeText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 384,
-          "properties": {
-            "fontSize": {
-              "line": 386,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:256": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 256
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.markAllButton",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 390,
-          "properties": {
-            "paddingHorizontal": {
-              "line": 391,
-              "col": 23,
-              "endCol": 25,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 392,
-              "col": 21,
-              "endCol": 22,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 393,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:261": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 261
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.markAllText",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 396,
-          "properties": {
-            "fontSize": {
-              "line": 398,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:268": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 268
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.emptyState",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 498,
-          "properties": {
-            "flex": {
-              "line": 499,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "justifyContent": {
-              "line": 500,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 501,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 502,
-              "col": 13,
-              "endCol": 15,
-              "raw": "40"
-            },
-            "gap": {
-              "line": 503,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:269": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 269
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.emptyIcon",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 505,
-          "properties": {
-            "width": {
-              "line": 506,
-              "col": 11,
-              "endCol": 13,
-              "raw": "80"
-            },
-            "height": {
-              "line": 507,
-              "col": 12,
-              "endCol": 14,
-              "raw": "80"
-            },
-            "borderRadius": {
-              "line": 508,
-              "col": 18,
-              "endCol": 20,
-              "raw": "40"
-            },
-            "justifyContent": {
-              "line": 510,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 511,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "marginBottom": {
-              "line": 512,
-              "col": 18,
-              "endCol": 19,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:272": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 272
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.emptyTitle",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 514,
-          "properties": {
-            "fontSize": {
-              "line": 516,
-              "col": 14,
-              "endCol": 16,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "AlertesIAScreen@app/(tabs)/profile/alertes-ia.tsx:273": {
-      "element": {
-        "file": "app/(tabs)/profile/alertes-ia.tsx",
-        "line": 273
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.emptyDesc",
-          "file": "app/(tabs)/profile/alertes-ia.tsx",
-          "defLine": 519,
-          "properties": {
-            "fontSize": {
-              "line": 521,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            },
-            "textAlign": {
-              "line": 523,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "lineHeight": {
-              "line": 524,
-              "col": 16,
-              "endCol": 18,
-              "raw": "19"
-            }
-          }
-        }
-      ]
-    },
     "MapScreen@app/(tabs)/map/index.tsx:310": {
       "element": {
         "file": "app/(tabs)/map/index.tsx",
@@ -8877,1496 +9173,6 @@
               "col": 56,
               "endCol": 58,
               "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:177": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 177
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalCard",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 457,
-          "properties": {
-            "borderRadius": {
-              "line": 459,
-              "col": 18,
-              "endCol": 20,
-              "raw": "14"
-            },
-            "padding": {
-              "line": 460,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "gap": {
-              "line": 461,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "boxShadow": {
-              "line": 462,
-              "col": 15,
-              "endCol": 49,
-              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:178": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 178
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalHeader",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 465,
-          "properties": {
-            "flexDirection": {
-              "line": 466,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 467,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 468,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:179": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 179
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalTypeRow",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 470,
-          "properties": {
-            "flexDirection": {
-              "line": 471,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 472,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 473,
-              "col": 9,
-              "endCol": 11,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:180": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 180
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalIcon",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 475,
-          "properties": {
-            "width": {
-              "line": 476,
-              "col": 11,
-              "endCol": 13,
-              "raw": "36"
-            },
-            "height": {
-              "line": 477,
-              "col": 12,
-              "endCol": 14,
-              "raw": "36"
-            },
-            "borderRadius": {
-              "line": 478,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "justifyContent": {
-              "line": 479,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 480,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:190": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 190
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalMeta",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 482,
-          "properties": {
-            "gap": {
-              "line": 483,
-              "col": 9,
-              "endCol": 10,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:191": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 191
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalType",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 485,
-          "properties": {
-            "fontSize": {
-              "line": 487,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:196": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 196
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalTime",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 490,
-          "properties": {
-            "fontSize": {
-              "line": 492,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:202": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 202
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalDescription",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 495,
-          "properties": {
-            "fontSize": {
-              "line": 497,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            },
-            "lineHeight": {
-              "line": 499,
-              "col": 16,
-              "endCol": 18,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:204": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 204
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalFooter",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 501,
-          "properties": {
-            "flexDirection": {
-              "line": 502,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "gap": {
-              "line": 503,
-              "col": 9,
-              "endCol": 11,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:206": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 206
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalLocation",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 505,
-          "properties": {
-            "flexDirection": {
-              "line": 506,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 507,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 508,
-              "col": 9,
-              "endCol": 10,
-              "raw": "3"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:208": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 208
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalLocationText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 510,
-          "properties": {
-            "fontSize": {
-              "line": 512,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:212": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 212
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalLocation",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 505,
-          "properties": {
-            "flexDirection": {
-              "line": 506,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 507,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 508,
-              "col": 9,
-              "endCol": 10,
-              "raw": "3"
-            }
-          }
-        }
-      ]
-    },
-    "renderSignal@app/(tabs)/sos/index.tsx:214": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 214
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.signalLocationText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 510,
-          "properties": {
-            "fontSize": {
-              "line": 512,
-              "col": 14,
-              "endCol": 16,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:225": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 225
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 398,
-          "properties": {
-            "flex": {
-              "line": 399,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:226": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 226
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.header",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 402,
-          "properties": {
-            "flexDirection": {
-              "line": 403,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "justifyContent": {
-              "line": 404,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            },
-            "alignItems": {
-              "line": 405,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "paddingHorizontal": {
-              "line": 406,
-              "col": 23,
-              "endCol": 25,
-              "raw": "20"
-            },
-            "paddingTop": {
-              "line": 407,
-              "col": 16,
-              "endCol": 18,
-              "raw": "12"
-            },
-            "paddingBottom": {
-              "line": 408,
-              "col": 19,
-              "endCol": 20,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:228": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 228
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerTitle",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 410,
-          "properties": {
-            "fontSize": {
-              "line": 412,
-              "col": 14,
-              "endCol": 16,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:229": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 229
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.headerSubtitle",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 415,
-          "properties": {
-            "fontSize": {
-              "line": 417,
-              "col": 14,
-              "endCol": 16,
-              "raw": "13"
-            },
-            "marginTop": {
-              "line": 419,
-              "col": 15,
-              "endCol": 16,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:231": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 231
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.addButton",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 421,
-          "properties": {
-            "flexDirection": {
-              "line": 422,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 423,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 424,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            },
-            "paddingHorizontal": {
-              "line": 426,
-              "col": 23,
-              "endCol": 25,
-              "raw": "14"
-            },
-            "paddingVertical": {
-              "line": 427,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "borderRadius": {
-              "line": 428,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:243": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 243
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.addButtonText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 430,
-          "properties": {
-            "fontSize": {
-              "line": 432,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:248": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 248
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.liveIndicator",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 435,
-          "properties": {
-            "flexDirection": {
-              "line": 436,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 437,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 438,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            },
-            "paddingHorizontal": {
-              "line": 439,
-              "col": 23,
-              "endCol": 25,
-              "raw": "20"
-            },
-            "paddingBottom": {
-              "line": 440,
-              "col": 19,
-              "endCol": 20,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:249": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 249
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.liveDot",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 442,
-          "properties": {
-            "width": {
-              "line": 443,
-              "col": 11,
-              "endCol": 12,
-              "raw": "8"
-            },
-            "height": {
-              "line": 444,
-              "col": 12,
-              "endCol": 13,
-              "raw": "8"
-            },
-            "borderRadius": {
-              "line": 445,
-              "col": 18,
-              "endCol": 19,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:250": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 250
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.liveText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 448,
-          "properties": {
-            "fontSize": {
-              "line": 450,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:276": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 276
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formContainer",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 516,
-          "properties": {
-            "flex": {
-              "line": 517,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:277": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 277
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formHeader",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 520,
-          "properties": {
-            "flexDirection": {
-              "line": 521,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 522,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 523,
-              "col": 20,
-              "endCol": 35,
-              "raw": "'space-between'"
-            },
-            "paddingHorizontal": {
-              "line": 524,
-              "col": 23,
-              "endCol": 25,
-              "raw": "20"
-            },
-            "paddingBottom": {
-              "line": 525,
-              "col": 19,
-              "endCol": 21,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:281": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 281
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formTitle",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 527,
-          "properties": {
-            "fontSize": {
-              "line": 529,
-              "col": 14,
-              "endCol": 16,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:282": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 282
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/(tabs)/sos/index.tsx",
-          "properties": {
-            "width": {
-              "line": 282,
-              "col": 34,
-              "endCol": 36,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:287": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 287
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:288": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 288
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.typeGrid",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 542,
-          "properties": {
-            "flexDirection": {
-              "line": 543,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "flexWrap": {
-              "line": 544,
-              "col": 14,
-              "endCol": 20,
-              "raw": "'wrap'"
-            },
-            "gap": {
-              "line": 545,
-              "col": 9,
-              "endCol": 11,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:290": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 290
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.typeCard",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 547,
-          "properties": {
-            "flex": {
-              "line": 548,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "minWidth": {
-              "line": 549,
-              "col": 14,
-              "endCol": 19,
-              "raw": "'45%'"
-            },
-            "alignItems": {
-              "line": 550,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 551,
-              "col": 9,
-              "endCol": 10,
-              "raw": "6"
-            },
-            "padding": {
-              "line": 552,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "borderRadius": {
-              "line": 553,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "borderWidth": {
-              "line": 555,
-              "col": 17,
-              "endCol": 20,
-              "raw": "1.5"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:301": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 301
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.typeCardText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 562,
-          "properties": {
-            "fontSize": {
-              "line": 564,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:309": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 309
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:310": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 310
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.priorityRow",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 570,
-          "properties": {
-            "flexDirection": {
-              "line": 571,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "gap": {
-              "line": 572,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:312": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 312
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.priorityChip",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 574,
-          "properties": {
-            "flex": {
-              "line": 575,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 576,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "paddingVertical": {
-              "line": 577,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            },
-            "borderRadius": {
-              "line": 578,
-              "col": 18,
-              "endCol": 20,
-              "raw": "10"
-            },
-            "borderWidth": {
-              "line": 580,
-              "col": 17,
-              "endCol": 20,
-              "raw": "1.5"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:318": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 318
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.priorityChipText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 587,
-          "properties": {
-            "fontSize": {
-              "line": 589,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:326": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 326
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:327": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 327
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.textArea",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 596,
-          "properties": {
-            "borderRadius": {
-              "line": 598,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "padding": {
-              "line": 599,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "minHeight": {
-              "line": 600,
-              "col": 15,
-              "endCol": 18,
-              "raw": "100"
-            },
-            "fontSize": {
-              "line": 602,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "borderWidth": {
-              "line": 604,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:339": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 339
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:340": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 340
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/(tabs)/sos/index.tsx",
-          "properties": {
-            "flexGrow": {
-              "line": 340,
-              "col": 93,
-              "endCol": 94,
-              "raw": "0"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:341": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 341
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierFormRow",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 617,
-          "properties": {
-            "flexDirection": {
-              "line": 618,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "gap": {
-              "line": 619,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "paddingVertical": {
-              "line": 620,
-              "col": 21,
-              "endCol": 22,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:343": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 343
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierFormChip",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 622,
-          "properties": {
-            "paddingHorizontal": {
-              "line": 623,
-              "col": 23,
-              "endCol": 25,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 624,
-              "col": 21,
-              "endCol": 22,
-              "raw": "8"
-            },
-            "borderRadius": {
-              "line": 625,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            },
-            "borderWidth": {
-              "line": 627,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:349": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 349
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.quartierFormChipText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 634,
-          "properties": {
-            "fontSize": {
-              "line": 636,
-              "col": 14,
-              "endCol": 16,
-              "raw": "12"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:358": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 358
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:359": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 359
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.input",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 607,
-          "properties": {
-            "borderRadius": {
-              "line": 609,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "padding": {
-              "line": 610,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "fontSize": {
-              "line": 612,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "borderWidth": {
-              "line": 614,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:368": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 368
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.formLabel",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 537,
-          "properties": {
-            "fontSize": {
-              "line": 539,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:369": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 369
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.input",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 607,
-          "properties": {
-            "borderRadius": {
-              "line": 609,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "padding": {
-              "line": 610,
-              "col": 13,
-              "endCol": 15,
-              "raw": "14"
-            },
-            "fontSize": {
-              "line": 612,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "borderWidth": {
-              "line": 614,
-              "col": 17,
-              "endCol": 18,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:379": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 379
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.submitButton",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 642,
-          "properties": {
-            "flexDirection": {
-              "line": 643,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 644,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 645,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 646,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "padding": {
-              "line": 648,
-              "col": 13,
-              "endCol": 15,
-              "raw": "16"
-            },
-            "borderRadius": {
-              "line": 649,
-              "col": 18,
-              "endCol": 20,
-              "raw": "14"
-            },
-            "marginTop": {
-              "line": 650,
-              "col": 15,
-              "endCol": 16,
-              "raw": "8"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SosScreen@app/(tabs)/sos/index.tsx:386": {
-      "element": {
-        "file": "app/(tabs)/sos/index.tsx",
-        "line": 386
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.submitButtonText",
-          "file": "app/(tabs)/sos/index.tsx",
-          "defLine": 655,
-          "properties": {
-            "fontSize": {
-              "line": 657,
-              "col": 14,
-              "endCol": 16,
-              "raw": "16"
             }
           }
         }
@@ -13546,6 +12352,1536 @@
         }
       ]
     },
+    "renderSignal@app/(tabs)/sos/index.tsx:177": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 177
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalCard",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 457,
+          "properties": {
+            "borderRadius": {
+              "line": 459,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "padding": {
+              "line": 460,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "gap": {
+              "line": 461,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "boxShadow": {
+              "line": 462,
+              "col": 15,
+              "endCol": 49,
+              "raw": "'0 2px 8px rgba(15, 25, 51, 0.05)'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:178": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 178
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalHeader",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 465,
+          "properties": {
+            "flexDirection": {
+              "line": 466,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 467,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 468,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:179": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 179
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalTypeRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 470,
+          "properties": {
+            "flexDirection": {
+              "line": 471,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 472,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 473,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:180": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 180
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalIcon",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 475,
+          "properties": {
+            "width": {
+              "line": 476,
+              "col": 11,
+              "endCol": 13,
+              "raw": "36"
+            },
+            "height": {
+              "line": 477,
+              "col": 12,
+              "endCol": 14,
+              "raw": "36"
+            },
+            "borderRadius": {
+              "line": 478,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "justifyContent": {
+              "line": 479,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 480,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:190": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 190
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalMeta",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 482,
+          "properties": {
+            "gap": {
+              "line": 483,
+              "col": 9,
+              "endCol": 10,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:191": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 191
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalType",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 485,
+          "properties": {
+            "fontSize": {
+              "line": 487,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:196": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 196
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalTime",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 490,
+          "properties": {
+            "fontSize": {
+              "line": 492,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:202": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 202
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalDescription",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 495,
+          "properties": {
+            "fontSize": {
+              "line": 497,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 499,
+              "col": 16,
+              "endCol": 18,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:204": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 204
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalFooter",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 501,
+          "properties": {
+            "flexDirection": {
+              "line": 502,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 503,
+              "col": 9,
+              "endCol": 11,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:206": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 206
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocation",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 505,
+          "properties": {
+            "flexDirection": {
+              "line": 506,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 507,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 508,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:208": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 208
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocationText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 510,
+          "properties": {
+            "fontSize": {
+              "line": 512,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:212": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 212
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocation",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 505,
+          "properties": {
+            "flexDirection": {
+              "line": 506,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 507,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 508,
+              "col": 9,
+              "endCol": 10,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "renderSignal@app/(tabs)/sos/index.tsx:214": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 214
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.signalLocationText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 510,
+          "properties": {
+            "fontSize": {
+              "line": 512,
+              "col": 14,
+              "endCol": 16,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:225": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 398,
+          "properties": {
+            "flex": {
+              "line": 399,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:226": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 226
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.header",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 402,
+          "properties": {
+            "flexDirection": {
+              "line": 403,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 404,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "alignItems": {
+              "line": 405,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 406,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingTop": {
+              "line": 407,
+              "col": 16,
+              "endCol": 18,
+              "raw": "12"
+            },
+            "paddingBottom": {
+              "line": 408,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:228": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 228
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerTitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 410,
+          "properties": {
+            "fontSize": {
+              "line": 412,
+              "col": 14,
+              "endCol": 16,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:229": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 229
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.headerSubtitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 415,
+          "properties": {
+            "fontSize": {
+              "line": 417,
+              "col": 14,
+              "endCol": 16,
+              "raw": "13"
+            },
+            "marginTop": {
+              "line": 419,
+              "col": 15,
+              "endCol": 16,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:231": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 231
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.addButton",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 421,
+          "properties": {
+            "flexDirection": {
+              "line": 422,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 423,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 424,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 426,
+              "col": 23,
+              "endCol": 25,
+              "raw": "14"
+            },
+            "paddingVertical": {
+              "line": 427,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 428,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:243": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 243
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.addButtonText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 430,
+          "properties": {
+            "fontSize": {
+              "line": 432,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:248": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 248
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveIndicator",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 435,
+          "properties": {
+            "flexDirection": {
+              "line": 436,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 437,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 438,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 439,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingBottom": {
+              "line": 440,
+              "col": 19,
+              "endCol": 20,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:249": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 249
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveDot",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 442,
+          "properties": {
+            "width": {
+              "line": 443,
+              "col": 11,
+              "endCol": 12,
+              "raw": "8"
+            },
+            "height": {
+              "line": 444,
+              "col": 12,
+              "endCol": 13,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 445,
+              "col": 18,
+              "endCol": 19,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:250": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 250
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.liveText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 448,
+          "properties": {
+            "fontSize": {
+              "line": 450,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:276": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 276
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formContainer",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 516,
+          "properties": {
+            "flex": {
+              "line": 517,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:277": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 277
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formHeader",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 520,
+          "properties": {
+            "flexDirection": {
+              "line": 521,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 522,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 523,
+              "col": 20,
+              "endCol": 35,
+              "raw": "'space-between'"
+            },
+            "paddingHorizontal": {
+              "line": 524,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingBottom": {
+              "line": 525,
+              "col": 19,
+              "endCol": 21,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:281": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 281
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formTitle",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 527,
+          "properties": {
+            "fontSize": {
+              "line": 529,
+              "col": 14,
+              "endCol": 16,
+              "raw": "17"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:282": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 282
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/sos/index.tsx",
+          "properties": {
+            "width": {
+              "line": 282,
+              "col": 34,
+              "endCol": 36,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:287": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 287
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:288": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 288
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeGrid",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 542,
+          "properties": {
+            "flexDirection": {
+              "line": 543,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "flexWrap": {
+              "line": 544,
+              "col": 14,
+              "endCol": 20,
+              "raw": "'wrap'"
+            },
+            "gap": {
+              "line": 545,
+              "col": 9,
+              "endCol": 11,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:290": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 290
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeCard",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 547,
+          "properties": {
+            "flex": {
+              "line": 548,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "minWidth": {
+              "line": 549,
+              "col": 14,
+              "endCol": 19,
+              "raw": "'45%'"
+            },
+            "alignItems": {
+              "line": 550,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 551,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "padding": {
+              "line": 552,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "borderRadius": {
+              "line": 553,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 555,
+              "col": 17,
+              "endCol": 20,
+              "raw": "1.5"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:301": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 301
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.typeCardText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 562,
+          "properties": {
+            "fontSize": {
+              "line": 564,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:309": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 309
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:310": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 310
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 570,
+          "properties": {
+            "flexDirection": {
+              "line": 571,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 572,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:312": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 312
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityChip",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 574,
+          "properties": {
+            "flex": {
+              "line": 575,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 576,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "paddingVertical": {
+              "line": 577,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "borderRadius": {
+              "line": 578,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "borderWidth": {
+              "line": 580,
+              "col": 17,
+              "endCol": 20,
+              "raw": "1.5"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:318": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 318
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.priorityChipText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 587,
+          "properties": {
+            "fontSize": {
+              "line": 589,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:326": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 326
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:327": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 327
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.textArea",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 596,
+          "properties": {
+            "borderRadius": {
+              "line": 598,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 599,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "minHeight": {
+              "line": 600,
+              "col": 15,
+              "endCol": 18,
+              "raw": "100"
+            },
+            "fontSize": {
+              "line": 602,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 604,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:339": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 339
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:340": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 340
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/(tabs)/sos/index.tsx",
+          "properties": {
+            "flexGrow": {
+              "line": 340,
+              "col": 93,
+              "endCol": 94,
+              "raw": "0"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:341": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 341
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormRow",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 617,
+          "properties": {
+            "flexDirection": {
+              "line": 618,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 619,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "paddingVertical": {
+              "line": 620,
+              "col": 21,
+              "endCol": 22,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:343": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 343
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormChip",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 622,
+          "properties": {
+            "paddingHorizontal": {
+              "line": 623,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 624,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 625,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            },
+            "borderWidth": {
+              "line": 627,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:349": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 349
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.quartierFormChipText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 634,
+          "properties": {
+            "fontSize": {
+              "line": 636,
+              "col": 14,
+              "endCol": 16,
+              "raw": "12"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:358": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 358
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:359": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 359
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 607,
+          "properties": {
+            "borderRadius": {
+              "line": 609,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 610,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 612,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 614,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:368": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 368
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.formLabel",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 537,
+          "properties": {
+            "fontSize": {
+              "line": 539,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:369": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 369
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.input",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 607,
+          "properties": {
+            "borderRadius": {
+              "line": 609,
+              "col": 18,
+              "endCol": 20,
+              "raw": "12"
+            },
+            "padding": {
+              "line": 610,
+              "col": 13,
+              "endCol": 15,
+              "raw": "14"
+            },
+            "fontSize": {
+              "line": 612,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "borderWidth": {
+              "line": 614,
+              "col": 17,
+              "endCol": 18,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:379": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 379
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitButton",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 642,
+          "properties": {
+            "flexDirection": {
+              "line": 643,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 644,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 645,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 646,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            },
+            "padding": {
+              "line": 648,
+              "col": 13,
+              "endCol": 15,
+              "raw": "16"
+            },
+            "borderRadius": {
+              "line": 649,
+              "col": 18,
+              "endCol": 20,
+              "raw": "14"
+            },
+            "marginTop": {
+              "line": 650,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SosScreen@app/(tabs)/sos/index.tsx:386": {
+      "element": {
+        "file": "app/(tabs)/sos/index.tsx",
+        "line": 386
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.submitButtonText",
+          "file": "app/(tabs)/sos/index.tsx",
+          "defLine": 655,
+          "properties": {
+            "fontSize": {
+              "line": 657,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "RootLayout@app/_layout.tsx:78": {
+      "element": {
+        "file": "app/_layout.tsx",
+        "line": 78
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/_layout.tsx",
+          "properties": {
+            "flex": {
+              "line": 78,
+              "col": 43,
+              "endCol": 44,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "RootLayout@app/_layout.tsx:81": {
+      "element": {
+        "file": "app/_layout.tsx",
+        "line": 81
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/_layout.tsx",
+          "properties": {
+            "flex": {
+              "line": 81,
+              "col": 31,
+              "endCol": 32,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
     "RiskCheckScreen@app/risk-check.tsx:442": {
       "element": {
         "file": "app/risk-check.tsx",
@@ -15932,38 +16268,44 @@
         }
       ]
     },
-    "LoadingState@components/loading-state.tsx:11": {
+    "ErrorState@components/error-state.tsx:13": {
       "element": {
-        "file": "components/loading-state.tsx",
-        "line": 11
+        "file": "components/error-state.tsx",
+        "line": 13
       },
       "styles": [
         {
           "origin": "stylesheet",
           "ref": "styles.container",
-          "file": "components/loading-state.tsx",
-          "defLine": 19,
+          "file": "components/error-state.tsx",
+          "defLine": 29,
           "properties": {
             "flex": {
-              "line": 20,
+              "line": 30,
               "col": 10,
               "endCol": 11,
               "raw": "1"
             },
             "justifyContent": {
-              "line": 21,
+              "line": 31,
               "col": 20,
               "endCol": 28,
               "raw": "'center'"
             },
             "alignItems": {
-              "line": 22,
+              "line": 32,
               "col": 16,
               "endCol": 24,
               "raw": "'center'"
             },
+            "padding": {
+              "line": 34,
+              "col": 13,
+              "endCol": 15,
+              "raw": "24"
+            },
             "gap": {
-              "line": 24,
+              "line": 35,
               "col": 9,
               "endCol": 11,
               "raw": "12"
@@ -15972,23 +16314,391 @@
         }
       ]
     },
-    "LoadingState@components/loading-state.tsx:13": {
+    "ErrorState@components/error-state.tsx:14": {
       "element": {
-        "file": "components/loading-state.tsx",
-        "line": 13
+        "file": "components/error-state.tsx",
+        "line": 14
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconContainer",
+          "file": "components/error-state.tsx",
+          "defLine": 37,
+          "properties": {
+            "width": {
+              "line": 38,
+              "col": 11,
+              "endCol": 13,
+              "raw": "80"
+            },
+            "height": {
+              "line": 39,
+              "col": 12,
+              "endCol": 14,
+              "raw": "80"
+            },
+            "borderRadius": {
+              "line": 40,
+              "col": 18,
+              "endCol": 20,
+              "raw": "40"
+            },
+            "justifyContent": {
+              "line": 42,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 43,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 44,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ErrorState@components/error-state.tsx:17": {
+      "element": {
+        "file": "components/error-state.tsx",
+        "line": 17
       },
       "styles": [
         {
           "origin": "stylesheet",
           "ref": "styles.text",
-          "file": "components/loading-state.tsx",
-          "defLine": 26,
+          "file": "components/error-state.tsx",
+          "defLine": 46,
           "properties": {
             "fontSize": {
-              "line": 28,
+              "line": 48,
+              "col": 14,
+              "endCol": 16,
+              "raw": "15"
+            },
+            "textAlign": {
+              "line": 50,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "ErrorState@components/error-state.tsx:19": {
+      "element": {
+        "file": "components/error-state.tsx",
+        "line": 19
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.retryButton",
+          "file": "components/error-state.tsx",
+          "defLine": 52,
+          "properties": {
+            "flexDirection": {
+              "line": 53,
+              "col": 19,
+              "endCol": 24,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 54,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 55,
+              "col": 9,
+              "endCol": 10,
+              "raw": "6"
+            },
+            "paddingHorizontal": {
+              "line": 57,
+              "col": 23,
+              "endCol": 25,
+              "raw": "20"
+            },
+            "paddingVertical": {
+              "line": 58,
+              "col": 21,
+              "endCol": 23,
+              "raw": "12"
+            },
+            "borderRadius": {
+              "line": 59,
+              "col": 18,
+              "endCol": 20,
+              "raw": "10"
+            },
+            "marginTop": {
+              "line": 60,
+              "col": 15,
+              "endCol": 16,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ErrorState@components/error-state.tsx:21": {
+      "element": {
+        "file": "components/error-state.tsx",
+        "line": 21
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.retryText",
+          "file": "components/error-state.tsx",
+          "defLine": 62,
+          "properties": {
+            "fontSize": {
+              "line": 64,
               "col": 14,
               "endCol": 16,
               "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:14": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 14
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/empty-state.tsx",
+          "defLine": 25,
+          "properties": {
+            "alignItems": {
+              "line": 26,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 27,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "padding": {
+              "line": 28,
+              "col": 13,
+              "endCol": 15,
+              "raw": "32"
+            },
+            "gap": {
+              "line": 29,
+              "col": 9,
+              "endCol": 10,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:15": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 15
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.iconContainer",
+          "file": "components/empty-state.tsx",
+          "defLine": 31,
+          "properties": {
+            "width": {
+              "line": 32,
+              "col": 11,
+              "endCol": 13,
+              "raw": "72"
+            },
+            "height": {
+              "line": 33,
+              "col": 12,
+              "endCol": 14,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 34,
+              "col": 18,
+              "endCol": 20,
+              "raw": "36"
+            },
+            "justifyContent": {
+              "line": 36,
+              "col": 20,
+              "endCol": 28,
+              "raw": "'center'"
+            },
+            "alignItems": {
+              "line": 37,
+              "col": 16,
+              "endCol": 24,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 38,
+              "col": 18,
+              "endCol": 19,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:18": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 18
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.title",
+          "file": "components/empty-state.tsx",
+          "defLine": 40,
+          "properties": {
+            "fontSize": {
+              "line": 42,
+              "col": 14,
+              "endCol": 16,
+              "raw": "16"
+            },
+            "textAlign": {
+              "line": 44,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "EmptyState@components/empty-state.tsx:19": {
+      "element": {
+        "file": "components/empty-state.tsx",
+        "line": 19
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.description",
+          "file": "components/empty-state.tsx",
+          "defLine": 46,
+          "properties": {
+            "fontSize": {
+              "line": 48,
+              "col": 14,
+              "endCol": 16,
+              "raw": "14"
+            },
+            "textAlign": {
+              "line": 50,
+              "col": 15,
+              "endCol": 23,
+              "raw": "'center'"
+            },
+            "maxWidth": {
+              "line": 51,
+              "col": 14,
+              "endCol": 17,
+              "raw": "280"
+            }
+          }
+        }
+      ]
+    },
+    "OsmMap@components/osm-map.web.tsx:224": {
+      "element": {
+        "file": "components/osm-map.web.tsx",
+        "line": 224
+      },
+      "styles": [
+        {
+          "origin": "stylesheet",
+          "ref": "styles.container",
+          "file": "components/osm-map.web.tsx",
+          "defLine": 241,
+          "properties": {
+            "flex": {
+              "line": 242,
+              "col": 10,
+              "endCol": 11,
+              "raw": "1"
+            },
+            "overflow": {
+              "line": 243,
+              "col": 14,
+              "endCol": 22,
+              "raw": "'hidden'"
+            },
+            "borderRadius": {
+              "line": 244,
+              "col": 18,
+              "endCol": 20,
+              "raw": "16"
+            }
+          }
+        },
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "OsmMap@components/osm-map.web.tsx:225": {
+      "element": {
+        "file": "components/osm-map.web.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "components/osm-map.web.tsx",
+          "properties": {
+            "width": {
+              "line": 229,
+              "col": 17,
+              "endCol": 23,
+              "raw": "'100%'"
+            },
+            "height": {
+              "line": 230,
+              "col": 18,
+              "endCol": 24,
+              "raw": "'100%'"
+            },
+            "border": {
+              "line": 231,
+              "col": 18,
+              "endCol": 24,
+              "raw": "'none'"
+            },
+            "borderRadius": {
+              "line": 232,
+              "col": 24,
+              "endCol": 26,
+              "raw": "16"
             }
           }
         }
@@ -16107,510 +16817,6 @@
         {
           "origin": "dynamic",
           "resolvable": false
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:35": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 35
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.overlay",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 76,
-          "properties": {
-            "flex": {
-              "line": 77,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "backgroundColor": {
-              "line": 78,
-              "col": 21,
-              "endCol": 44,
-              "raw": "'rgba(15, 25, 51, 0.5)'"
-            },
-            "justifyContent": {
-              "line": 79,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 80,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "padding": {
-              "line": 81,
-              "col": 13,
-              "endCol": 15,
-              "raw": "32"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:36": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 36
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 83,
-          "properties": {
-            "width": {
-              "line": 84,
-              "col": 11,
-              "endCol": 17,
-              "raw": "'100%'"
-            },
-            "maxWidth": {
-              "line": 85,
-              "col": 14,
-              "endCol": 17,
-              "raw": "340"
-            },
-            "borderRadius": {
-              "line": 87,
-              "col": 18,
-              "endCol": 20,
-              "raw": "20"
-            },
-            "padding": {
-              "line": 88,
-              "col": 13,
-              "endCol": 15,
-              "raw": "28"
-            },
-            "alignItems": {
-              "line": 89,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 90,
-              "col": 9,
-              "endCol": 11,
-              "raw": "14"
-            },
-            "boxShadow": {
-              "line": 91,
-              "col": 15,
-              "endCol": 51,
-              "raw": "'0 16px 48px rgba(15, 25, 51, 0.18)'"
-            },
-            "borderCurve": {
-              "line": 93,
-              "col": 17,
-              "endCol": 29,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:38": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 38
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.iconContainer",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 95,
-          "properties": {
-            "marginBottom": {
-              "line": 96,
-              "col": 18,
-              "endCol": 19,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:39": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 39
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.iconCircle",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 98,
-          "properties": {
-            "width": {
-              "line": 99,
-              "col": 11,
-              "endCol": 13,
-              "raw": "60"
-            },
-            "height": {
-              "line": 100,
-              "col": 12,
-              "endCol": 14,
-              "raw": "60"
-            },
-            "borderRadius": {
-              "line": 101,
-              "col": 18,
-              "endCol": 20,
-              "raw": "30"
-            },
-            "justifyContent": {
-              "line": 103,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "alignItems": {
-              "line": 104,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:45": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 45
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.title",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 106,
-          "properties": {
-            "fontSize": {
-              "line": 108,
-              "col": 14,
-              "endCol": 16,
-              "raw": "18"
-            },
-            "textAlign": {
-              "line": 110,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:46": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 46
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.message",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 112,
-          "properties": {
-            "fontSize": {
-              "line": 114,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            },
-            "textAlign": {
-              "line": 116,
-              "col": 15,
-              "endCol": 23,
-              "raw": "'center'"
-            },
-            "lineHeight": {
-              "line": 117,
-              "col": 16,
-              "endCol": 18,
-              "raw": "21"
-            },
-            "paddingHorizontal": {
-              "line": 118,
-              "col": 23,
-              "endCol": 24,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:51": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 51
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.buttonGroup",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 120,
-          "properties": {
-            "width": {
-              "line": 121,
-              "col": 11,
-              "endCol": 17,
-              "raw": "'100%'"
-            },
-            "gap": {
-              "line": 122,
-              "col": 9,
-              "endCol": 11,
-              "raw": "10"
-            },
-            "marginTop": {
-              "line": 123,
-              "col": 15,
-              "endCol": 16,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:52": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 52
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.loginButton",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 125,
-          "properties": {
-            "flexDirection": {
-              "line": 126,
-              "col": 19,
-              "endCol": 24,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 127,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 128,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 129,
-              "col": 9,
-              "endCol": 10,
-              "raw": "8"
-            },
-            "paddingVertical": {
-              "line": 131,
-              "col": 21,
-              "endCol": 23,
-              "raw": "14"
-            },
-            "borderRadius": {
-              "line": 132,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "borderCurve": {
-              "line": 133,
-              "col": 17,
-              "endCol": 29,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:58": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 58
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.loginButtonText",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 135,
-          "properties": {
-            "fontSize": {
-              "line": 137,
-              "col": 14,
-              "endCol": 16,
-              "raw": "15"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:61": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 61
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.cancelButton",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 140,
-          "properties": {
-            "alignItems": {
-              "line": 141,
-              "col": 16,
-              "endCol": 24,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 142,
-              "col": 20,
-              "endCol": 28,
-              "raw": "'center'"
-            },
-            "paddingVertical": {
-              "line": 143,
-              "col": 21,
-              "endCol": 23,
-              "raw": "12"
-            },
-            "borderRadius": {
-              "line": 144,
-              "col": 18,
-              "endCol": 20,
-              "raw": "12"
-            },
-            "borderCurve": {
-              "line": 146,
-              "col": 17,
-              "endCol": 29,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "AuthRequiredModal@components/auth-required-modal.tsx:66": {
-      "element": {
-        "file": "components/auth-required-modal.tsx",
-        "line": 66
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.cancelButtonText",
-          "file": "components/auth-required-modal.tsx",
-          "defLine": 148,
-          "properties": {
-            "fontSize": {
-              "line": 150,
-              "col": 14,
-              "endCol": 16,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "OsmMap@components/osm-map.web.tsx:224": {
-      "element": {
-        "file": "components/osm-map.web.tsx",
-        "line": 224
-      },
-      "styles": [
-        {
-          "origin": "stylesheet",
-          "ref": "styles.container",
-          "file": "components/osm-map.web.tsx",
-          "defLine": 241,
-          "properties": {
-            "flex": {
-              "line": 242,
-              "col": 10,
-              "endCol": 11,
-              "raw": "1"
-            },
-            "overflow": {
-              "line": 243,
-              "col": 14,
-              "endCol": 22,
-              "raw": "'hidden'"
-            },
-            "borderRadius": {
-              "line": 244,
-              "col": 18,
-              "endCol": 20,
-              "raw": "16"
-            }
-          }
-        },
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "OsmMap@components/osm-map.web.tsx:225": {
-      "element": {
-        "file": "components/osm-map.web.tsx",
-        "line": 225
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "components/osm-map.web.tsx",
-          "properties": {
-            "width": {
-              "line": 229,
-              "col": 17,
-              "endCol": 23,
-              "raw": "'100%'"
-            },
-            "height": {
-              "line": 230,
-              "col": 18,
-              "endCol": 24,
-              "raw": "'100%'"
-            },
-            "border": {
-              "line": 231,
-              "col": 18,
-              "endCol": 24,
-              "raw": "'none'"
-            },
-            "borderRadius": {
-              "line": 232,
-              "col": 24,
-              "endCol": 26,
-              "raw": "16"
-            }
-          }
         }
       ]
     }
