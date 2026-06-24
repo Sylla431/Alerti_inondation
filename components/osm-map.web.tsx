@@ -32,12 +32,12 @@ function generateLeafletHtml(
   );
   const pinsJson = JSON.stringify(validPins);
 
-  const clusterCSS = enableClustering ? `
+  const clusterCss = enableClustering ? `
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />` : '';
 
-  const clusterJS = enableClustering
-    ? `<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"><\/script>`
+  const clusterJs = enableClustering
+    ? `<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>`
     : '';
 
   return `<!DOCTYPE html>
@@ -46,9 +46,9 @@ function generateLeafletHtml(
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>
-${clusterCSS}
-${clusterJS}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+${clusterCss}
+${clusterJs}
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; }
@@ -185,7 +185,7 @@ ${clusterJS}
       console.error('Map initialization error:', e);
     }
   })();
-<\/script>
+</script>
 </body>
 </html>`;
 }
