@@ -136,15 +136,6 @@ export default function OrientationScreen() {
 
   const showSuggestions = useMemo(() => messages.length === 0, [messages.length]);
 
-  // Build last 4 messages for history context
-  const buildHistory = useCallback(() => {
-    const last4 = messages.slice(-4);
-    return last4.map((msg) => ({
-      role: msg.role,
-      content: msg.content,
-    }));
-  }, [messages]);
-
   const handleSend = useCallback(
     async (overrideText?: string) => {
       const query = (overrideText ?? input).trim();
@@ -157,11 +148,18 @@ export default function OrientationScreen() {
         timestamp: new Date().toISOString(),
       };
 
+      // Detect local intent — respond instantly for greetings/conversational messages
+      const intent = detectLocalIntent(query);
+
+      // Bug fix #2: Build history BEFORE addMessage to avoid Zustand stale-read
+      const historyForApi = messages.slice(-4).map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
       addMessage(userMessage);
       setInput('');
 
-      // Detect local intent — respond instantly for greetings/conversational messages
-      const intent = detectLocalIntent(query);
       if (intent.type !== 'question' && intent.response) {
         const localResponse: ChatMessage = {
           id: `assistant-${Date.now()}`,
@@ -178,22 +176,41 @@ export default function OrientationScreen() {
       setSearching(true);
 
       try {
-        const last4Messages = buildHistory();
-
         const { data, error } = await supabase.functions.invoke('agent-orientation', {
           body: {
             question: query,
             quartier: profile?.quartier ?? null,
-            commune: null,
-            history: last4Messages,
+            commune: profile?.commune ?? null, // Bug fix #1: send profile commune
+            history: historyForApi,
           },
         });
 
+        // Bug fix #4: better error debug and explicit user message
+        if (error) {
+          console.error('agent-orientation', error, data);
+        }
+
         if (error || !data) {
+          const errorContent = data?.error
+            ? `Erreur du service : ${data.error}`
+            : FALLBACK_ERROR_MESSAGE;
           const errorMessage: ChatMessage = {
             id: `assistant-${Date.now()}`,
             role: 'assistant',
-            content: FALLBACK_ERROR_MESSAGE,
+            content: errorContent,
+            timestamp: new Date().toISOString(),
+            generatedBy: 'local',
+          };
+          addMessage(errorMessage);
+          return;
+        }
+
+        if (data.error) {
+          console.error('agent-orientation', data.error);
+          const errorMessage: ChatMessage = {
+            id: `assistant-${Date.now()}`,
+            role: 'assistant',
+            content: `Erreur du service : ${data.error}`,
             timestamp: new Date().toISOString(),
             generatedBy: 'local',
           };
@@ -203,6 +220,10 @@ export default function OrientationScreen() {
 
         const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
 
+        // Bug fix #3: deduce generatedBy client-side if absent
+        const isAi = data.generatedBy === 'ai' || (data.model && data.model !== 'retrieval-only');
+        const resolvedGeneratedBy: 'ai' | 'local' = isAi ? 'ai' : 'local';
+
         const assistantMessage: ChatMessage = {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
@@ -210,12 +231,13 @@ export default function OrientationScreen() {
           sources: sources.length > 0 ? sources : undefined,
           disclaimer: data.disclaimer ?? undefined,
           model: data.model ?? undefined,
-          generatedBy: data.generatedBy ?? 'local',
+          generatedBy: resolvedGeneratedBy,
           timestamp: new Date().toISOString(),
         };
 
         addMessage(assistantMessage);
-      } catch {
+      } catch (err) {
+        console.error('agent-orientation catch', err);
         const errorMessage: ChatMessage = {
           id: `error-${Date.now()}`,
           role: 'assistant',
@@ -228,7 +250,7 @@ export default function OrientationScreen() {
         setSearching(false);
       }
     },
-    [input, searching, addMessage, profile, buildHistory]
+    [input, searching, addMessage, profile, messages]
   );
 
   const handleSuggestionPress = useCallback(
@@ -308,6 +330,16 @@ export default function OrientationScreen() {
                 </View>
               )}
             </View>
+
+            {/* Bug fix #5: retrieval-only mode banner */}
+            {!isUser && item.model === 'retrieval-only' && (
+              <View style={styles.retrievalBanner}>
+                <Ionicons name="information-circle-outline" size={13} color="#92400E" />
+                <Text style={styles.retrievalBannerText}>
+                  Mode recherche seule — déployez agent-orientation avec GEMINI_API_KEY pour des réponses formulées par IA.
+                </Text>
+              </View>
+            )}
 
             {/* Source chips - horizontal scroll */}
             {!isUser && item.sources && item.sources.length > 0 && (
@@ -672,6 +704,26 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.regular,
     fontSize: 10,
     color: Colors.textSecondary,
+  },
+  // Retrieval-only banner (orange, discreet)
+  retrievalBanner: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 6,
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+    borderRadius: 8,
+    borderCurve: 'continuous',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  retrievalBannerText: {
+    fontFamily: Fonts.regular,
+    fontSize: 11,
+    color: '#92400E',
+    lineHeight: 15,
+    flex: 1,
   },
   // Disclaimer inline (under sources)
   disclaimerInline: {

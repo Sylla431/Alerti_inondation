@@ -2,6 +2,7 @@ export interface Profile {
   id: string;
   nom: string | null;
   quartier: string | null;
+  commune: string | null;
   telephone: string | null;
   role: 'resident' | 'enqueteur' | 'admin';
   created_at: string;
