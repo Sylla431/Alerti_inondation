@@ -28,12 +28,41 @@ export interface CommunityKnowledge {
   user_id: string | null;
   titre: string;
   description: string | null;
+  contenu: string | null;
   quartier: string | null;
   type: 'savoir' | 'observation' | 'pratique' | 'risque';
+  categorie: string | null;
+  source_type: string | null;
   latitude: number | null;
   longitude: number | null;
+  geo_lat: number | null;
+  geo_lon: number | null;
   photo_url: string | null;
   valide: boolean;
+  validated: boolean;
+  created_at: string;
+  pays: string | null;
+  region: string | null;
+  commune: string | null;
+  porteur: string | null;
+  confiance: number | null;
+}
+
+export interface FloodEvent {
+  id: string;
+  event_date: string;
+  commune: string | null;
+  quartier: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  precipitation_mm: number | null;
+  precip_3d_mm: number | null;
+  precip_7d_mm: number | null;
+  precip_14d_mm: number | null;
+  soil_saturation_index: number | null;
+  flood_severity: number | null;
+  label_source: string | null;
+  data_source: string | null;
   created_at: string;
 }
 

@@ -10,6 +10,7 @@ interface MapPin {
   color: string;
   icon: string;
   layer: string;
+  size?: number;
 }
 
 interface OsmMapProps {
@@ -17,13 +18,15 @@ interface OsmMapProps {
   center: { latitude: number; longitude: number };
   zoom: number;
   onPinPress?: (pinId: string) => void;
+  enableClustering?: boolean;
   style?: object;
 }
 
 function generateLeafletHtml(
   pins: MapPin[],
   center: { latitude: number; longitude: number },
-  zoom: number
+  zoom: number,
+  enableClustering: boolean
 ): string {
   const pinsJson = JSON.stringify(pins);
 
@@ -34,6 +37,11 @@ function generateLeafletHtml(
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+${enableClustering ? `
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+` : ''}
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; }
@@ -45,14 +53,39 @@ function generateLeafletHtml(
     border-radius: 50%;
     border: 2.5px solid #fff;
     box-shadow: 0 3px 8px rgba(0,0,0,0.25);
-    width: 30px;
-    height: 30px;
     font-size: 14px;
     color: #fff;
   }
   .leaflet-control-attribution {
     font-size: 9px !important;
     opacity: 0.7;
+  }
+  .marker-cluster-small {
+    background-color: rgba(31, 121, 235, 0.3);
+  }
+  .marker-cluster-small div {
+    background-color: rgba(31, 121, 235, 0.7);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .marker-cluster-medium {
+    background-color: rgba(255, 107, 53, 0.3);
+  }
+  .marker-cluster-medium div {
+    background-color: rgba(255, 107, 53, 0.7);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .marker-cluster-large {
+    background-color: rgba(229, 57, 53, 0.3);
+  }
+  .marker-cluster-large div {
+    background-color: rgba(229, 57, 53, 0.7);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
   }
 </style>
 </head>
@@ -71,39 +104,63 @@ function generateLeafletHtml(
 
   var pins = ${pinsJson};
   var markers = {};
+  var useClustering = ${enableClustering} && pins.length > 20;
+  var clusterGroup = useClustering ? L.markerClusterGroup({
+    maxClusterRadius: 50,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    zoomToBoundsOnClick: true,
+    disableClusteringAtZoom: 16,
+  }) : null;
 
   function getIconSvg(iconName) {
     var icons = {
       'warning': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 32L20 464h472L256 32zm0 128l144 256H112L256 160zm-16 80v96h32v-96h-32zm0 128v32h32v-32h-32z"/></svg>',
       'bulb': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm0 320c-8.8 0-16-7.2-16-16h32c0 8.8-7.2 16-16 16zm80-64H176v-16c0-35.3 28.7-64 64-64V176c0-8.8 7.2-16 16-16s16 7.2 16 16v48c35.3 0 64 28.7 64 64v16z"/></svg>',
       'hardware-chip': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M352 128H160v256h192V128zm-32 224H192V160h128v192zM464 232h-32v-72c0-17.7-14.3-32-32-32h-72V96h-32v32h-80V96h-32v32h-72c-17.7 0-32 14.3-32 32v72H48v32h32v80H48v32h32v72c0 17.7 14.3 32 32 32h72v32h32v-32h80v32h32v-32h72c17.7 0 32-14.3 32-32v-72h32v-32h-32v-80h32v-32z"/></svg>',
+      'eye': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 128c-81.4 0-153.6 48.4-192 128 38.4 79.6 110.6 128 192 128s153.6-48.4 192-128c-38.4-79.6-110.6-128-192-128zm0 208c-44.2 0-80-35.8-80-80s35.8-80 80-80 80 35.8 80 80-35.8 80-80 80zm0-128c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48z"/></svg>',
+      'alert-circle': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm-16 104h32v160h-32V152zm16 224c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24z"/></svg>',
+      'person': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 256c52.8 0 96-43.2 96-96s-43.2-96-96-96-96 43.2-96 96 43.2 96 96 96zm0 48c-63.6 0-192 32.4-192 96v48h384v-48c0-63.6-128.4-96-192-96z"/></svg>',
+      'book': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M256 64L128 112v256l128-48 128 48V112L256 64zm-16 48v192l-80 30V142l80-30zm32 0l80 30v192l-80-30V112z"/></svg>',
+      'flash': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="white" d="M288 32L128 256h112l-48 224 208-288H288l48-160z"/></svg>',
     };
     return icons[iconName] || icons['warning'];
   }
 
   pins.forEach(function(pin) {
+    var size = pin.size || 30;
     var icon = L.divIcon({
       className: '',
-      html: '<div class="custom-pin" style="background-color:' + pin.color + ';">' + getIconSvg(pin.icon) + '</div>',
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
+      html: '<div class="custom-pin" style="background-color:' + pin.color + ';width:' + size + 'px;height:' + size + 'px;">' + getIconSvg(pin.icon) + '</div>',
+      iconSize: [size, size],
+      iconAnchor: [size/2, size/2],
     });
 
-    var marker = L.marker([pin.latitude, pin.longitude], { icon: icon }).addTo(map);
+    var marker = L.marker([pin.latitude, pin.longitude], { icon: icon });
     marker.on('click', function() {
       window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'PIN_PRESS', pinId: pin.id }));
     });
+
+    if (useClustering) {
+      clusterGroup.addLayer(marker);
+    } else {
+      marker.addTo(map);
+    }
     markers[pin.id] = marker;
   });
+
+  if (useClustering && clusterGroup) {
+    map.addLayer(clusterGroup);
+  }
 </script>
 </body>
 </html>`;
 }
 
-export default function OsmMap({ pins, center, zoom, onPinPress, style }: OsmMapProps) {
+export default function OsmMap({ pins, center, zoom, onPinPress, enableClustering = false, style }: OsmMapProps) {
   const webViewRef = useRef<WebView>(null);
 
-  const html = useMemo(() => generateLeafletHtml(pins, center, zoom), [pins, center, zoom]);
+  const html = useMemo(() => generateLeafletHtml(pins, center, zoom, enableClustering), [pins, center, zoom, enableClustering]);
 
   const handleMessage = useCallback(
     (event: WebViewMessageEvent) => {

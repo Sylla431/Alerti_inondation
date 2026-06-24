@@ -4,93 +4,108 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
   Modal,
   Pressable,
   Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
-import { QUARTIERS, BAMAKO_CENTER } from '@/constants/Quartiers';
+import { BAMAKO_CENTER } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
 import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
-import { PriorityBadge } from '@/components/priority-badge';
 import OsmMap from '@/components/osm-map';
-import type { SosSignal, CommunityKnowledge, Sensor, QuartierSynthesis, QuartierSynthesisV2 } from '@/store/types';
+import type { SosSignal, CommunityKnowledge, FloodEvent } from '@/store/types';
 
-type LayerType = 'community_knowledge' | 'sos_signals' | 'sensors';
+// Layer configuration
+const LAYER_COLORS: Record<string, string> = {
+  savoir: '#1f79eb',
+  signalements: '#e53935',
+  evenements: '#7B1FA2',
+};
+
+type LayerKey = 'savoir' | 'signalements' | 'evenements';
 
 interface MapPin {
   id: string;
   latitude: number;
   longitude: number;
-  layer: LayerType;
-  data: SosSignal | CommunityKnowledge | Sensor;
+  color: string;
+  icon: string;
+  layer: LayerKey;
+  size?: number;
+  data: CommunityKnowledge | SosSignal | FloodEvent;
 }
+
+// Niveau d'eau labels
+const NIVEAU_EAU_LABELS: Record<number, string> = {
+  1: 'Cheville',
+  2: 'Mi-jambe',
+  3: 'Genoux',
+  4: 'Hanche',
+  5: 'Premiere marche',
+  6: 'Berge',
+};
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
-  const savedQuartier = useAppStore((s) => s.preferences.selectedQuartier ?? null);
-  const setPreferences = useAppStore((s) => s.setPreferences);
+  const router = useRouter();
+  const addMessage = useAppStore((s) => s.addMessage);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedQuartier, setSelectedQuartier] = useState<string | null>(savedQuartier);
-  const [activeLayers, setActiveLayers] = useState<Set<LayerType>>(
-    new Set(['community_knowledge', 'sos_signals', 'sensors'])
-  );
-  const [pins, setPins] = useState<MapPin[]>([]);
-  const [selectedPin, setSelectedPin] = useState<MapPin | null>(null);
-  const [synthesis, setSynthesis] = useState<QuartierSynthesis[]>([]);
-  const [synthesisV2, setSynthesisV2] = useState<QuartierSynthesisV2[]>([]);
 
+  // Layer visibility toggles — all active by default
+  const [activeLayers, setActiveLayers] = useState<Set<LayerKey>>(
+    new Set(['savoir', 'signalements', 'evenements'])
+  );
+
+  // Data stores
+  const [knowledgeData, setKnowledgeData] = useState<CommunityKnowledge[]>([]);
+  const [sosData, setSosData] = useState<SosSignal[]>([]);
+  const [floodData, setFloodData] = useState<FloodEvent[]>([]);
+
+  // Selected pin for bottom sheet
+  const [selectedPin, setSelectedPin] = useState<MapPin | null>(null);
+
+  // Fetch all data from Supabase
   const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
 
-      const [sosRes, knowledgeRes, sensorsRes, synthRes, synthV2Res] = await Promise.all([
-        supabase.from('sos_signals').select('*').order('created_at', { ascending: false }),
-        supabase.from('community_knowledge').select('*'),
-        supabase.from('sensors').select('*'),
-        supabase.from('quartier_synthesis').select('*'),
-        supabase.from('quartier_synthesis_v2').select('*'),
+      const [knowledgeRes, sosRes, floodRes] = await Promise.all([
+        supabase
+          .from('community_knowledge')
+          .select('*')
+          .eq('validated', true)
+          .not('geo_lat', 'is', null),
+        supabase
+          .from('sos_signals')
+          .select('*')
+          .eq('type', 'inondation')
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('flood_events')
+          .select('*')
+          .order('event_date', { ascending: false })
+          .limit(50),
       ]);
 
-      const allPins: MapPin[] = [];
+      if (knowledgeRes.error) throw knowledgeRes.error;
+      if (sosRes.error) throw sosRes.error;
 
-      if (sosRes.data) {
-        sosRes.data.forEach((s: SosSignal) => {
-          if (s.latitude && s.longitude) {
-            allPins.push({ id: s.id, latitude: s.latitude, longitude: s.longitude, layer: 'sos_signals', data: s });
-          }
-        });
-      }
-
-      if (knowledgeRes.data) {
-        knowledgeRes.data.forEach((k: CommunityKnowledge) => {
-          if (k.latitude && k.longitude) {
-            allPins.push({ id: k.id, latitude: k.latitude, longitude: k.longitude, layer: 'community_knowledge', data: k });
-          }
-        });
-      }
-
-      if (sensorsRes.data) {
-        sensorsRes.data.forEach((s: Sensor) => {
-          if (s.latitude && s.longitude) {
-            allPins.push({ id: s.id, latitude: s.latitude, longitude: s.longitude, layer: 'sensors', data: s });
-          }
-        });
-      }
-
-      setPins(allPins);
-      if (synthRes.data) setSynthesis(synthRes.data);
-      if (synthV2Res.data) setSynthesisV2(synthV2Res.data);
-    } catch {
-      setError('Impossible de charger les donnees de la carte');
+      setKnowledgeData(knowledgeRes.data ?? []);
+      setSosData(sosRes.data ?? []);
+      // flood_events is optional — don't throw if it fails
+      setFloodData(floodRes.data ?? []);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erreur inconnue';
+      setError(`Impossible de charger les donnees : ${message}`);
     } finally {
       setLoading(false);
     }
@@ -100,37 +115,124 @@ export default function MapScreen() {
     fetchData();
   }, [fetchData]);
 
-  const filteredPins = useMemo(() => {
-    return pins.filter((pin) => {
-      if (!activeLayers.has(pin.layer)) return false;
-      if (selectedQuartier) {
-        const data = pin.data as { quartier?: string | null };
-        if (data.quartier && data.quartier !== selectedQuartier) return false;
+  // Realtime subscription for sos_signals
+  useEffect(() => {
+    const channel = supabase
+      .channel('sos_signals_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'sos_signals', filter: 'type=eq.inondation' },
+        (payload) => {
+          if (payload.eventType === 'INSERT') {
+            setSosData((prev) => [payload.new as SosSignal, ...prev]);
+          } else if (payload.eventType === 'UPDATE') {
+            setSosData((prev) =>
+              prev.map((s) => (s.id === (payload.new as SosSignal).id ? (payload.new as SosSignal) : s))
+            );
+          } else if (payload.eventType === 'DELETE') {
+            setSosData((prev) => prev.filter((s) => s.id !== payload.old.id));
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, []);
+
+  // Build pins from data
+  const allPins = useMemo((): MapPin[] => {
+    const pins: MapPin[] = [];
+
+    // Calque 1 — Savoir local
+    knowledgeData.forEach((k) => {
+      const lat = k.geo_lat ?? k.latitude;
+      const lon = k.geo_lon ?? k.longitude;
+      if (lat === null || lon === null) return;
+
+      let icon = 'bulb';
+      let color = LAYER_COLORS.savoir;
+
+      if (k.categorie === 'signe_precurseur') {
+        icon = 'eye';
+      } else if (k.categorie === 'zone_risque') {
+        icon = 'alert-circle';
+        color = '#F57C00'; // orange for danger
+      } else if (k.type === 'observation' || k.categorie === 'observation') {
+        icon = 'person';
+      } else if (k.categorie === 'memoire' || k.categorie === 'memoire_instrumentale') {
+        icon = 'book';
       }
-      return true;
+
+      pins.push({
+        id: `k_${k.id}`,
+        latitude: lat,
+        longitude: lon,
+        color,
+        icon,
+        layer: 'savoir',
+        data: k,
+      });
     });
-  }, [pins, activeLayers, selectedQuartier]);
 
-  const currentSynthesis = useMemo(() => {
-    if (selectedQuartier) {
-      return synthesis.find((s) => s.quartier === selectedQuartier);
-    }
-    return null;
-  }, [synthesis, selectedQuartier]);
+    // Calque 2 — Signalements inondation
+    sosData.forEach((s) => {
+      if (s.latitude === null || s.longitude === null) return;
 
-  const currentSynthesisV2 = useMemo(() => {
-    if (selectedQuartier) {
-      return synthesisV2.find((s) => s.commune === selectedQuartier);
-    }
-    return null;
-  }, [synthesisV2, selectedQuartier]);
+      pins.push({
+        id: `s_${s.id}`,
+        latitude: s.latitude,
+        longitude: s.longitude,
+        color: LAYER_COLORS.signalements,
+        icon: 'warning',
+        layer: 'signalements',
+        data: s,
+      });
+    });
 
-  const handleSelectQuartier = useCallback((quartier: string | null) => {
-    setSelectedQuartier(quartier);
-    setPreferences({ selectedQuartier: quartier ?? undefined });
-  }, [setPreferences]);
+    // Calque 3 — Evenements IA (only if data exists)
+    floodData.forEach((f) => {
+      if (f.latitude === null || f.longitude === null) return;
 
-  const toggleLayer = useCallback((layer: LayerType) => {
+      // Size based on severity
+      const severity = f.flood_severity ?? 0;
+      const size = severity > 0.7 ? 34 : severity > 0.4 ? 28 : 24;
+
+      pins.push({
+        id: `f_${f.id}`,
+        latitude: f.latitude,
+        longitude: f.longitude,
+        color: LAYER_COLORS.evenements,
+        icon: 'flash',
+        layer: 'evenements',
+        size,
+        data: f,
+      });
+    });
+
+    return pins;
+  }, [knowledgeData, sosData, floodData]);
+
+  // Filter pins by active layers
+  const visiblePins = useMemo(() => {
+    return allPins.filter((pin) => activeLayers.has(pin.layer));
+  }, [allPins, activeLayers]);
+
+  // OsmMap-compatible pin format
+  const osmPins = useMemo(() => {
+    return visiblePins.map((pin) => ({
+      id: pin.id,
+      latitude: pin.latitude,
+      longitude: pin.longitude,
+      color: pin.color,
+      icon: pin.icon,
+      layer: pin.layer,
+      size: pin.size,
+    }));
+  }, [visiblePins]);
+
+  const toggleLayer = useCallback((layer: LayerKey) => {
     setActiveLayers((prev) => {
       const next = new Set(prev);
       if (next.has(layer)) {
@@ -142,326 +244,369 @@ export default function MapScreen() {
     });
   }, []);
 
-  const getPinColor = useCallback((pin: MapPin) => {
-    switch (pin.layer) {
-      case 'sos_signals': {
-        const sos = pin.data as SosSignal;
-        return sos.priorite === 'critique' || sos.priorite === 'haute'
-          ? Colors.critical
-          : Colors.alert;
-      }
-      case 'community_knowledge':
-        return Colors.pinKnowledge;
-      case 'sensors':
-        return Colors.pinSensor;
-      default:
-        return Colors.primary;
-    }
-  }, []);
-
-  const getPinIcon = useCallback((pin: MapPin): string => {
-    switch (pin.layer) {
-      case 'sos_signals':
-        return 'warning';
-      case 'community_knowledge':
-        return 'bulb';
-      case 'sensors':
-        return 'hardware-chip';
-      default:
-        return 'warning';
-    }
-  }, []);
-
-  // Build OSM-compatible pin data
-  const osmPins = useMemo(() => {
-    return filteredPins.map((pin) => ({
-      id: pin.id,
-      latitude: pin.latitude,
-      longitude: pin.longitude,
-      color: getPinColor(pin),
-      icon: getPinIcon(pin),
-      layer: pin.layer,
-    }));
-  }, [filteredPins, getPinColor, getPinIcon]);
-
   const handlePinPress = useCallback(
     (pinId: string) => {
-      const pin = pins.find((p) => p.id === pinId);
+      const pin = allPins.find((p) => p.id === pinId);
       if (pin) {
         setSelectedPin(pin);
       }
     },
-    [pins]
+    [allPins]
   );
 
-  const handleMyQuartier = useCallback(() => {
-    if (savedQuartier) {
-      handleSelectQuartier(savedQuartier);
-    }
-  }, [savedQuartier, handleSelectQuartier]);
+  const handleAskAminata = useCallback(
+    (titre: string) => {
+      setSelectedPin(null);
+      const question = `Dis-moi en plus sur : ${titre}`;
+      // Add the message to the chat store so orientation can pick it up
+      addMessage({
+        id: `pre_${Date.now()}`,
+        role: 'user',
+        content: question,
+        timestamp: new Date().toISOString(),
+      });
+      router.push('/(tabs)/orientation');
+    },
+    [router, addMessage]
+  );
+
+  // Determine if clustering should be enabled
+  const enableClustering = visiblePins.length > 20;
 
   if (loading) return <LoadingState message="Chargement de la carte..." />;
   if (error) return <ErrorState message={error} onRetry={fetchData} />;
 
   return (
     <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Alert{"'"}i Carte</Text>
-        <Text style={styles.headerSubtitle}>Bamako, Mali</Text>
-      </View>
-
-      {/* Synthesis banner */}
-      {currentSynthesis && (
-        <View style={styles.synthesisBanner}>
-          <View style={styles.synthesisItem}>
-            <Text style={styles.synthesisValue}>{currentSynthesis.nb_signalements}</Text>
-            <Text style={styles.synthesisLabel}>Signalements</Text>
-          </View>
-          <View style={styles.synthesisDivider} />
-          <View style={styles.synthesisItem}>
-            <Text style={styles.synthesisValue}>{Math.round(currentSynthesis.niveau_eau_moyen)}cm</Text>
-            <Text style={styles.synthesisLabel}>Niv. moyen</Text>
-          </View>
-          <View style={styles.synthesisDivider} />
-          <View style={styles.synthesisItem}>
-            <Text style={styles.synthesisValue}>{currentSynthesis.nb_savoirs}</Text>
-            <Text style={styles.synthesisLabel}>Savoirs</Text>
-          </View>
-        </View>
-      )}
-
-      {/* LSTM / Agent Synthese banner (v2) */}
-      {currentSynthesisV2 && (
-        <View style={styles.synthesisV2Banner}>
-          <View style={styles.synthesisV2Header}>
-            <Ionicons name="analytics-outline" size={14} color={Colors.primary} />
-            <Text style={styles.synthesisV2Title}>Donnees LSTM</Text>
-          </View>
-          <View style={styles.synthesisV2Row}>
-            <View style={styles.synthesisV2Item}>
-              <Text style={styles.synthesisV2Value}>
-                {currentSynthesisV2.evenements_inondation_documentes}
-              </Text>
-              <Text style={styles.synthesisV2Label}>Crues documentees</Text>
-            </View>
-            <View style={styles.synthesisV2Divider} />
-            <View style={styles.synthesisV2Item}>
-              <Text style={styles.synthesisV2Value}>
-                {currentSynthesisV2.derniere_inondation_labellisee
-                  ? new Date(currentSynthesisV2.derniere_inondation_labellisee).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-                  : '—'}
-              </Text>
-              <Text style={styles.synthesisV2Label}>Derniere crue</Text>
-            </View>
-            <View style={styles.synthesisV2Divider} />
-            <View style={styles.synthesisV2Item}>
-              <Text style={styles.synthesisV2Value}>
-                {currentSynthesisV2.precip_7j_moyenne_jours_crues !== null
-                  ? `${currentSynthesisV2.precip_7j_moyenne_jours_crues}mm`
-                  : '—'}
-              </Text>
-              <Text style={styles.synthesisV2Label}>Precip. 7j moy.</Text>
-            </View>
-          </View>
-        </View>
-      )}
-
-      {/* Quartier selector */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={{ flexGrow: 0 }}
-        contentContainerStyle={styles.quartierRow}
-      >
-        <TouchableOpacity
-          style={[styles.quartierChip, !selectedQuartier && styles.quartierChipActive]}
-          onPress={() => handleSelectQuartier(null)}
-          activeOpacity={0.7}
-        >
-          <Text style={[styles.quartierChipText, !selectedQuartier && styles.quartierChipTextActive]}>Tous</Text>
-        </TouchableOpacity>
-        {QUARTIERS.map((q) => (
-          <TouchableOpacity
-            key={q}
-            style={[styles.quartierChip, selectedQuartier === q && styles.quartierChipActive]}
-            onPress={() => handleSelectQuartier(selectedQuartier === q ? null : q)}
-            activeOpacity={0.7}
-          >
-            <Text style={[styles.quartierChipText, selectedQuartier === q && styles.quartierChipTextActive]}>
-              {q}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      {/* Layer toggles */}
-      <View style={styles.layerRow}>
-        <TouchableOpacity
-          style={[styles.layerToggle, activeLayers.has('sos_signals') && styles.layerToggleActive]}
-          onPress={() => toggleLayer('sos_signals')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="warning" size={14} color={activeLayers.has('sos_signals') ? Colors.alert : Colors.textTertiary} />
-          <Text style={[styles.layerText, activeLayers.has('sos_signals') && { color: Colors.alert }]}>SOS</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.layerToggle, activeLayers.has('community_knowledge') && styles.layerToggleActive]}
-          onPress={() => toggleLayer('community_knowledge')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="bulb" size={14} color={activeLayers.has('community_knowledge') ? Colors.primary : Colors.textTertiary} />
-          <Text style={[styles.layerText, activeLayers.has('community_knowledge') && { color: Colors.primary }]}>Savoirs</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.layerToggle, activeLayers.has('sensors') && styles.layerToggleActive]}
-          onPress={() => toggleLayer('sensors')}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="hardware-chip" size={14} color={activeLayers.has('sensors') ? Colors.success : Colors.textTertiary} />
-          <Text style={[styles.layerText, activeLayers.has('sensors') && { color: Colors.success }]}>Capteurs</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* OpenStreetMap */}
-      <View style={styles.mapContainer}>
+      {/* Map */}
+      <View style={styles.mapWrapper}>
         <OsmMap
           pins={osmPins}
           center={{ latitude: BAMAKO_CENTER.latitude, longitude: BAMAKO_CENTER.longitude }}
           zoom={12}
           onPinPress={handlePinPress}
+          enableClustering={enableClustering}
         />
+
+        {/* Layer toggles overlay — top of map */}
+        <View style={[styles.toggleOverlay, { top: insets.top + 12 }]}>
+          <LayerToggle
+            label="Savoir local"
+            color={LAYER_COLORS.savoir}
+            icon="eye-outline"
+            active={activeLayers.has('savoir')}
+            onPress={() => toggleLayer('savoir')}
+            count={knowledgeData.length}
+          />
+          <LayerToggle
+            label="Signalements"
+            color={LAYER_COLORS.signalements}
+            icon="warning-outline"
+            active={activeLayers.has('signalements')}
+            onPress={() => toggleLayer('signalements')}
+            count={sosData.length}
+          />
+          {floodData.length > 0 && (
+            <LayerToggle
+              label="IA"
+              color={LAYER_COLORS.evenements}
+              icon="flash-outline"
+              active={activeLayers.has('evenements')}
+              onPress={() => toggleLayer('evenements')}
+              count={floodData.length}
+            />
+          )}
+        </View>
 
         {/* Pin count indicator */}
         <View style={styles.pinCount}>
           <Ionicons name="location" size={14} color={Colors.primary} />
-          <Text style={styles.pinCountText}>{filteredPins.length} points</Text>
+          <Text style={styles.pinCountText}>{visiblePins.length} points</Text>
         </View>
 
-        {/* "Mon quartier" floating button */}
-        {savedQuartier && (
-          <TouchableOpacity
-            style={styles.myQuartierButton}
-            onPress={handleMyQuartier}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="navigate" size={16} color={Colors.white} />
-            <Text style={styles.myQuartierText}>Mon quartier</Text>
-          </TouchableOpacity>
-        )}
+        {/* Legend bar at bottom */}
+        <View style={styles.legendBar}>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, { backgroundColor: LAYER_COLORS.savoir }]} />
+            <Text style={styles.legendText}>Savoir local</Text>
+          </View>
+          <View style={styles.legendDivider} />
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, { backgroundColor: LAYER_COLORS.signalements }]} />
+            <Text style={styles.legendText}>Signalement citoyen</Text>
+          </View>
+          {floodData.length > 0 && (
+            <>
+              <View style={styles.legendDivider} />
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: LAYER_COLORS.evenements }]} />
+                <Text style={styles.legendText}>Historique IA</Text>
+              </View>
+            </>
+          )}
+        </View>
       </View>
 
       {/* Bottom sheet modal for pin details */}
       <Modal visible={!!selectedPin} transparent animationType="slide">
         <Pressable style={styles.modalOverlay} onPress={() => setSelectedPin(null)}>
-          <View style={[styles.bottomSheet, { paddingBottom: insets.bottom + 16 }]}>
+          <Pressable
+            style={[styles.bottomSheet, { paddingBottom: insets.bottom + 16 }]}
+            onPress={() => {}}
+          >
             <View style={styles.sheetHandle} />
-            {selectedPin && <PinDetail pin={selectedPin} onClose={() => setSelectedPin(null)} />}
-          </View>
+            {selectedPin && (
+              <PinDetail
+                pin={selectedPin}
+                onClose={() => setSelectedPin(null)}
+                onAskAminata={handleAskAminata}
+              />
+            )}
+          </Pressable>
         </Pressable>
       </Modal>
     </View>
   );
 }
 
-function PinDetail({ pin, onClose }: { pin: MapPin; onClose: () => void }) {
+// Layer toggle button component
+function LayerToggle({
+  label,
+  color,
+  icon,
+  active,
+  onPress,
+  count,
+}: {
+  label: string;
+  color: string;
+  icon: string;
+  active: boolean;
+  onPress: () => void;
+  count: number;
+}) {
+  return (
+    <TouchableOpacity
+      style={[
+        styles.toggleBtn,
+        active && { backgroundColor: color, borderColor: color },
+      ]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <Ionicons
+        name={icon as keyof typeof Ionicons.glyphMap}
+        size={14}
+        color={active ? '#fff' : color}
+      />
+      <Text
+        style={[
+          styles.toggleLabel,
+          active && { color: '#fff' },
+          !active && { color },
+        ]}
+      >
+        {label}
+      </Text>
+      <View style={[styles.toggleBadge, active && { backgroundColor: 'rgba(255,255,255,0.3)' }, !active && { backgroundColor: `${color}18` }]}>
+        <Text style={[styles.toggleBadgeText, active && { color: '#fff' }, !active && { color }]}>
+          {count}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+// Pin detail bottom sheet content
+function PinDetail({
+  pin,
+  onClose,
+  onAskAminata,
+}: {
+  pin: MapPin;
+  onClose: () => void;
+  onAskAminata: (titre: string) => void;
+}) {
   const renderContent = () => {
     switch (pin.layer) {
-      case 'sos_signals': {
-        const sos = pin.data as SosSignal;
-        return (
-          <View style={detailStyles.content}>
-            <View style={detailStyles.row}>
-              <Ionicons name="warning" size={20} color={Colors.alert} />
-              <Text style={detailStyles.title}>Signalement SOS</Text>
-              <PriorityBadge priorite={sos.priorite} />
-            </View>
-            <Text style={detailStyles.type}>
-              {sos.type === 'inondation' ? 'Inondation' :
-               sos.type === 'glissement' ? 'Glissement de terrain' :
-               sos.type === 'route_coupee' ? 'Route coupee' : 'Autre'}
-            </Text>
-            {sos.description && <Text style={detailStyles.description}>{sos.description}</Text>}
-            {sos.signe_precurseur && (
-              <View style={detailStyles.infoRow}>
-                <Ionicons name="eye-outline" size={16} color={Colors.textSecondary} />
-                <Text style={detailStyles.infoText}>Signe : {sos.signe_precurseur}</Text>
-              </View>
-            )}
-            {sos.niveau_eau_estime !== null && (
-              <View style={detailStyles.infoRow}>
-                <Ionicons name="water-outline" size={16} color={Colors.primary} />
-                <Text style={detailStyles.infoText}>Niveau d{"'"}eau : {sos.niveau_eau_estime} cm</Text>
-              </View>
-            )}
-            {sos.quartier && (
-              <View style={detailStyles.infoRow}>
-                <Ionicons name="location-outline" size={16} color={Colors.textSecondary} />
-                <Text style={detailStyles.infoText}>{sos.quartier}</Text>
-              </View>
-            )}
-            <Text style={detailStyles.date}>
-              {new Date(sos.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
-            </Text>
-          </View>
-        );
-      }
-      case 'community_knowledge': {
+      case 'savoir': {
         const k = pin.data as CommunityKnowledge;
+        const truncatedContent = k.contenu
+          ? k.contenu.length > 150
+            ? k.contenu.substring(0, 150) + '...'
+            : k.contenu
+          : k.description
+            ? k.description.length > 150
+              ? k.description.substring(0, 150) + '...'
+              : k.description
+            : null;
+
         return (
           <View style={detailStyles.content}>
-            <View style={detailStyles.row}>
-              <Ionicons name="bulb" size={20} color={Colors.primary} />
-              <Text style={detailStyles.title}>{k.titre}</Text>
+            <View style={detailStyles.headerRow}>
+              <View style={[detailStyles.layerIndicator, { backgroundColor: LAYER_COLORS.savoir }]} />
+              <Text style={detailStyles.layerLabel}>Savoir local</Text>
             </View>
-            <View style={detailStyles.typeBadge}>
-              <Text style={detailStyles.typeBadgeText}>
-                {k.type === 'savoir' ? 'Savoir' : k.type === 'observation' ? 'Observation' : k.type === 'pratique' ? 'Pratique' : 'Risque'}
-              </Text>
-            </View>
-            {k.description && <Text style={detailStyles.description}>{k.description}</Text>}
-            {k.quartier && (
-              <View style={detailStyles.infoRow}>
-                <Ionicons name="location-outline" size={16} color={Colors.textSecondary} />
-                <Text style={detailStyles.infoText}>{k.quartier}</Text>
-              </View>
+            <Text style={detailStyles.title} selectable>{k.titre}</Text>
+            {truncatedContent && (
+              <Text style={detailStyles.description} selectable>{truncatedContent}</Text>
             )}
-            <Text style={detailStyles.date}>
-              {new Date(k.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </Text>
+            <View style={detailStyles.metaGrid}>
+              {k.porteur && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="person-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>{k.porteur}</Text>
+                </View>
+              )}
+              {k.source_type && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="document-text-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>
+                    {k.source_type === 'entretien_terrain' ? 'Entretien terrain'
+                      : k.source_type === 'signalement_citoyen' ? 'Signalement citoyen'
+                      : k.source_type === 'editorial' ? 'Editorial'
+                      : k.source_type}
+                  </Text>
+                </View>
+              )}
+              {k.quartier && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="location-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>{k.quartier}</Text>
+                </View>
+              )}
+            </View>
+
+            {/* Bouton "Demander à Aminata" */}
+            <TouchableOpacity
+              style={detailStyles.aminataBtn}
+              onPress={() => onAskAminata(k.titre)}
+              activeOpacity={0.8}
+            >
+              <Ionicons name="chatbubbles-outline" size={16} color="#fff" />
+              <Text style={detailStyles.aminataBtnText}>Demander a Aminata</Text>
+            </TouchableOpacity>
           </View>
         );
       }
-      case 'sensors': {
-        const s = pin.data as Sensor;
+
+      case 'signalements': {
+        const s = pin.data as SosSignal;
+        const niveauLabel = s.niveau_eau_estime !== null
+          ? NIVEAU_EAU_LABELS[s.niveau_eau_estime] ?? `${s.niveau_eau_estime}`
+          : null;
+
         return (
           <View style={detailStyles.content}>
-            <View style={detailStyles.row}>
-              <Ionicons name="hardware-chip" size={20} color={Colors.success} />
-              <Text style={detailStyles.title}>{s.nom}</Text>
+            <View style={detailStyles.headerRow}>
+              <View style={[detailStyles.layerIndicator, { backgroundColor: LAYER_COLORS.signalements }]} />
+              <Text style={detailStyles.layerLabel}>Signalement citoyen</Text>
+              <PriorityBadgeInline priorite={s.priorite} />
             </View>
-            <View style={[detailStyles.statusBadge, { backgroundColor: s.statut === 'alerte' ? `${Colors.critical}18` : s.statut === 'actif' ? `${Colors.success}18` : `${Colors.textTertiary}18` }]}>
-              <View style={[detailStyles.statusDot, { backgroundColor: s.statut === 'alerte' ? Colors.critical : s.statut === 'actif' ? Colors.success : Colors.textTertiary }]} />
-              <Text style={[detailStyles.statusText, { color: s.statut === 'alerte' ? Colors.critical : s.statut === 'actif' ? Colors.success : Colors.textTertiary }]}>
-                {s.statut === 'alerte' ? 'En alerte' : s.statut === 'actif' ? 'Actif' : 'Inactif'}
-              </Text>
-            </View>
-            <View style={detailStyles.infoRow}>
-              <Ionicons name="water-outline" size={16} color={Colors.primary} />
-              <Text style={detailStyles.infoText}>Niveau d{"'"}eau : {s.niveau_eau} cm</Text>
-            </View>
-            {s.quartier && (
-              <View style={detailStyles.infoRow}>
-                <Ionicons name="location-outline" size={16} color={Colors.textSecondary} />
-                <Text style={detailStyles.infoText}>{s.quartier}</Text>
-              </View>
+            {s.quartier && <Text style={detailStyles.title} selectable>{s.quartier}</Text>}
+            {s.description && (
+              <Text style={detailStyles.description} selectable>{s.description}</Text>
             )}
-            <Text style={detailStyles.date}>
-              Derniere lecture : {new Date(s.derniere_lecture).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
-            </Text>
+            <View style={detailStyles.metaGrid}>
+              {niveauLabel && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="water-outline" size={14} color={Colors.primary} />
+                  <Text style={detailStyles.metaText}>Niveau : {niveauLabel}</Text>
+                </View>
+              )}
+              <View style={detailStyles.metaItem}>
+                <Ionicons name="time-outline" size={14} color={Colors.textSecondary} />
+                <Text style={detailStyles.metaText}>
+                  {new Date(s.created_at).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </Text>
+              </View>
+              {s.priorite && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="flag-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>
+                    Priorite : {s.priorite.charAt(0).toUpperCase() + s.priorite.slice(1)}
+                  </Text>
+                </View>
+              )}
+            </View>
           </View>
         );
       }
+
+      case 'evenements': {
+        const f = pin.data as FloodEvent;
+        const severityPercent = f.flood_severity !== null ? Math.round(f.flood_severity * 100) : null;
+
+        return (
+          <View style={detailStyles.content}>
+            <View style={detailStyles.headerRow}>
+              <View style={[detailStyles.layerIndicator, { backgroundColor: LAYER_COLORS.evenements }]} />
+              <Text style={detailStyles.layerLabel}>Evenement IA</Text>
+            </View>
+            {f.commune && <Text style={detailStyles.title} selectable>{f.commune}</Text>}
+            <View style={detailStyles.metaGrid}>
+              {severityPercent !== null && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="speedometer-outline" size={14} color={LAYER_COLORS.evenements} />
+                  <Text style={detailStyles.metaText}>Severite : {severityPercent}%</Text>
+                </View>
+              )}
+              <View style={detailStyles.metaItem}>
+                <Ionicons name="calendar-outline" size={14} color={Colors.textSecondary} />
+                <Text style={detailStyles.metaText}>
+                  {new Date(f.event_date).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })}
+                </Text>
+              </View>
+              {f.data_source && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="server-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>Source : {f.data_source}</Text>
+                </View>
+              )}
+              {f.precipitation_mm !== null && (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="rainy-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>Precip. : {f.precipitation_mm} mm</Text>
+                </View>
+              )}
+            </View>
+
+            {/* Severity bar */}
+            {severityPercent !== null && (
+              <View style={detailStyles.severityBarContainer}>
+                <View style={detailStyles.severityBarBg}>
+                  <View
+                    style={[
+                      detailStyles.severityBarFill,
+                      {
+                        width: `${severityPercent}%`,
+                        backgroundColor:
+                          severityPercent > 70 ? LAYER_COLORS.signalements
+                          : severityPercent > 40 ? '#F57C00'
+                          : LAYER_COLORS.evenements,
+                      },
+                    ]}
+                  />
+                </View>
+                <Text style={detailStyles.severityLabel}>
+                  {severityPercent > 70 ? 'Elevee' : severityPercent > 40 ? 'Moderee' : 'Faible'}
+                </Text>
+              </View>
+            )}
+          </View>
+        );
+      }
+
       default:
         return null;
     }
@@ -470,28 +615,72 @@ function PinDetail({ pin, onClose }: { pin: MapPin; onClose: () => void }) {
   return (
     <View>
       <TouchableOpacity style={detailStyles.closeBtn} onPress={onClose} activeOpacity={0.7}>
-        <Ionicons name="close" size={20} color={Colors.textSecondary} />
+        <Ionicons name="close-circle" size={28} color={Colors.textTertiary} />
       </TouchableOpacity>
       {renderContent()}
     </View>
   );
 }
 
+// Inline priority badge
+function PriorityBadgeInline({ priorite }: { priorite: string }) {
+  const colorMap: Record<string, string> = {
+    critique: Colors.critical,
+    haute: '#E63946',
+    moyenne: Colors.alert,
+    faible: Colors.success,
+  };
+  const color = colorMap[priorite] ?? Colors.textSecondary;
+
+  return (
+    <View style={[detailStyles.priorityBadge, { backgroundColor: `${color}18` }]}>
+      <View style={[detailStyles.priorityDot, { backgroundColor: color }]} />
+      <Text style={[detailStyles.priorityText, { color }]}>
+        {priorite.charAt(0).toUpperCase() + priorite.slice(1)}
+      </Text>
+    </View>
+  );
+}
+
 const detailStyles = StyleSheet.create({
-  content: { gap: 10, paddingTop: 8 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { fontFamily: Fonts.semiBold, fontSize: 16, color: Colors.text, flex: 1 },
-  type: { fontFamily: Fonts.medium, fontSize: 14, color: Colors.textSecondary },
-  description: { fontFamily: Fonts.regular, fontSize: 14, color: Colors.text, lineHeight: 20 },
-  infoRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  infoText: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary },
-  date: { fontFamily: Fonts.regular, fontSize: 12, color: Colors.textTertiary, marginTop: 4 },
-  typeBadge: { alignSelf: 'flex-start', backgroundColor: `${Colors.primary}14`, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  typeBadgeText: { fontFamily: Fonts.medium, fontSize: 12, color: Colors.primary },
-  statusBadge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  statusDot: { width: 6, height: 6, borderRadius: 3 },
-  statusText: { fontFamily: Fonts.medium, fontSize: 12 },
-  closeBtn: { position: 'absolute', top: 0, right: 0, padding: 4, zIndex: 10 },
+  content: { gap: 12, paddingTop: 8 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  layerIndicator: { width: 10, height: 10, borderRadius: 5 },
+  layerLabel: { fontFamily: Fonts.semiBold, fontSize: 11, color: Colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.5 },
+  title: { fontFamily: Fonts.bold, fontSize: 17, color: Colors.text, lineHeight: 22 },
+  description: { fontFamily: Fonts.regular, fontSize: 14, color: Colors.text, lineHeight: 21, opacity: 0.85 },
+  metaGrid: { gap: 8 },
+  metaItem: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  metaText: { fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary, flex: 1 },
+  aminataBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    marginTop: 4,
+    borderCurve: 'continuous',
+  },
+  aminataBtnText: { fontFamily: Fonts.semiBold, fontSize: 14, color: '#fff' },
+  closeBtn: { position: 'absolute', top: -4, right: -4, zIndex: 10, padding: 4 },
+  priorityBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    marginLeft: 'auto',
+  },
+  priorityDot: { width: 6, height: 6, borderRadius: 3 },
+  priorityText: { fontFamily: Fonts.semiBold, fontSize: 11 },
+  severityBarContainer: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
+  severityBarBg: { flex: 1, height: 6, backgroundColor: Colors.border, borderRadius: 3, overflow: 'hidden' },
+  severityBarFill: { height: '100%', borderRadius: 3 },
+  severityLabel: { fontFamily: Fonts.medium, fontSize: 11, color: Colors.textSecondary, width: 60 },
 });
 
 const styles = StyleSheet.create({
@@ -499,206 +688,123 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
   },
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 8,
-  },
-  headerTitle: {
-    fontFamily: Fonts.bold,
-    fontSize: 24,
-    color: Colors.text,
-  },
-  headerSubtitle: {
-    fontFamily: Fonts.regular,
-    fontSize: 13,
-    color: Colors.textSecondary,
-  },
-  synthesisBanner: {
-    flexDirection: 'row',
-    marginHorizontal: 16,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    padding: 12,
-    boxShadow: '0 2px 8px rgba(15, 25, 51, 0.06)',
-    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
-  },
-  synthesisItem: {
+  mapWrapper: {
     flex: 1,
-    alignItems: 'center',
   },
-  synthesisValue: {
-    fontFamily: Fonts.bold,
-    fontSize: 18,
-    color: Colors.text,
-    fontVariant: ['tabular-nums'],
-  },
-  synthesisLabel: {
-    fontFamily: Fonts.regular,
-    fontSize: 11,
-    color: Colors.textSecondary,
-    marginTop: 2,
-  },
-  synthesisDivider: {
-    width: 1,
-    backgroundColor: Colors.border,
-  },
-  synthesisV2Banner: {
-    marginHorizontal: 16,
-    marginTop: 8,
-    backgroundColor: `${Colors.primary}08`,
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: `${Colors.primary}20`,
-  },
-  synthesisV2Header: {
+  // Toggle overlay
+  toggleOverlay: {
+    position: 'absolute',
+    left: 12,
+    right: 12,
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 6,
-    marginBottom: 8,
+    zIndex: 10,
   },
-  synthesisV2Title: {
-    fontFamily: Fonts.semiBold,
-    fontSize: 11,
-    color: Colors.primary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  synthesisV2Row: {
+  toggleBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  synthesisV2Item: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  synthesisV2Value: {
-    fontFamily: Fonts.bold,
-    fontSize: 15,
-    color: Colors.text,
-    fontVariant: ['tabular-nums'],
-  },
-  synthesisV2Label: {
-    fontFamily: Fonts.regular,
-    fontSize: 10,
-    color: Colors.textSecondary,
-    marginTop: 2,
-    textAlign: 'center',
-  },
-  synthesisV2Divider: {
-    width: 1,
-    height: 24,
-    backgroundColor: `${Colors.primary}20`,
-  },
-  quartierRow: {
-    paddingHorizontal: 16,
-    gap: 6,
-    paddingVertical: 10,
-  },
-  quartierChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 16,
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  quartierChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  quartierChipText: {
-    fontFamily: Fonts.medium,
-    fontSize: 12,
-    color: Colors.textSecondary,
-  },
-  quartierChipTextActive: {
-    color: Colors.white,
-  },
-  layerRow: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    gap: 8,
-    paddingBottom: 8,
-  },
-  layerToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
+    gap: 5,
     paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: Colors.white,
-    borderWidth: 1,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    borderWidth: 1.5,
     borderColor: Colors.border,
-  },
-  layerToggleActive: {
-    borderColor: Colors.primaryLight,
-    backgroundColor: `${Colors.primary}08`,
-  },
-  layerText: {
-    fontFamily: Fonts.medium,
-    fontSize: 11,
-    color: Colors.textTertiary,
-  },
-  mapContainer: {
-    flex: 1,
-    margin: 16,
-    marginTop: 4,
-    borderRadius: 16,
-    overflow: 'hidden',
-    backgroundColor: Colors.white,
-    boxShadow: '0 4px 14px rgba(15, 25, 51, 0.08)',
+    borderCurve: 'continuous',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
     ...Platform.select({ android: { elevation: 3 } as object, default: {} }),
   },
+  toggleLabel: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 11,
+  },
+  toggleBadge: {
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    borderRadius: 8,
+    minWidth: 20,
+    alignItems: 'center',
+  },
+  toggleBadgeText: {
+    fontFamily: Fonts.bold,
+    fontSize: 10,
+    fontVariant: ['tabular-nums'],
+  },
+  // Pin count
   pinCount: {
     position: 'absolute',
-    bottom: 12,
+    bottom: 44,
     left: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: Colors.white,
+    backgroundColor: 'rgba(255,255,255,0.95)',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 12,
     boxShadow: '0 2px 6px rgba(0,0,0,0.12)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
   },
   pinCountText: {
     fontFamily: Fonts.medium,
     fontSize: 12,
     color: Colors.text,
+    fontVariant: ['tabular-nums'],
   },
-  myQuartierButton: {
+  // Legend bar
+  legendBar: {
     position: 'absolute',
-    bottom: 12,
+    bottom: 8,
+    left: 12,
     right: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: Colors.primary,
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255,255,255,0.92)',
     paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 20,
-    boxShadow: '0 3px 10px rgba(31, 121, 235, 0.35)',
+    paddingVertical: 8,
+    borderRadius: 14,
+    borderCurve: 'continuous',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+    ...Platform.select({ android: { elevation: 2 } as object, default: {} }),
   },
-  myQuartierText: {
-    fontFamily: Fonts.semiBold,
-    fontSize: 12,
-    color: Colors.white,
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
+  legendDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  legendText: {
+    fontFamily: Fonts.medium,
+    fontSize: 10,
+    color: Colors.textSecondary,
+  },
+  legendDivider: {
+    width: 1,
+    height: 12,
+    backgroundColor: Colors.border,
+  },
+  // Modal
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    backgroundColor: 'rgba(0,0,0,0.45)',
     justifyContent: 'flex-end',
   },
   bottomSheet: {
     backgroundColor: Colors.white,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderCurve: 'continuous',
     padding: 20,
-    minHeight: 200,
+    paddingTop: 14,
+    minHeight: 220,
+    boxShadow: '0 -4px 20px rgba(0,0,0,0.12)',
+    ...Platform.select({ android: { elevation: 8 } as object, default: {} }),
   },
   sheetHandle: {
     width: 36,
@@ -706,6 +812,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border,
     borderRadius: 2,
     alignSelf: 'center',
-    marginBottom: 12,
+    marginBottom: 14,
   },
 });
