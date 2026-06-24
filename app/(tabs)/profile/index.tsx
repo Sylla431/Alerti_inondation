@@ -240,7 +240,7 @@ function TestAlertSection({ commune }: { commune: string }) {
         onRequestClose={handleCloseModal}
       >
         <Pressable style={testStyles.modalOverlay} onPress={handleCloseModal}>
-          <Pressable style={testStyles.modalContent} onPress={() => {}}>
+          <Pressable style={testStyles.modalContent} onPress={(e) => e.stopPropagation()}>
             {niveauConfig && alertResult && (
               <View style={[testStyles.modalCard, { backgroundColor: niveauConfig.color }]}>
                 {/* Header with icon and level */}
