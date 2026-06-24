@@ -397,9 +397,9 @@ export default function MapScreen() {
       {/* Bottom sheet modal for pin details */}
       <Modal visible={!!selectedPin} transparent animationType="slide">
         <Pressable style={styles.modalOverlay} onPress={() => setSelectedPin(null)}>
-          <Pressable
+          <View
             style={[styles.bottomSheet, { paddingBottom: insets.bottom + 16 }]}
-            onPress={() => {}}
+            onStartShouldSetResponder={() => true}
           >
             <View style={styles.sheetHandle} />
             {selectedPin && (
@@ -409,7 +409,7 @@ export default function MapScreen() {
                 onAskAminata={handleAskAminata}
               />
             )}
-          </Pressable>
+          </View>
         </Pressable>
       </Modal>
     </View>

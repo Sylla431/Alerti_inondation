@@ -586,6 +586,8 @@ function ProfileView({
         created_at: profile?.id ? '' : new Date().toISOString(),
       };
       useAppStore.getState().setProfile(updatedProfile as any);
+      // Persist selected quartier in local preferences for map/other screens
+      useAppStore.getState().setPreferences({ selectedQuartier: quartier || undefined });
       Alert.alert('Profil mis a jour', 'Vos informations ont ete sauvegardees.');
     } catch {
       Alert.alert('Erreur', 'Impossible de sauvegarder le profil.');
