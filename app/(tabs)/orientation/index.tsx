@@ -10,6 +10,7 @@ import {
   Platform,
   ScrollView,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,110 +21,20 @@ import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import type { ChatMessage, ChatSource } from '@/store/types';
 
+const TIMEOUT_MS = 15000;
+
 const FALLBACK_ERROR_MESSAGE =
-  "Je n’ai pas pu accéder à la base de savoirs pour le moment. Réessayez dans un instant, ou consultez directement l’onglet Savoir pour les fiches documentées.";
+  "Désolée, je n'ai pas pu traiter votre demande. Le service rencontre un problème temporaire. Veuillez réessayer dans quelques instants.";
+
+const TIMEOUT_ERROR_MESSAGE =
+  "Aminata met trop de temps à répondre (délai de 15 secondes dépassé). Vérifiez votre connexion internet et réessayez.";
 
 const SUGGESTIONS = [
-  "Quels signes avant l’eau au Niger ?",
-  "Où monter quand ça pleut fort dans mon quartier ?",
+  "Quels sont les signes avant-coureurs d'une inondation ?",
+  "Où se réfugier quand il pleut fort dans mon quartier ?",
   "Que faire après une inondation ?",
+  "Quelles zones sont les plus à risque ?",
 ];
-
-// Greeting detection patterns
-const GREETING_PATTERNS = [
-  /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam|yo|bsr|bjr|wesh)[\s!.,?]*$/i,
-  /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam)\s+(aminata|tout le monde)[\s!.,?]*$/i,
-];
-
-const CONVERSATIONAL_PATTERNS = [
-  /^(merci|ok|d'accord|d accord|bien|super|parfait|genial|top|cool|nice)[\s!.,?]*$/i,
-  /^(ça va|ca va|comment vas-tu|comment tu vas|tu vas bien)[\s!.,?]*$/i,
-  /^(oui|non|ouais|nan|mouais|bof)[\s!.,?]*$/i,
-  /^(au revoir|a bientot|à bientôt|bye|ciao|bonne journée|bonne soirée|bonne nuit)[\s!.,?]*$/i,
-];
-
-const GREETING_RESPONSES = [
-  "Bonjour ! Je suis Aminata, votre guide communautaire sur les inondations en Afrique de l’Ouest. Comment puis-je vous aider aujourd’hui ? Vous pouvez me poser des questions sur les signes avant-coureurs, les zones à risque, ou les conseils de sécurité.",
-  "Salut ! Ravie de vous retrouver. Je suis là pour vous orienter sur tout ce qui touche aux inondations dans votre quartier. Quelle est votre question ?",
-  "Bonjour et bienvenue ! Aminata à votre service. N’hésitez pas à me poser vos questions sur les risques d’inondation, la prévention ou les gestes à adopter.",
-];
-
-const THANKS_RESPONSES = [
-  "Je vous en prie ! N’hésitez pas si vous avez d’autres questions sur les inondations, la prévention ou les zones à risque dans votre quartier.",
-  "Avec plaisir ! Je reste disponible si vous souhaitez en savoir plus sur les signes précurseurs ou les conseils de sécurité.",
-];
-
-const CONVERSATIONAL_RESPONSES = [
-  "Je suis là pour vous aider ! Posez-moi une question sur les inondations — signes avant-coureurs, zones à risque, ou conseils de sécurité — et je chercherai dans le savoir communautaire documenté.",
-  "N’hésitez pas à me poser une question précise sur les inondations dans votre quartier. Je peux vous informer sur la prévention, les gestes à adopter, ou les retours d’expérience de la communauté.",
-];
-
-const FAREWELL_RESPONSES = [
-  "Au revoir ! Prenez soin de vous et n’hésitez pas à revenir si vous avez des questions sur les inondations. Restez vigilant !",
-  "À bientôt ! Je serai là si vous avez besoin d’informations sur les risques d’inondation. Bonne continuation !",
-];
-
-type LocalIntentType = 'greeting' | 'thanks' | 'farewell' | 'conversational' | 'question';
-
-interface LocalIntentResult {
-  type: LocalIntentType;
-  response?: string;
-}
-
-function detectLocalIntent(message: string): LocalIntentResult {
-  const trimmed = message.trim();
-
-  for (const pattern of GREETING_PATTERNS) {
-    if (pattern.test(trimmed)) {
-      const response = GREETING_RESPONSES[Math.floor(Math.random() * GREETING_RESPONSES.length)];
-      return { type: 'greeting', response };
-    }
-  }
-
-  if (/^(au revoir|a bientot|bye|ciao|bonne journ.e|bonne soir.e|bonne nuit)[\s!.,?]*$/i.test(trimmed)) {
-    const response = FAREWELL_RESPONSES[Math.floor(Math.random() * FAREWELL_RESPONSES.length)];
-    return { type: 'farewell', response };
-  }
-
-  if (/^(merci|merci beaucoup|merci bien|je te remercie|je vous remercie)[\s!.,?]*$/i.test(trimmed)) {
-    const response = THANKS_RESPONSES[Math.floor(Math.random() * THANKS_RESPONSES.length)];
-    return { type: 'thanks', response };
-  }
-
-  for (const pattern of CONVERSATIONAL_PATTERNS) {
-    if (pattern.test(trimmed)) {
-      const response = CONVERSATIONAL_RESPONSES[Math.floor(Math.random() * CONVERSATIONAL_RESPONSES.length)];
-      return { type: 'conversational', response };
-    }
-  }
-
-  return { type: 'question' };
-}
-
-function ModelBadge({ model }: { model: string }) {
-  return (
-    <View style={styles.modelBadge}>
-      <Ionicons name="hardware-chip-outline" size={8} color={Colors.textTertiary} />
-      <Text style={styles.modelBadgeText}>{model}</Text>
-    </View>
-  );
-}
-
-function GeneratedByBadge({ generatedBy }: { generatedBy: 'ai' | 'local' }) {
-  const isAi = generatedBy === 'ai';
-  return (
-    <View style={[styles.generatedByBadge, isAi ? styles.badgeAI : styles.badgeLocal]}>
-      <Ionicons
-        name={isAi ? 'sparkles' : 'library-outline'}
-        size={10}
-        color={isAi ? '#7C3AED' : Colors.textSecondary}
-      />
-      <Text style={[styles.generatedByText, isAi ? styles.badgeTextAI : styles.badgeTextLocal]}>
-        {isAi ? 'IA' : 'Local'}
-      </Text>
-    </View>
-  );
-}
 
 export default function OrientationScreen() {
   const insets = useSafeAreaInsets();
@@ -132,15 +43,15 @@ export default function OrientationScreen() {
   const clearMessages = useAppStore((s) => s.clearMessages);
   const profile = useAppStore((s) => s.profile);
   const [input, setInput] = useState('');
-  const [searching, setSearching] = useState(false);
+  const [loading, setLoading] = useState(false);
   const flatListRef = useRef<FlatList>(null);
 
-  const showSuggestions = useMemo(() => messages.length === 0, [messages.length]);
+  const showWelcome = useMemo(() => messages.length === 0, [messages.length]);
 
   const handleSend = useCallback(
     async (overrideText?: string) => {
       const query = (overrideText ?? input).trim();
-      if (!query || searching) return;
+      if (!query || loading) return;
 
       const userMessage: ChatMessage = {
         id: `user-${Date.now()}`,
@@ -149,10 +60,7 @@ export default function OrientationScreen() {
         timestamp: new Date().toISOString(),
       };
 
-      // Detect local intent — respond instantly for greetings/conversational messages
-      const intent = detectLocalIntent(query);
-
-      // Bug fix #2: Build history BEFORE addMessage to avoid Zustand stale-read
+      // Build history BEFORE addMessage to avoid stale Zustand read
       const historyForApi = messages.slice(-4).map((m) => ({
         role: m.role,
         content: m.content,
@@ -160,92 +68,72 @@ export default function OrientationScreen() {
 
       addMessage(userMessage);
       setInput('');
+      setLoading(true);
 
-      if (intent.type !== 'question' && intent.response) {
-        const localResponse: ChatMessage = {
+      try {
+        const { data, error } = await withTimeout(
+          supabase.functions.invoke('agent-orientation', {
+            body: {
+              message: query,
+              history: historyForApi,
+              commune: profile?.commune ?? null,
+            },
+          }),
+          TIMEOUT_MS,
+          TIMEOUT_ERROR_MESSAGE
+        );
+
+        if (error) {
+          addMessage({
+            id: `assistant-${Date.now()}`,
+            role: 'assistant',
+            content: FALLBACK_ERROR_MESSAGE,
+            timestamp: new Date().toISOString(),
+            generatedBy: 'local',
+          });
+          return;
+        }
+
+        if (data?.error) {
+          addMessage({
+            id: `assistant-${Date.now()}`,
+            role: 'assistant',
+            content: `Service Aminata : ${data.error}`,
+            timestamp: new Date().toISOString(),
+            generatedBy: 'local',
+          });
+          return;
+        }
+
+        const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
+        const isAi = data.generatedBy === 'ai';
+
+        addMessage({
           id: `assistant-${Date.now()}`,
           role: 'assistant',
-          content: intent.response,
+          content: data.reply ?? FALLBACK_ERROR_MESSAGE,
+          sources: sources.length > 0 ? sources : undefined,
+          model: data.model ?? undefined,
+          generatedBy: isAi ? 'ai' : 'local',
+          timestamp: new Date().toISOString(),
+        });
+      } catch (e) {
+        const errorMsg =
+          e instanceof Error && e.message.includes('15 secondes')
+            ? e.message
+            : FALLBACK_ERROR_MESSAGE;
+        addMessage({
+          id: `assistant-${Date.now()}`,
+          role: 'assistant',
+          content: errorMsg,
           timestamp: new Date().toISOString(),
           generatedBy: 'local',
-        };
-        addMessage(localResponse);
-        return;
+        });
+      } finally {
+        setLoading(false);
       }
-
-      // Real question — call Edge Function with DB search + Gemini
-      setSearching(true);
-
-try {
-  const { data, error } = await withTimeout(
-    supabase.functions.invoke('agent-orientation', {
-      body: {
-        question: query,
-        quartier: profile?.quartier ?? null,
-        commune: profile?.commune ?? null,
-        history: historyForApi,
-      },
-    }),
-    30000,
-    'Aminata met trop de temps à répondre. Veuillez réessayer dans un instant.'
-  );
-
-  if (error) {
-    console.error('agent-orientation error:', error, data);
-    addMessage({
-      id: `assistant-${Date.now()}`,
-      role: 'assistant',
-      content: FALLBACK_ERROR_MESSAGE,
-      timestamp: new Date().toISOString(),
-      generatedBy: 'local',
-    });
-    return;
-  }
-
-  if (data?.error) {
-    console.error('agent-orientation body error:', data.error);
-    addMessage({
-      id: `assistant-${Date.now()}`,
-      role: 'assistant',
-      content: `Service Aminata : ${data.error}`,
-      timestamp: new Date().toISOString(),
-      generatedBy: 'local',
-    });
-    return;
-  }
-
-  const sources: ChatSource[] = Array.isArray(data.sources) ? data.sources : [];
-  const isAi =
-    data.generatedBy === 'ai' ||
-    (typeof data.model === 'string' && data.model !== 'retrieval-only');
-
-  addMessage({
-    id: `assistant-${Date.now()}`,
-    role: 'assistant',
-    content: data.reply ?? FALLBACK_ERROR_MESSAGE,
-    sources: sources.length > 0 ? sources : undefined,
-    disclaimer: data.disclaimer ?? undefined,
-    model: data.model ?? undefined,
-    generatedBy: isAi ? 'ai' : 'local',
-    timestamp: new Date().toISOString(),
-  });
-} catch (e) {
-  console.error('agent-orientation catch:', e);
-  const timeoutMsg = e instanceof Error && e.message.includes('trop de temps')
-    ? e.message
-    : FALLBACK_ERROR_MESSAGE;
-  addMessage({
-    id: `assistant-${Date.now()}`,
-    role: 'assistant',
-    content: timeoutMsg,
-    timestamp: new Date().toISOString(),
-    generatedBy: 'local',
-  });
-} finally {
-  setSearching(false);
-}
     },
-    [input, searching, addMessage, profile, messages]
+    [input, loading, addMessage, profile, messages]
   );
 
   const handleSuggestionPress = useCallback(
@@ -262,7 +150,7 @@ try {
       pratique: '#15803D',
       savoir: '#6B21A8',
     };
-    const textColor = categoryColors[source.categorie ?? ''] ?? Colors.primary;
+    const chipColor = categoryColors[source.categorie ?? ''] ?? Colors.primary;
 
     return (
       <TouchableOpacity
@@ -275,19 +163,16 @@ try {
             source.categorie ? `Catégorie : ${source.categorie}` : null,
             source.source_type ? `Type : ${source.source_type}` : null,
             source.quartier ? `Quartier : ${source.quartier}` : null,
-          ].filter(Boolean).join('\n');
+          ]
+            .filter(Boolean)
+            .join('\n');
           Alert.alert(source.titre, details || 'Savoir communautaire documenté');
         }}
       >
-        <View style={[styles.sourceChipDot, { backgroundColor: textColor }]} />
-        <View style={styles.sourceChipContent}>
-          <Text style={styles.sourceChipTitle} numberOfLines={1}>
-            {source.titre}
-          </Text>
-          <Text style={styles.sourceChipMeta} numberOfLines={1}>
-            {[source.porteur, source.source_type].filter(Boolean).join(' · ')}
-          </Text>
-        </View>
+        <View style={[styles.sourceChipDot, { backgroundColor: chipColor }]} />
+        <Text style={styles.sourceChipTitle} numberOfLines={1}>
+          {source.titre}
+        </Text>
       </TouchableOpacity>
     );
   }, []);
@@ -316,41 +201,62 @@ try {
               >
                 {item.content}
               </Text>
+
+              {/* Badge row for assistant messages */}
               {!isUser && (
                 <View style={styles.badgeRow}>
                   {item.generatedBy && (
-                    <GeneratedByBadge generatedBy={item.generatedBy} />
+                    <View
+                      style={[
+                        styles.generatedByBadge,
+                        item.generatedBy === 'ai' ? styles.badgeAI : styles.badgeLocal,
+                      ]}
+                    >
+                      <Ionicons
+                        name={item.generatedBy === 'ai' ? 'sparkles' : 'library-outline'}
+                        size={10}
+                        color={item.generatedBy === 'ai' ? '#7C3AED' : Colors.textSecondary}
+                      />
+                      <Text
+                        style={[
+                          styles.generatedByText,
+                          item.generatedBy === 'ai' ? styles.badgeTextAI : styles.badgeTextLocal,
+                        ]}
+                      >
+                        {item.generatedBy === 'ai' ? 'Gemini' : 'Local'}
+                      </Text>
+                    </View>
                   )}
-                  {item.model && <ModelBadge model={item.model} />}
                 </View>
               )}
             </View>
 
-            {/* Bug fix #5: retrieval-only mode banner */}
+            {/* Retrieval-only mode banner */}
             {!isUser && item.model === 'retrieval-only' && (
               <View style={styles.retrievalBanner}>
                 <Ionicons name="information-circle-outline" size={13} color="#92400E" />
                 <Text style={styles.retrievalBannerText}>
-                  Mode recherche seule — déployez agent-orientation avec GEMINI_API_KEY pour des réponses formulées par IA.
+                  Mode recherche seule — IA non disponible
                 </Text>
               </View>
             )}
 
-            {/* Source chips - horizontal scroll */}
+            {/* Sources section */}
             {!isUser && item.sources && item.sources.length > 0 && (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                style={{ flexGrow: 0 }}
-                contentContainerStyle={styles.sourcesScrollContent}
-              >
-                {item.sources.map((src) => renderSourceChip(src))}
-              </ScrollView>
-            )}
-
-            {/* Disclaimer text */}
-            {!isUser && item.disclaimer && (
-              <Text style={styles.disclaimerInline}>{item.disclaimer}</Text>
+              <View style={styles.sourcesContainer}>
+                <View style={styles.sourcesHeader}>
+                  <Ionicons name="book-outline" size={12} color={Colors.textSecondary} />
+                  <Text style={styles.sourcesLabel}>Sources</Text>
+                </View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={{ flexGrow: 0 }}
+                  contentContainerStyle={styles.sourcesScrollContent}
+                >
+                  {item.sources.map((src) => renderSourceChip(src))}
+                </ScrollView>
+              </View>
             )}
           </View>
         </View>
@@ -360,23 +266,19 @@ try {
   );
 
   const renderTypingIndicator = useCallback(() => {
-    if (!searching) return null;
+    if (!loading) return null;
     return (
       <View style={styles.typingContainer}>
         <View style={styles.avatarAminata}>
           <Text style={styles.avatarText}>A</Text>
         </View>
         <View style={styles.typingBubble}>
-          <View style={styles.typingDots}>
-            <View style={[styles.typingDot, styles.typingDot1]} />
-            <View style={[styles.typingDot, styles.typingDot2]} />
-            <View style={[styles.typingDot, styles.typingDot3]} />
-          </View>
-          <Text style={styles.typingText}>Aminata recherche...</Text>
+          <ActivityIndicator size="small" color={Colors.primary} />
+          <Text style={styles.typingText}>Aminata réfléchit...</Text>
         </View>
       </View>
     );
-  }, [searching]);
+  }, [loading]);
 
   return (
     <KeyboardAvoidingView
@@ -385,16 +287,16 @@ try {
       keyboardVerticalOffset={0}
     >
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <View style={styles.headerTop}>
           <View style={styles.headerAvatarRow}>
             <View style={styles.headerAvatar}>
-              <Ionicons name="person" size={18} color={Colors.white} />
+              <Text style={styles.headerAvatarLetter}>A</Text>
             </View>
             <View style={styles.headerTextBlock}>
-              <Text style={styles.headerTitle}>Aminata — Agent Orientation</Text>
+              <Text style={styles.headerTitle}>Aminata</Text>
               <Text style={styles.headerSubtitle}>
-                Spécialiste inondations · Afrique de l{"'"}Ouest & Sahel
+                Experte inondations · Afrique de l{"'"}Ouest & Sahel
               </Text>
             </View>
           </View>
@@ -403,12 +305,6 @@ try {
               <Ionicons name="trash-outline" size={18} color={Colors.white} />
             </TouchableOpacity>
           )}
-        </View>
-        <View style={styles.headerBanner}>
-          <Ionicons name="sparkles-outline" size={14} color={Colors.white} />
-          <Text style={styles.headerBannerText}>
-            Aminata — savoir communautaire documenté · formulation Gemini · sources citées
-          </Text>
         </View>
       </View>
 
@@ -423,15 +319,17 @@ try {
         onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
         ListFooterComponent={renderTypingIndicator}
         ListEmptyComponent={
-          <View style={styles.welcomeContainer}>
-            <View style={styles.welcomeAvatarLarge}>
-              <Text style={styles.welcomeAvatarLetter}>A</Text>
-            </View>
-            <Text style={styles.welcomeTitle}>Bonjour, je suis Aminata</Text>
-            <Text style={styles.welcomeText}>
-              Je vous aide à trouver des informations sur les inondations dans votre quartier, basées sur le savoir communautaire documenté et formulées par Gemini.
-            </Text>
-            {showSuggestions && (
+          showWelcome ? (
+            <View style={styles.welcomeContainer}>
+              <View style={styles.welcomeAvatarLarge}>
+                <Text style={styles.welcomeAvatarLetter}>A</Text>
+              </View>
+              <Text style={styles.welcomeTitle}>Bonjour, je suis Aminata</Text>
+              <Text style={styles.welcomeText}>
+                Votre guide bienveillante sur les inondations en Afrique de l{"'"}Ouest.
+                Je combine savoirs communautaires locaux et intelligence artificielle pour
+                vous orienter.
+              </Text>
               <View style={styles.suggestionsContainer}>
                 <Text style={styles.suggestionsLabel}>Essayez une question :</Text>
                 {SUGGESTIONS.map((suggestion) => (
@@ -446,8 +344,8 @@ try {
                   </TouchableOpacity>
                 ))}
               </View>
-            )}
-          </View>
+            </View>
+          ) : null
         }
       />
 
@@ -471,14 +369,19 @@ try {
           maxLength={500}
           onSubmitEditing={() => handleSend()}
           returnKeyType="send"
+          editable={!loading}
         />
         <TouchableOpacity
-          style={[styles.sendButton, (!input.trim() || searching) && styles.sendButtonDisabled]}
+          style={[styles.sendButton, (!input.trim() || loading) && styles.sendButtonDisabled]}
           onPress={() => handleSend()}
-          disabled={!input.trim() || searching}
+          disabled={!input.trim() || loading}
           activeOpacity={0.7}
         >
-          <Ionicons name="send" size={18} color={Colors.white} />
+          {loading ? (
+            <ActivityIndicator size="small" color={Colors.white} />
+          ) : (
+            <Ionicons name="send" size={18} color={Colors.white} />
+          )}
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -494,62 +397,56 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: Colors.primary,
     paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 0,
+    paddingBottom: 14,
   },
   headerTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    paddingBottom: 10,
+    alignItems: 'center',
   },
   headerAvatarRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     flex: 1,
   },
   headerAvatar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.2)',
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.4)',
+  },
+  headerAvatarLetter: {
+    fontFamily: Fonts.bold,
+    fontSize: 18,
+    color: Colors.white,
   },
   headerTextBlock: {
     flex: 1,
   },
   headerTitle: {
     fontFamily: Fonts.bold,
-    fontSize: 16,
+    fontSize: 18,
     color: Colors.white,
   },
   headerSubtitle: {
     fontFamily: Fonts.regular,
-    fontSize: 11,
+    fontSize: 12,
     color: 'rgba(255,255,255,0.8)',
     marginTop: 2,
   },
   clearBtn: {
-    padding: 8,
-    marginLeft: 8,
-  },
-  headerBanner: {
-    flexDirection: 'row',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(0,0,0,0.15)',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 8,
-    marginBottom: 10,
-  },
-  headerBannerText: {
-    fontFamily: Fonts.medium,
-    fontSize: 11,
-    color: Colors.white,
-    flex: 1,
+    marginLeft: 8,
   },
   // Messages
   messageList: {
@@ -570,7 +467,7 @@ const styles = StyleSheet.create({
   },
   messageContentWrapper: {
     flex: 1,
-    gap: 8,
+    gap: 6,
   },
   avatarAminata: {
     width: 32,
@@ -609,7 +506,7 @@ const styles = StyleSheet.create({
   messageTextUser: {
     color: Colors.white,
   },
-  // Badges row
+  // Badges
   badgeRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -643,23 +540,43 @@ const styles = StyleSheet.create({
   badgeTextLocal: {
     color: Colors.textSecondary,
   },
-  // Model badge
-  modelBadge: {
+  // Retrieval-only banner
+  retrievalBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+    gap: 6,
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
     borderRadius: 8,
-    backgroundColor: '#F0F3F9',
+    borderCurve: 'continuous',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
-  modelBadgeText: {
+  retrievalBannerText: {
     fontFamily: Fonts.regular,
-    fontSize: 8,
-    color: Colors.textTertiary,
-    letterSpacing: 0.2,
+    fontSize: 11,
+    color: '#92400E',
+    lineHeight: 15,
+    flex: 1,
   },
-  // Source chips (horizontal scroll)
+  // Sources section
+  sourcesContainer: {
+    gap: 6,
+  },
+  sourcesHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingLeft: 2,
+  },
+  sourcesLabel: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 11,
+    color: Colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.3,
+  },
   sourcesScrollContent: {
     gap: 8,
     paddingRight: 4,
@@ -669,15 +586,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     backgroundColor: Colors.white,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: 10,
     borderWidth: 1,
     borderColor: Colors.border,
     borderCurve: 'continuous',
-    minWidth: 160,
-    maxWidth: 240,
-    boxShadow: '0 1px 4px rgba(15, 25, 51, 0.04)',
+    maxWidth: 200,
+    boxShadow: '0 1px 3px rgba(15, 25, 51, 0.04)',
     ...Platform.select({ android: { elevation: 1 } as object, default: {} }),
   },
   sourceChipDot: {
@@ -685,48 +601,11 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 3,
   },
-  sourceChipContent: {
-    flex: 1,
-    gap: 2,
-  },
   sourceChipTitle: {
-    fontFamily: Fonts.semiBold,
-    fontSize: 12,
+    fontFamily: Fonts.medium,
+    fontSize: 11,
     color: Colors.text,
-    lineHeight: 16,
-  },
-  sourceChipMeta: {
-    fontFamily: Fonts.regular,
-    fontSize: 10,
-    color: Colors.textSecondary,
-  },
-  // Retrieval-only banner (orange, discreet)
-  retrievalBanner: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 6,
-    backgroundColor: '#FEF3C7',
-    borderWidth: 1,
-    borderColor: '#FDE68A',
-    borderRadius: 8,
-    borderCurve: 'continuous',
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-  },
-  retrievalBannerText: {
-    fontFamily: Fonts.regular,
-    fontSize: 11,
-    color: '#92400E',
-    lineHeight: 15,
     flex: 1,
-  },
-  // Disclaimer inline (under sources)
-  disclaimerInline: {
-    fontFamily: Fonts.regular,
-    fontSize: 11,
-    color: Colors.textTertiary,
-    lineHeight: 15,
-    paddingLeft: 2,
   },
   // Typing indicator
   typingContainer: {
@@ -738,7 +617,7 @@ const styles = StyleSheet.create({
   typingBubble: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     backgroundColor: Colors.white,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -747,30 +626,9 @@ const styles = StyleSheet.create({
     boxShadow: '0 2px 8px rgba(15, 25, 51, 0.06)',
     ...Platform.select({ android: { elevation: 1 } as object, default: {} }),
   },
-  typingDots: {
-    flexDirection: 'row',
-    gap: 3,
-    alignItems: 'center',
-  },
-  typingDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: Colors.primary,
-    opacity: 0.4,
-  },
-  typingDot1: {
-    opacity: 0.8,
-  },
-  typingDot2: {
-    opacity: 0.5,
-  },
-  typingDot3: {
-    opacity: 0.3,
-  },
   typingText: {
     fontFamily: Fonts.medium,
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textSecondary,
   },
   // Welcome
@@ -782,22 +640,22 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   welcomeAvatarLarge: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    boxShadow: '0 4px 16px rgba(31, 121, 235, 0.3)',
+    boxShadow: '0 6px 20px rgba(31, 121, 235, 0.3)',
   },
   welcomeAvatarLetter: {
     fontFamily: Fonts.bold,
-    fontSize: 28,
+    fontSize: 32,
     color: Colors.white,
   },
   welcomeTitle: {
     fontFamily: Fonts.semiBold,
-    fontSize: 18,
+    fontSize: 20,
     color: Colors.text,
     textAlign: 'center',
     marginTop: 4,
@@ -807,8 +665,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textSecondary,
     textAlign: 'center',
-    lineHeight: 20,
-    maxWidth: 300,
+    lineHeight: 21,
+    maxWidth: 320,
   },
   suggestionsContainer: {
     marginTop: 20,

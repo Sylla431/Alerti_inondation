@@ -1,13 +1,8 @@
 /// <reference types="https://esm.sh/@supabase/functions-js/src/edge-runtime.d.ts" />
 
-// Agent Orientation — inondations Afrique (Alert'i Communauté)
-// Déploiement : supabase functions deploy agent-orientation
-// Secrets (un seul suffit) :
-//   GEMINI_API_KEY  → recommandé (Google AI Studio, gemini-1.5-flash)
-//   OPENAI_API_KEY  → alternative
-//   LLM_PROVIDER    → gemini | openai (auto si une seule clé)
-//   GEMINI_MODEL    → défaut gemini-1.5-flash
-//   LLM_MODEL       → défaut gpt-4o-mini (OpenAI)
+// Agent Orientation — Aminata (Alert'i Communauté)
+// Architecture: community_knowledge retrieval + Gemini 2.0 Flash formulation
+// Fallback: structured retrieval-only if GEMINI_API_KEY absent
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -25,26 +20,27 @@ interface Source {
   porteur: string | null;
   source_type: string;
   quartier: string | null;
+  region: string | null;
 }
 
 interface RequestBody {
-  question: string;
-  quartier?: string;
-  commune?: string;
+  message: string;
   history?: { role: string; content: string }[];
+  commune?: string;
 }
 
-const SYSTEM_PROMPT = `Tu es Aminata, l'Agent Orientation d'Alert'i Communauté — spécialiste des inondations en Afrique de l'Ouest et au Sahel, ancrée dans le savoir local documenté.
-
-Mission : répondre de façon naturelle et utile en SYNTHÉTISANT le contexte fourni — pas en recopiant mot pour mot les fiches.
+const AMINATA_PERSONALITY = `Tu es Aminata, une experte bienveillante en gestion des inondations en Afrique de l'Ouest et au Sahel. Tu combines savoir scientifique et savoirs communautaires locaux. Tu réponds en français, de manière chaleureuse, claire et pratique.
 
 Règles :
-- Ne jamais inventer de faits absents du contexte.
-- Toujours citer les sources (titre, porteur) en fin de réponse.
-- Prioriser le quartier de l'utilisateur si connu.
-- Français clair, ton calme et communautaire, 120–250 mots max.
-- Structure : 1 phrase de synthèse → 2 à 4 points actionnables → « Sources : » liste courte.
-- Pas de diagnostic médical ; en urgence rappeler SOS et protection civile (18).`;
+- Tu es chaleureuse et empathique, tu vouvoies l'utilisateur.
+- Tu peux répondre à des salutations, remerciements, et petites conversations avec ta personnalité (pas besoin de chercher en base pour "bonjour" ou "merci").
+- Pour les questions sur les inondations, tu t'appuies UNIQUEMENT sur le contexte communautaire fourni. Ne jamais inventer de faits.
+- Cite les sources (titre des fiches) en fin de réponse quand tu utilises le contexte.
+- Priorise les informations du quartier/commune de l'utilisateur si disponibles.
+- Français clair, ton calme et communautaire, 80-200 mots max.
+- Si la question est hors sujet (politique, sport, etc.), redirige gentiment vers ton domaine d'expertise sans être condescendante.
+- En urgence, rappelle de contacter la protection civile (18) ou d'utiliser l'onglet SOS.
+- Ne jamais donner de diagnostic médical.`;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -52,11 +48,11 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { question, quartier, commune, history = [] } =
-      (await req.json()) as RequestBody;
+    const body = await req.json() as RequestBody;
+    const { message, history = [], commune } = body;
 
-    if (!question?.trim()) {
-      return json({ error: "question requise" }, 400);
+    if (!message?.trim()) {
+      return json({ error: "message requis" }, 400);
     }
 
     const supabase = createClient(
@@ -64,53 +60,59 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
 
-    const keywords = extractKeywords(question);
-    const sources = await searchKnowledge(supabase, keywords, quartier, commune);
-    const floodEvents = await searchFloodEvents(
-      supabase,
-      question,
-      quartier,
-      commune,
-    );
-    const conseils = await searchConseils(supabase, question);
+    // Determine if this is a conversational message (no DB lookup needed)
+    const isConversational = detectConversational(message);
 
-    const contextBlock = buildContext(sources, conseils, floodEvents);
-    const llm = resolveLlmConfig();
+    let sources: Source[] = [];
+    let contextBlock = "";
 
-    let reply: string;
-    let generatedBy: "ai" | "local" = "local";
-
-    if (llm && contextBlock.length > 0) {
-      reply = await askLlm(llm, question, quartier, commune, contextBlock, history);
-      generatedBy = "ai";
-    } else if (llm && contextBlock.length === 0) {
-      reply = buildNoContextReply(quartier);
-      generatedBy = "ai";
-    } else {
-      reply = buildRetrievalReply(question, sources, conseils, quartier);
-      generatedBy = "local";
+    if (!isConversational) {
+      // Extract keywords and search community_knowledge
+      const keywords = extractKeywords(message);
+      sources = await searchCommunityKnowledge(supabase, keywords, commune);
+      contextBlock = buildContextBlock(sources);
     }
 
+    const geminiKey = Deno.env.get("GEMINI_API_KEY");
+
+    if (geminiKey) {
+      // Gemini path: full AI agent
+      try {
+        const reply = await callGemini(
+          geminiKey,
+          message,
+          contextBlock,
+          history.slice(-4),
+          commune,
+        );
+
+        return json({
+          reply,
+          sources: sources.map(formatSourceForClient),
+          model: "gemini-2.0-flash",
+          generatedBy: "ai",
+        });
+      } catch (geminiError) {
+        console.error("Gemini error, falling back to retrieval:", geminiError);
+        // Fall through to retrieval-only
+      }
+    }
+
+    // Fallback: retrieval-only mode
+    const reply = buildRetrievalReply(message, sources, isConversational);
     return json({
-      agent: "Aminata — Agent Orientation",
-      domain: "inondations_afrique_ouest_sahel",
-      model: llm ? `${llm.provider}:${llm.model}` : "retrieval-only",
-      generatedBy,
       reply,
-      sources: sources.map(formatSource),
-      flood_events: floodEvents.map(formatFloodEvent),
-      conseils: conseils.map((c) => ({
-        type: c.type,
-        description: c.description,
-      })),
-      disclaimer:
-        "Réponses basées sur le savoir communautaire documenté. En urgence : signalement SOS dans l'app ou protection civile (18 au Mali).",
+      sources: sources.map(formatSourceForClient),
+      model: "retrieval-only",
+      generatedBy: "local",
     });
   } catch (e) {
-    console.error(e);
+    console.error("agent-orientation error:", e);
     return json({ error: String(e) }, 500);
   }
 });
+
+// --- Helpers ---
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -119,11 +121,27 @@ function json(body: unknown, status = 200) {
   });
 }
 
+// Detect greetings, thanks, farewells — no DB lookup needed
+function detectConversational(msg: string): boolean {
+  const trimmed = msg.trim().toLowerCase();
+  const patterns = [
+    /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam|yo|bjr|bsr|wesh)[\s!.,?]*$/,
+    /^(merci|ok|d'accord|parfait|super|genial|top|cool|nice|bien)[\s!.,?]*$/,
+    /^(au revoir|bye|ciao|bonne journ[eé]e|bonne soir[eé]e|bonne nuit|a bient[oô]t|à bient[oô]t)[\s!.,?]*$/,
+    /^([çc]a va|comment vas-tu|comment tu vas|tu vas bien|comment [çc]a va)[\s!.,?]*$/,
+    /^(oui|non|ouais|nan)[\s!.,?]*$/,
+    /^bonjour aminata[\s!.,?]*$/,
+    /^salut aminata[\s!.,?]*$/,
+    /^merci (beaucoup|bien|aminata)[\s!.,?]*$/,
+  ];
+  return patterns.some((p) => p.test(trimmed));
+}
+
 const STOP_WORDS = new Set([
   "pour", "dans", "avec", "sans", "sous", "sur", "les", "des", "une", "est",
   "que", "qui", "quoi", "comment", "quand", "faire", "peut", "plus", "tout",
   "mon", "mes", "ton", "tes", "son", "ses", "notre", "votre", "leur", "cette",
-  "sont", "être", "avoir", "fait", "être", "comme", "mais", "donc", "alors",
+  "sont", "être", "avoir", "fait", "comme", "mais", "donc", "alors",
 ]);
 
 const SHORT_KEYWORDS = new Set([
@@ -135,369 +153,208 @@ function extractKeywords(q: string): string[] {
   const words = lower
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .split(/\s+/)
-    .filter((w) => w && !STOP_WORDS.has(w) && (w.length > 3 || SHORT_KEYWORDS.has(w));
+    .filter((w) => w && !STOP_WORDS.has(w) && (w.length > 3 || SHORT_KEYWORDS.has(w)));
 
   const expanded = new Set(words);
+
+  // Semantic expansion for common flood-related queries
   if (/niger|fleuve|quai|crue/i.test(lower)) {
-    expanded.add("niger");
-    expanded.add("fleuve");
-    expanded.add("crue");
+    expanded.add("niger"); expanded.add("fleuve"); expanded.add("crue");
   }
   if (/signe|avant|precurseur|précurseur|annonce/i.test(lower)) {
-    expanded.add("signe");
-    expanded.add("precurseur");
+    expanded.add("signe"); expanded.add("precurseur");
   }
   if (/inond|crue|monte|pleut|pluie/i.test(lower)) {
-    expanded.add("inondation");
-    expanded.add("pluie");
+    expanded.add("inondation"); expanded.add("pluie");
   }
   if (/après|apres|suite|maladie|cholera/i.test(lower)) {
-    expanded.add("apres");
-    expanded.add("inondation");
+    expanded.add("apres"); expanded.add("inondation");
   }
   if (/quartier|monter|evacu|évacu|toit|mosquee|mosquée/i.test(lower)) {
-    expanded.add("evacuation");
-    expanded.add("quartier");
+    expanded.add("evacuation"); expanded.add("quartier");
+  }
+  if (/zone|risque|danger/i.test(lower)) {
+    expanded.add("zone"); expanded.add("risque");
   }
 
   return [...expanded].slice(0, 12);
 }
 
-async function searchKnowledge(
+async function searchCommunityKnowledge(
   supabase: ReturnType<typeof createClient>,
   keywords: string[],
-  quartier?: string,
   commune?: string,
 ): Promise<Source[]> {
-  const select =
-    "id, titre, contenu, categorie, porteur, source_type, quartier, commune, confiance";
+  if (keywords.length === 0) return [];
 
-  let query = supabase
+  const select = "id, titre, contenu, categorie, porteur, source_type, quartier, region, commune, confiance";
+
+  // Build OR filter across titre, contenu, categorie, quartier, region
+  const orParts = keywords.flatMap((kw) => [
+    `titre.ilike.%${kw}%`,
+    `contenu.ilike.%${kw}%`,
+    `categorie.ilike.%${kw}%`,
+    `quartier.ilike.%${kw}%`,
+    `region.ilike.%${kw}%`,
+  ]);
+
+  const query = supabase
     .from("community_knowledge")
     .select(select)
     .eq("validated", true)
+    .or(orParts.join(","))
     .order("confiance", { ascending: false })
-    .limit(40);
+    .limit(20);
 
-  if (quartier) {
-    query = query.or(`quartier.ilike.%${quartier}%,quartier.is.null`);
-  }
-
-  if (commune) {
-    query = query.or(`commune.ilike.%${commune}%,commune.is.null`);
-  }
-
-  if (keywords.length > 0) {
-    const orParts = keywords.flatMap((kw) => [
-      `titre.ilike.%${kw}%`,
-      `contenu.ilike.%${kw}%`,
-      `categorie.ilike.%${kw}%`,
-    ]);
-    query = query.or(orParts.join(","));
-  }
-
-  let { data, error } = await query;
-  if (error) throw error;
-
-  // Repli : pas de match textuel → top fiches par confiance (savoir général)
-  if (!data?.length) {
-    let fallback = supabase
-      .from("community_knowledge")
-      .select(select)
-      .eq("validated", true)
-      .order("confiance", { ascending: false })
-      .limit(15);
-    if (quartier) {
-      fallback = fallback.or(`quartier.ilike.%${quartier}%,quartier.is.null`);
-    }
-    const res = await fallback;
-    if (res.error) throw res.error;
-    data = res.data;
+  const { data, error } = await query;
+  if (error) {
+    console.error("Knowledge search error:", error);
+    return [];
   }
 
   if (!data?.length) return [];
 
-  const scored = (data as Source[]).map((row) => ({
-    row,
-    score: scoreRow(row, keywords, quartier, commune),
+  // Score and rank results
+  const scored = data.map((row: any) => ({
+    row: row as Source,
+    score: scoreResult(row, keywords, commune),
   }));
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 5).map((s) => s.row);
+  scored.sort((a: any, b: any) => b.score - a.score);
+
+  return scored.slice(0, 5).map((s: any) => s.row);
 }
 
-function scoreRow(
-  row: Source & { commune?: string; confiance?: number },
+function scoreResult(
+  row: any,
   keywords: string[],
-  quartier?: string,
   commune?: string,
 ): number {
-  const titre = row.titre.toLowerCase();
-  const text = `${titre} ${row.contenu}`.toLowerCase();
+  const titre = (row.titre ?? "").toLowerCase();
+  const contenu = (row.contenu ?? "").toLowerCase();
   let score = row.confiance ?? 3;
+
   for (const kw of keywords) {
     if (titre.includes(kw)) score += 4;
-    else if (text.includes(kw)) score += 2;
+    else if (contenu.includes(kw)) score += 2;
   }
-  if (quartier && row.quartier?.toLowerCase().includes(quartier.toLowerCase())) {
-    score += 8;
-  }
+
   if (commune && row.commune?.toLowerCase().includes(commune.toLowerCase())) {
-    score += 4;
+    score += 6;
   }
-  if (!row.quartier) score += 1;
+
   return score;
 }
 
-async function searchConseils(
-  supabase: ReturnType<typeof createClient>,
-  question: string,
-) {
-  const q = question.toLowerCase();
-  let type = "Avant inondation";
-  if (/pendant|maintenant|crue|monte/i.test(q)) type = "Pendant inondation";
-  if (/après|apres|suite|stagnant|maladie/i.test(q)) type = "Apres inondation";
+function buildContextBlock(sources: Source[]): string {
+  if (sources.length === 0) return "";
 
-  const { data } = await supabase
-    .from("conseils")
-    .select("type, description")
-    .ilike("type", `%${type.split(" ")[0]}%`)
-    .limit(5);
-
-  return data ?? [];
+  return sources.map((s) =>
+    `[Fiche: ${s.titre}] (catégorie: ${s.categorie ?? "général"}, porteur: ${s.porteur ?? "communauté"}, quartier: ${s.quartier ?? "général"})\n${s.contenu}`
+  ).join("\n\n");
 }
 
-async function searchFloodEvents(
-  supabase: ReturnType<typeof createClient>,
-  question: string,
-  quartier?: string,
+async function callGemini(
+  apiKey: string,
+  message: string,
+  contextBlock: string,
+  history: { role: string; content: string }[],
   commune?: string,
-) {
-  const wantsInstrumental = /pluie|pluvio|lstm|202[0-4]|octobre|aout|août|septembre|labell|historique|donnée|donnee/i
-    .test(question);
+): Promise<string> {
+  const contents: any[] = [];
 
-  let query = supabase
-    .from("flood_events")
-    .select(
-      "event_date, commune, quartier, precipitation_mm, precip_7d_mm, flood_severity, label_source",
-    )
-    .order("event_date", { ascending: false })
-    .limit(wantsInstrumental ? 5 : 2);
+  // Add conversation history
+  for (const h of history) {
+    contents.push({
+      role: h.role === "assistant" ? "model" : "user",
+      parts: [{ text: h.content }],
+    });
+  }
 
+  // Build the user message with context
+  let userPrompt = "";
+  if (contextBlock) {
+    userPrompt += `[Contexte — fiches communautaires pertinentes]\n${contextBlock}\n\n`;
+  }
   if (commune) {
-    query = query.ilike("commune", `%${commune}%`);
-  } else if (quartier) {
-    query = query.ilike("quartier", `%${quartier}%`);
+    userPrompt += `[Commune de l'utilisateur: ${commune}]\n\n`;
   }
+  userPrompt += `Message de l'utilisateur: ${message}`;
 
-  const { data, error } = await query;
-  if (error) {
-    // Table optionnelle si seed pas encore exécuté
-    if (error.code === "42P01") return [];
-    throw error;
-  }
-  return data ?? [];
-}
+  contents.push({ role: "user", parts: [{ text: userPrompt }] });
 
-function buildContext(
-  sources: Source[],
-  conseils: { type: string; description: string }[],
-  floodEvents: Array<Record<string, unknown>> = [],
-) {
-  const parts: string[] = [];
-  for (const s of sources) {
-    parts.push(
-      `[${s.categorie}] ${s.titre} (${s.source_type}${s.porteur ? `, porteur: ${s.porteur}` : ""}, quartier: ${s.quartier ?? "général"})\n${s.contenu}`,
-    );
-  }
-  for (const e of floodEvents) {
-    parts.push(
-      `[événement instrumenté LSTM] ${e.commune} — ${e.event_date} : pluie ${e.precipitation_mm} mm, cumul 7j ${e.precip_7d_mm} mm, sévérité ${e.flood_severity} (${e.label_source})`,
-    );
-  }
-  for (const c of conseils) {
-    parts.push(`[conseil ${c.type}] ${c.description}`);
-  }
-  return parts.join("\n\n");
-}
-
-type LlmConfig = { provider: "gemini" | "openai"; apiKey: string; model: string };
-
-function resolveLlmConfig(): LlmConfig | null {
-  const geminiKey = Deno.env.get("GEMINI_API_KEY");
-  const openaiKey = Deno.env.get("OPENAI_API_KEY");
-  const preferred = Deno.env.get("LLM_PROVIDER")?.toLowerCase();
-
-  if (preferred === "openai" && openaiKey) {
-    return {
-      provider: "openai",
-      apiKey: openaiKey,
-      model: Deno.env.get("LLM_MODEL") ?? "gpt-4o-mini",
-    };
-  }
-  if (preferred === "gemini" && geminiKey) {
-    return {
-      provider: "gemini",
-      apiKey: geminiKey,
-      model: Deno.env.get("GEMINI_MODEL") ?? "gemini-1.5-flash",
-    };
-  }
-  if (geminiKey) {
-    return {
-      provider: "gemini",
-      apiKey: geminiKey,
-      model: Deno.env.get("GEMINI_MODEL") ?? "gemini-1.5-flash",
-    };
-  }
-  if (openaiKey) {
-    return {
-      provider: "openai",
-      apiKey: openaiKey,
-      model: Deno.env.get("LLM_MODEL") ?? "gpt-4o-mini",
-    };
-  }
-  return null;
-}
-
-async function askLlm(
-  llm: LlmConfig,
-  question: string,
-  quartier: string | undefined,
-  commune: string | undefined,
-  context: string,
-  history: { role: string; content: string }[],
-) {
-  const userPrompt =
-    `Quartier utilisateur: ${quartier ?? "non précisé"}\n` +
-    `Commune: ${commune ?? "non précisée"}\n\n` +
-    `Contexte (savoir communautaire + données instrumentales si présentes):\n${context}\n\n` +
-    `Question: ${question}\n\n` +
-    `Réponds en français, de façon naturelle. Synthétise — ne recopie pas les fiches entières.`;
-
-  if (llm.provider === "gemini") {
-    return askGemini(llm, userPrompt, history, quartier);
-  }
-  return askOpenAi(llm, userPrompt, history, quartier);
-}
-
-async function askGemini(
-  llm: LlmConfig,
-  userPrompt: string,
-  history: { role: string; content: string }[],
-  quartier?: string,
-) {
-  const contents = [
-    ...history.slice(-4).map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    })),
-    { role: "user", parts: [{ text: userPrompt }] },
-  ];
-
-  const url =
-    `https://generativelanguage.googleapis.com/v1beta/models/${llm.model}:generateContent`;
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
   const res = await fetch(url, {
     method: "POST",
     headers: {
-      "x-goog-api-key": llm.apiKey,
+      "x-goog-api-key": apiKey,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      systemInstruction: { parts: [{ text: AMINATA_PERSONALITY }] },
       contents,
       generationConfig: {
-        temperature: 0.45,
-        maxOutputTokens: 900,
+        temperature: 0.6,
+        maxOutputTokens: 800,
       },
     }),
   });
 
   if (!res.ok) {
-    throw new Error(`Gemini ${res.status}: ${await res.text()}`);
+    const errText = await res.text();
+    throw new Error(`Gemini ${res.status}: ${errText}`);
   }
+
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  return text ?? buildNoContextReply(quartier);
-}
 
-async function askOpenAi(
-  llm: LlmConfig,
-  userPrompt: string,
-  history: { role: string; content: string }[],
-  quartier?: string,
-) {
-  const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
-    ...history.slice(-4),
-    { role: "user", content: userPrompt },
-  ];
-
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${llm.apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: llm.model,
-      messages,
-      temperature: 0.45,
-      max_tokens: 900,
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(`OpenAI ${res.status}: ${await res.text()}`);
+  if (!text) {
+    throw new Error("Gemini returned empty response");
   }
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content ?? buildNoContextReply(quartier);
+
+  return text;
 }
 
 function buildRetrievalReply(
-  question: string,
+  message: string,
   sources: Source[],
-  conseils: { type: string; description: string }[],
-  quartier?: string,
-) {
-  if (!sources.length && !conseils.length) {
-    return buildNoContextReply(quartier);
-  }
-
-  const lines = [
-    `Voici ce que la communauté a documenté${quartier ? ` pour ${quartier}` : ""} :`,
-    "",
-  ];
-
-  for (const s of sources) {
-    lines.push(
-      `• **${s.titre}** (${s.porteur ?? "habitant"}, ${s.source_type})\n  ${s.contenu}`,
-    );
-  }
-  if (conseils.length) {
-    lines.push("", "**Conseils associés :**");
-    for (const c of conseils) {
-      lines.push(`• ${c.description}`);
+  isConversational: boolean,
+): string {
+  // For conversational messages without Gemini, give a static friendly reply
+  if (isConversational) {
+    const trimmed = message.trim().toLowerCase();
+    if (/^(bonjour|bonsoir|salut|hello|hi|hey|coucou|salam)/i.test(trimmed)) {
+      return "Bonjour ! Je suis Aminata, votre guide sur les inondations en Afrique de l'Ouest. Comment puis-je vous aider aujourd'hui ?";
     }
+    if (/^(merci|je (te|vous) remercie)/i.test(trimmed)) {
+      return "Je vous en prie ! N'hésitez pas si vous avez d'autres questions sur les inondations ou la prévention.";
+    }
+    if (/^(au revoir|bye|ciao|bonne)/i.test(trimmed)) {
+      return "Au revoir ! Prenez soin de vous et restez vigilant. Je suis là si vous avez besoin.";
+    }
+    return "Je suis là pour vous aider ! Posez-moi une question sur les inondations — signes avant-coureurs, zones à risque, ou conseils de sécurité.";
   }
-  lines.push(
-    "",
-    "_Réponse générée par recherche dans la mémoire communautaire (mode sans LLM)._",
-  );
+
+  // No sources found
+  if (sources.length === 0) {
+    return "Je n'ai pas trouvé d'information documentée sur ce sujet dans notre base communautaire. Essayez de reformuler votre question, ou consultez l'onglet Savoir pour parcourir les fiches disponibles.";
+  }
+
+  // Build structured reply from sources
+  const lines = ["Voici ce que la communauté a documenté :", ""];
+  for (const s of sources) {
+    lines.push(`• **${s.titre}** (${s.porteur ?? "communauté"})`);
+    // Truncate long content
+    const content = s.contenu ?? "";
+    const excerpt = content.length > 150 ? content.slice(0, 150) + "…" : content;
+    lines.push(`  ${excerpt}`);
+    lines.push("");
+  }
+  lines.push("_Mode recherche seule — la formulation IA n'est pas disponible actuellement._");
   return lines.join("\n");
 }
 
-function buildNoContextReply(quartier?: string) {
-  return `Je n'ai pas encore de savoir documenté${quartier ? ` pour le quartier ${quartier}` : ""} sur ce sujet dans Alert'i Communauté.
-
-Vous pouvez :
-• **Partager un savoir** (onglet Savoir) — « dans mon quartier, l'eau monte quand… »
-• **Lancer un signalement SOS** si la situation est urgente
-• Demander à un enquêteur terrain d'enregistrer un entretien avec un ancien du quartier
-
-Notre force, c'est le savoir local numérisé — aidez-nous à le enrichir.`;
-}
-
-function formatSource(s: Source) {
+function formatSourceForClient(s: Source) {
   return {
     id: s.id,
     titre: s.titre,
@@ -505,15 +362,5 @@ function formatSource(s: Source) {
     porteur: s.porteur,
     source_type: s.source_type,
     quartier: s.quartier,
-  };
-}
-
-function formatFloodEvent(e: Record<string, unknown>) {
-  return {
-    date: e.event_date,
-    commune: e.commune,
-    precipitation_mm: e.precipitation_mm,
-    precip_7d_mm: e.precip_7d_mm,
-    severity: e.flood_severity,
   };
 }
