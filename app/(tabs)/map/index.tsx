@@ -354,6 +354,16 @@ export default function MapScreen() {
           <Text style={styles.pinCountText}>{visiblePins.length} points</Text>
         </View>
 
+        {/* Risk check floating button */}
+        <TouchableOpacity
+          style={styles.riskCheckFab}
+          onPress={() => router.push('/risk-check')}
+          activeOpacity={0.8}
+        >
+          <Ionicons name="shield-checkmark" size={20} color={Colors.white} />
+          <Text style={styles.riskCheckFabText}>Zone a risque ?</Text>
+        </TouchableOpacity>
+
         {/* Legend bar at bottom */}
         <View style={styles.legendBar}>
           <View style={styles.legendItem}>
@@ -794,6 +804,26 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.text,
     fontVariant: ['tabular-nums'],
+  },
+  // Risk check FAB
+  riskCheckFab: {
+    position: 'absolute',
+    bottom: 44,
+    right: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 22,
+    boxShadow: '0 4px 12px rgba(31, 121, 235, 0.35)',
+    ...Platform.select({ android: { elevation: 4 } as object, default: {} }),
+  },
+  riskCheckFabText: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 12,
+    color: Colors.white,
   },
   // Legend bar
   legendBar: {

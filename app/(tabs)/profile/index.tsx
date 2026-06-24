@@ -709,6 +709,26 @@ function ProfileView({
         </TouchableOpacity>
       </View>
 
+      {/* Risk Check Section */}
+      <TouchableOpacity
+        style={styles.alertesLink}
+        onPress={() => router.push('/risk-check')}
+        activeOpacity={0.7}
+      >
+        <View style={styles.alertesLinkLeft}>
+          <View style={[styles.alertesIconWrap, { backgroundColor: 'rgba(229, 57, 53, 0.1)' }]}>
+            <Ionicons name="shield-checkmark" size={20} color="#e53935" />
+          </View>
+          <View style={styles.alertesLinkTextWrap}>
+            <Text style={styles.alertesLinkTitle}>Suis-je en zone a risque ?</Text>
+            <Text style={styles.alertesLinkDesc}>Verifiez votre position ou quartier</Text>
+          </View>
+        </View>
+        <View style={styles.alertesLinkRight}>
+          <Ionicons name="chevron-forward" size={18} color={Colors.textTertiary} />
+        </View>
+      </TouchableOpacity>
+
       {/* Alertes IA Section */}
       <TouchableOpacity
         style={styles.alertesLink}
