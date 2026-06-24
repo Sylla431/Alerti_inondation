@@ -540,13 +540,17 @@ function ProfileView({
   useEffect(() => {
     const fetchUnread = async () => {
       try {
-        const { count } = await supabase
-          .from('alertes_ia')
-          .select('id', { count: 'exact', head: true })
-          .eq('lu', false);
+        const { count } = await withTimeout(
+          supabase
+            .from('alertes_ia')
+            .select('id', { count: 'exact', head: true })
+            .eq('lu', false),
+          10000,
+          'Délai dépassé lors du chargement des alertes non lues.'
+        );
         setUnreadCount(count ?? 0);
       } catch {
-        // Silent
+        // Silent — non-critical count fetch
       }
     };
     fetchUnread();
@@ -554,16 +558,20 @@ function ProfileView({
 
   const fetchStats = useCallback(async () => {
     try {
-      const [sosCount, knowledgeCount] = await Promise.all([
-        supabase.from('sos_signals').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id),
-        supabase.from('community_knowledge').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id),
-      ]);
+      const [sosCount, knowledgeCount] = await withTimeout(
+        Promise.all([
+          supabase.from('sos_signals').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id).then((r) => r),
+          supabase.from('community_knowledge').select('id', { count: 'exact', head: true }).eq('user_id', session.user.id).then((r) => r),
+        ]),
+        10000,
+        'Le chargement des statistiques prend trop de temps.'
+      );
       setStats({
         signalements: sosCount.count ?? 0,
         savoirs: knowledgeCount.count ?? 0,
       });
     } catch {
-      // Silent fail
+      // Silent fail — stats are informational
     }
   }, [session.user.id]);
 

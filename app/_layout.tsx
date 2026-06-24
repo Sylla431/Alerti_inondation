@@ -42,16 +42,20 @@ export default function RootLayout() {
           setProfile(data);
         }
       } catch {
-        // Profile might not exist yet
+        // Profile might not exist yet — non-critical
       }
     };
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setSession({ user: { id: session.user.id, email: session.user.email ?? '' } });
-        loadProfile(session.user.id);
-      }
-    });
+    supabase.auth.getSession()
+      .then(({ data: { session } }) => {
+        if (session?.user) {
+          setSession({ user: { id: session.user.id, email: session.user.email ?? '' } });
+          loadProfile(session.user.id);
+        }
+      })
+      .catch(() => {
+        // Auth session fetch failed (timeout or network) — non-critical at startup
+      });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {

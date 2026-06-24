@@ -15,6 +15,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
@@ -102,14 +103,18 @@ function ShareTab({ session, profile }: { session: { user: { id: string } } | nu
   const fetchRecent = useCallback(async () => {
     try {
       setLoading(true);
-      const { data } = await supabase
-        .from('community_knowledge')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(10);
+      const { data } = await withTimeout(
+        supabase
+          .from('community_knowledge')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(10),
+        15000,
+        'Le chargement des savoirs prend trop de temps.'
+      );
       setRecentKnowledge(data ?? []);
     } catch {
-      // Silent fail for listing
+      // Silent fail for listing — data may load on retry
     } finally {
       setLoading(false);
     }
@@ -467,14 +472,19 @@ function ConseilsTab() {
     try {
       setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from('conseils')
-        .select('*')
-        .order('ordre', { ascending: true });
+      const { data, error: fetchError } = await withTimeout(
+        supabase
+          .from('conseils')
+          .select('*')
+          .order('ordre', { ascending: true }),
+        15000,
+        'Le chargement des conseils prend trop de temps.'
+      );
       if (fetchError) throw fetchError;
       setConseils(data ?? []);
-    } catch {
-      setError('Impossible de charger les conseils');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Impossible de charger les conseils';
+      setError(message);
     } finally {
       setLoading(false);
     }

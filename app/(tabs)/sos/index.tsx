@@ -17,6 +17,7 @@ import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { QUARTIERS } from '@/constants/Quartiers';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
@@ -62,16 +63,21 @@ export default function SosScreen() {
     try {
       setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from('sos_signals')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(50);
+      const { data, error: fetchError } = await withTimeout(
+        supabase
+          .from('sos_signals')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(50),
+        15000,
+        'Le chargement des signalements prend trop de temps. Vérifiez votre connexion.'
+      );
 
       if (fetchError) throw fetchError;
       setSignals(data ?? []);
-    } catch {
-      setError('Impossible de charger les signalements');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Impossible de charger les signalements';
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -83,19 +89,35 @@ export default function SosScreen() {
 
   // Realtime subscription
   useEffect(() => {
-    const channel = supabase
-      .channel('sos-realtime')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'sos_signals' },
-        (payload) => {
-          setSignals((prev) => [payload.new as SosSignal, ...prev]);
-        }
-      )
-      .subscribe();
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    try {
+      channel = supabase
+        .channel('sos-realtime')
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'sos_signals' },
+          (payload) => {
+            try {
+              setSignals((prev) => [payload.new as SosSignal, ...prev]);
+            } catch {
+              // Ignore malformed payloads
+            }
+          }
+        )
+        .subscribe();
+    } catch {
+      // Realtime subscription failed — non-critical
+    }
 
     return () => {
-      channel.unsubscribe();
+      if (channel) {
+        try {
+          channel.unsubscribe();
+        } catch {
+          // Cleanup failure — non-critical
+        }
+      }
     };
   }, []);
 

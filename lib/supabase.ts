@@ -12,6 +12,16 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     persistSession: true,
     detectSessionInUrl: false,
   },
+  db: {
+    // Increase default PostgREST timeout from default to 15s
+    // Prevents "6000ms timeout exceeded" on slow connections
+    timeout: 15000,
+  },
+  global: {
+    headers: {
+      'x-client-info': 'expo-app',
+    },
+  },
 });
 
 AppState.addEventListener('change', (state) => {

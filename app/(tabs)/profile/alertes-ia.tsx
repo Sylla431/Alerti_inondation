@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { supabase } from '@/lib/supabase';
+import { withTimeout } from '@/lib/with-timeout';
 import { useAppStore } from '@/store/useAppStore';
 import type { AlerteIA } from '@/store/types';
 
@@ -54,16 +55,20 @@ export default function AlertesIAScreen() {
   const fetchAlertes = useCallback(async () => {
     try {
       setError(null);
-      const { data, error: fetchError } = await supabase
-        .from('alertes_ia')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(50);
+      const { data, error: fetchError } = await withTimeout(
+        supabase
+          .from('alertes_ia')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(50),
+        15000,
+        'Le chargement des alertes prend trop de temps. Vérifiez votre connexion.'
+      );
 
       if (fetchError) throw fetchError;
       setAlertes(data ?? []);
 
-      const unread = (data ?? []).filter((a) => !a.lu).length;
+      const unread = (data ?? []).filter((a: AlerteIA) => !a.lu).length;
       setUnreadCount(unread);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erreur de chargement';

@@ -125,13 +125,18 @@ export default function MapScreen() {
           { event: '*', schema: 'public', table: 'sos_signals', filter: 'type=eq.inondation' },
           () => {
             // Refetch markers from unified view on any sos_signals change
-            supabase
-              .from('carte_markers_v')
-              .select('*')
+            Promise.resolve(
+              supabase
+                .from('carte_markers_v')
+                .select('*')
+            )
               .then((res) => {
                 if (!res.error && Array.isArray(res.data)) {
                   setMarkers(res.data as CarteMarker[]);
                 }
+              })
+              .catch(() => {
+                // Refetch failed — non-critical, current data remains displayed
               });
           }
         )
