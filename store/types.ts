@@ -169,6 +169,25 @@ export interface AgentAlerteResponse {
   error?: string;
 }
 
+export interface CarteMarker {
+  marker_id: string;
+  marker_type: 'savoir' | 'signalement';
+  categorie: string | null;
+  label: string | null;
+  detail: string | null;
+  quartier: string | null;
+  commune: string | null;
+  pays: string | null;
+  latitude: number;
+  longitude: number;
+  source_type: string | null;
+  porteur: string | null;
+  confiance: number | null;
+  statut: string | null;
+  priorite: string | null;
+  signal_timestamp: string | null;
+}
+
 export interface Preferences {
   selectedQuartier?: string;
 }

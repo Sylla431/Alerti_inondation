@@ -20,7 +20,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { LoadingState } from '@/components/loading-state';
 import { ErrorState } from '@/components/error-state';
 import OsmMap from '@/components/osm-map';
-import type { SosSignal, CommunityKnowledge, FloodEvent } from '@/store/types';
+import type { CarteMarker, FloodEvent } from '@/store/types';
 
 // Layer configuration
 const LAYER_COLORS: Record<string, string> = {
@@ -39,18 +39,8 @@ interface MapPin {
   icon: string;
   layer: LayerKey;
   size?: number;
-  data: CommunityKnowledge | SosSignal | FloodEvent;
+  data: CarteMarker | FloodEvent;
 }
-
-// Niveau d'eau labels
-const NIVEAU_EAU_LABELS: Record<number, string> = {
-  1: 'Cheville',
-  2: 'Mi-jambe',
-  3: 'Genoux',
-  4: 'Hanche',
-  5: 'Premiere marche',
-  6: 'Berge',
-};
 
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
@@ -65,47 +55,34 @@ export default function MapScreen() {
     new Set(['savoir', 'signalements', 'evenements'])
   );
 
-  // Data stores
-  const [knowledgeData, setKnowledgeData] = useState<CommunityKnowledge[]>([]);
-  const [sosData, setSosData] = useState<SosSignal[]>([]);
+  // Data stores — unified view for savoir+signalements, separate for flood events
+  const [markers, setMarkers] = useState<CarteMarker[]>([]);
   const [floodData, setFloodData] = useState<FloodEvent[]>([]);
 
   // Selected pin for bottom sheet
   const [selectedPin, setSelectedPin] = useState<MapPin | null>(null);
 
-  // Fetch all data from Supabase
+  // Fetch all data from Supabase using the unified view
   const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
 
-      // Fetch community knowledge and SOS signals (required)
-      const [knowledgeRes, sosRes] = await withTimeout(
-        Promise.all([
-          supabase
-            .from('community_knowledge')
-            .select('*')
-            .eq('validated', true)
-            .not('geo_lat', 'is', null),
-          supabase
-            .from('sos_signals')
-            .select('*')
-            .eq('type', 'inondation')
-            .order('created_at', { ascending: false }),
-        ]),
+      // Fetch from the unified carte_markers_v view (combines community_knowledge + sos_signals)
+      const markersRes = await withTimeout(
+        supabase
+          .from('carte_markers_v')
+          .select('*')
+          .then((res) => res),
         15000,
         'Le chargement des données de la carte prend trop de temps. Vérifiez votre connexion et réessayez.'
       );
 
-      if (knowledgeRes.error) {
-        throw new Error(knowledgeRes.error.message || 'Erreur community_knowledge');
-      }
-      if (sosRes.error) {
-        throw new Error(sosRes.error.message || 'Erreur sos_signals');
+      if (markersRes.error) {
+        throw new Error(markersRes.error.message || 'Erreur carte_markers_v');
       }
 
-      setKnowledgeData(Array.isArray(knowledgeRes.data) ? knowledgeRes.data : []);
-      setSosData(Array.isArray(sosRes.data) ? sosRes.data : []);
+      setMarkers(Array.isArray(markersRes.data) ? (markersRes.data as CarteMarker[]) : []);
 
       // Fetch flood_events separately (optional — don't crash if unavailable)
       try {
@@ -126,7 +103,7 @@ export default function MapScreen() {
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Erreur inconnue';
-      setError(`Impossible de charger les donnees : ${message}`);
+      setError(`Impossible de charger les données : ${message}`);
     } finally {
       setLoading(false);
     }
@@ -136,7 +113,7 @@ export default function MapScreen() {
     fetchData();
   }, [fetchData]);
 
-  // Realtime subscription for sos_signals
+  // Realtime subscription for sos_signals — refetch markers on changes
   useEffect(() => {
     let channel: ReturnType<typeof supabase.channel> | null = null;
 
@@ -146,21 +123,16 @@ export default function MapScreen() {
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'sos_signals', filter: 'type=eq.inondation' },
-          (payload) => {
-            try {
-              if (payload.eventType === 'INSERT' && payload.new) {
-                setSosData((prev) => [payload.new as SosSignal, ...prev]);
-              } else if (payload.eventType === 'UPDATE' && payload.new) {
-                const updated = payload.new as SosSignal;
-                setSosData((prev) =>
-                  prev.map((s) => (s.id === updated.id ? updated : s))
-                );
-              } else if (payload.eventType === 'DELETE' && payload.old?.id) {
-                setSosData((prev) => prev.filter((s) => s.id !== payload.old.id));
-              }
-            } catch {
-              // Silently ignore malformed realtime payloads
-            }
+          () => {
+            // Refetch markers from unified view on any sos_signals change
+            supabase
+              .from('carte_markers_v')
+              .select('*')
+              .then((res) => {
+                if (!res.error && Array.isArray(res.data)) {
+                  setMarkers(res.data as CarteMarker[]);
+                }
+              });
           }
         )
         .subscribe();
@@ -179,71 +151,72 @@ export default function MapScreen() {
     };
   }, []);
 
-  // Build pins from data with defensive null checks
+  // Derived counts for layer toggles
+  const savoirCount = useMemo(
+    () => markers.filter((m) => m.marker_type === 'savoir').length,
+    [markers]
+  );
+  const signalementsCount = useMemo(
+    () => markers.filter((m) => m.marker_type === 'signalement').length,
+    [markers]
+  );
+
+  // Build pins from unified view + flood data
   const allPins = useMemo((): MapPin[] => {
     const pins: MapPin[] = [];
 
-    // Calque 1 — Savoir local
-    if (Array.isArray(knowledgeData)) {
-      knowledgeData.forEach((k) => {
-        if (!k || !k.id) return;
-        const lat = k.geo_lat ?? k.latitude;
-        const lon = k.geo_lon ?? k.longitude;
-        if (lat == null || lon == null || typeof lat !== 'number' || typeof lon !== 'number') return;
+    // Calque 1 & 2 — from carte_markers_v unified view
+    if (Array.isArray(markers)) {
+      markers.forEach((m) => {
+        if (!m || !m.marker_id) return;
+        if (m.latitude == null || m.longitude == null) return;
+        if (typeof m.latitude !== 'number' || typeof m.longitude !== 'number') return;
 
-        let icon = 'bulb';
-        let color = LAYER_COLORS.savoir;
+        if (m.marker_type === 'savoir') {
+          let icon = 'bulb';
+          let color = LAYER_COLORS.savoir;
 
-        if (k.categorie === 'signe_precurseur') {
-          icon = 'eye';
-        } else if (k.categorie === 'zone_risque') {
-          icon = 'alert-circle';
-          color = '#F57C00'; // orange for danger
-        } else if (k.type === 'observation' || k.categorie === 'observation') {
-          icon = 'person';
-        } else if (k.categorie === 'memoire' || k.categorie === 'memoire_instrumentale') {
-          icon = 'book';
+          if (m.categorie === 'signe_precurseur') {
+            icon = 'eye';
+          } else if (m.categorie === 'zone_risque') {
+            icon = 'alert-circle';
+            color = '#F57C00';
+          } else if (m.categorie === 'observation') {
+            icon = 'person';
+          } else if (m.categorie === 'memoire' || m.categorie === 'memoire_instrumentale') {
+            icon = 'book';
+          }
+
+          pins.push({
+            id: `k_${m.marker_id}`,
+            latitude: m.latitude,
+            longitude: m.longitude,
+            color,
+            icon,
+            layer: 'savoir',
+            data: m,
+          });
+        } else if (m.marker_type === 'signalement') {
+          pins.push({
+            id: `s_${m.marker_id}`,
+            latitude: m.latitude,
+            longitude: m.longitude,
+            color: LAYER_COLORS.signalements,
+            icon: 'warning',
+            layer: 'signalements',
+            data: m,
+          });
         }
-
-        pins.push({
-          id: `k_${k.id}`,
-          latitude: lat,
-          longitude: lon,
-          color,
-          icon,
-          layer: 'savoir',
-          data: k,
-        });
       });
     }
 
-    // Calque 2 — Signalements inondation
-    if (Array.isArray(sosData)) {
-      sosData.forEach((s) => {
-        if (!s || !s.id) return;
-        if (s.latitude == null || s.longitude == null) return;
-        if (typeof s.latitude !== 'number' || typeof s.longitude !== 'number') return;
-
-        pins.push({
-          id: `s_${s.id}`,
-          latitude: s.latitude,
-          longitude: s.longitude,
-          color: LAYER_COLORS.signalements,
-          icon: 'warning',
-          layer: 'signalements',
-          data: s,
-        });
-      });
-    }
-
-    // Calque 3 — Evenements IA (only if data exists)
+    // Calque 3 — Evenements IA (from flood_events table, still separate)
     if (Array.isArray(floodData)) {
       floodData.forEach((f) => {
         if (!f || !f.id) return;
         if (f.latitude == null || f.longitude == null) return;
         if (typeof f.latitude !== 'number' || typeof f.longitude !== 'number') return;
 
-        // Size based on severity
         const severity = typeof f.flood_severity === 'number' ? f.flood_severity : 0;
         const size = severity > 0.7 ? 34 : severity > 0.4 ? 28 : 24;
 
@@ -261,7 +234,7 @@ export default function MapScreen() {
     }
 
     return pins;
-  }, [knowledgeData, sosData, floodData]);
+  }, [markers, floodData]);
 
   // Filter pins by active layers
   const visiblePins = useMemo(() => {
@@ -348,7 +321,7 @@ export default function MapScreen() {
             icon="eye-outline"
             active={activeLayers.has('savoir')}
             onPress={() => toggleLayer('savoir')}
-            count={knowledgeData.length}
+            count={savoirCount}
           />
           <LayerToggle
             label="Signalements"
@@ -356,7 +329,7 @@ export default function MapScreen() {
             icon="warning-outline"
             active={activeLayers.has('signalements')}
             onPress={() => toggleLayer('signalements')}
-            count={sosData.length}
+            count={signalementsCount}
           />
           {floodData.length > 0 && (
             <LayerToggle
@@ -482,10 +455,10 @@ function PinDetail({
   const renderContent = () => {
     switch (pin.layer) {
       case 'savoir': {
-        const k = pin.data as CommunityKnowledge;
-        if (!k) return null;
+        const m = pin.data as CarteMarker;
+        if (!m) return null;
 
-        const rawText = k.contenu ?? k.description ?? '';
+        const rawText = m.detail ?? '';
         const truncatedContent = rawText.length > 150
           ? rawText.substring(0, 150) + '...'
           : rawText || null;
@@ -496,32 +469,32 @@ function PinDetail({
               <View style={[detailStyles.layerIndicator, { backgroundColor: LAYER_COLORS.savoir }]} />
               <Text style={detailStyles.layerLabel}>Savoir local</Text>
             </View>
-            <Text style={detailStyles.title} selectable>{k.titre ?? 'Sans titre'}</Text>
+            <Text style={detailStyles.title} selectable>{m.label ?? 'Sans titre'}</Text>
             {truncatedContent ? (
               <Text style={detailStyles.description} selectable>{truncatedContent}</Text>
             ) : null}
             <View style={detailStyles.metaGrid}>
-              {k.porteur ? (
+              {m.porteur ? (
                 <View style={detailStyles.metaItem}>
                   <Ionicons name="person-outline" size={14} color={Colors.textSecondary} />
-                  <Text style={detailStyles.metaText}>{k.porteur}</Text>
+                  <Text style={detailStyles.metaText}>{m.porteur}</Text>
                 </View>
               ) : null}
-              {k.source_type ? (
+              {m.source_type ? (
                 <View style={detailStyles.metaItem}>
                   <Ionicons name="document-text-outline" size={14} color={Colors.textSecondary} />
                   <Text style={detailStyles.metaText}>
-                    {k.source_type === 'entretien_terrain' ? 'Entretien terrain'
-                      : k.source_type === 'signalement_citoyen' ? 'Signalement citoyen'
-                      : k.source_type === 'editorial' ? 'Editorial'
-                      : k.source_type}
+                    {m.source_type === 'entretien_terrain' ? 'Entretien terrain'
+                      : m.source_type === 'signalement_citoyen' ? 'Signalement citoyen'
+                      : m.source_type === 'editorial' ? 'Editorial'
+                      : m.source_type}
                   </Text>
                 </View>
               ) : null}
-              {k.quartier ? (
+              {m.quartier ? (
                 <View style={detailStyles.metaItem}>
                   <Ionicons name="location-outline" size={14} color={Colors.textSecondary} />
-                  <Text style={detailStyles.metaText}>{k.quartier}</Text>
+                  <Text style={detailStyles.metaText}>{m.quartier}</Text>
                 </View>
               ) : null}
             </View>
@@ -529,7 +502,7 @@ function PinDetail({
             {/* Bouton "Demander à Aminata" */}
             <TouchableOpacity
               style={detailStyles.aminataBtn}
-              onPress={() => onAskAminata(k.titre ?? 'ce savoir')}
+              onPress={() => onAskAminata(m.label ?? 'ce savoir')}
               activeOpacity={0.8}
             >
               <Ionicons name="chatbubbles-outline" size={16} color="#fff" />
@@ -540,45 +513,49 @@ function PinDetail({
       }
 
       case 'signalements': {
-        const s = pin.data as SosSignal;
-        if (!s) return null;
-
-        const niveauLabel = s.niveau_eau_estime != null
-          ? NIVEAU_EAU_LABELS[s.niveau_eau_estime] ?? `${s.niveau_eau_estime}`
-          : null;
+        const m = pin.data as CarteMarker;
+        if (!m) return null;
 
         return (
           <View style={detailStyles.content}>
             <View style={detailStyles.headerRow}>
               <View style={[detailStyles.layerIndicator, { backgroundColor: LAYER_COLORS.signalements }]} />
               <Text style={detailStyles.layerLabel}>Signalement citoyen</Text>
-              {s.priorite ? <PriorityBadgeInline priorite={s.priorite} /> : null}
+              {m.priorite ? <PriorityBadgeInline priorite={m.priorite} /> : null}
             </View>
-            {s.quartier ? <Text style={detailStyles.title} selectable>{s.quartier}</Text> : null}
-            {s.description ? (
-              <Text style={detailStyles.description} selectable>{s.description}</Text>
+            {m.label ? <Text style={detailStyles.title} selectable>{m.label}</Text> : null}
+            {m.detail ? (
+              <Text style={detailStyles.description} selectable>{m.detail}</Text>
             ) : null}
             <View style={detailStyles.metaGrid}>
-              {niveauLabel ? (
+              {m.statut ? (
                 <View style={detailStyles.metaItem}>
-                  <Ionicons name="water-outline" size={14} color={Colors.primary} />
-                  <Text style={detailStyles.metaText}>Niveau : {niveauLabel}</Text>
+                  <Ionicons name="shield-outline" size={14} color={Colors.primary} />
+                  <Text style={detailStyles.metaText}>
+                    Statut : {m.statut === 'en_cours' ? 'En cours' : m.statut === 'traite' ? 'Traité' : 'Résolu'}
+                  </Text>
                 </View>
               ) : null}
-              {s.created_at ? (
+              {m.signal_timestamp ? (
                 <View style={detailStyles.metaItem}>
                   <Ionicons name="time-outline" size={14} color={Colors.textSecondary} />
                   <Text style={detailStyles.metaText}>
-                    {formatDateFr(s.created_at)}
+                    {formatDateFr(m.signal_timestamp)}
                   </Text>
                 </View>
               ) : null}
-              {s.priorite ? (
+              {m.priorite ? (
                 <View style={detailStyles.metaItem}>
                   <Ionicons name="flag-outline" size={14} color={Colors.textSecondary} />
                   <Text style={detailStyles.metaText}>
-                    Priorite : {s.priorite.charAt(0).toUpperCase() + s.priorite.slice(1)}
+                    Priorite : {m.priorite.charAt(0).toUpperCase() + m.priorite.slice(1)}
                   </Text>
+                </View>
+              ) : null}
+              {m.quartier ? (
+                <View style={detailStyles.metaItem}>
+                  <Ionicons name="location-outline" size={14} color={Colors.textSecondary} />
+                  <Text style={detailStyles.metaText}>{m.quartier}</Text>
                 </View>
               ) : null}
             </View>
