@@ -75,10 +75,6 @@ module.exports = function ({ types: t }) {
         )
           return;
 
-        // Skip native DOM elements (lowercase tag names like iframe, div, span, etc.)
-        // They don't accept `dataSet` prop and React warns about unrecognized props.
-        if (t.isJSXIdentifier(elementName) && /^[a-z]/.test(elementName.name)) return;
-
         const filename = state.filename || '';
         const cwd = state.cwd || process.cwd();
         const relativeFile = filename.startsWith(cwd)
